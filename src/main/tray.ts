@@ -1,9 +1,8 @@
 import { app, Menu, nativeImage, Tray, type NativeImage } from 'electron';
-import { pickImageFile, showSettings, updateMenuItem } from './menus';
+import { showSettings, updateMenuItem } from './menus';
 import { setTrayBounds, togglePanel } from './panel';
 import { resourcePath } from './paths';
-import { scanFile, scanRegion, scanScreen } from './scan';
-import { SHORTCUTS } from './shortcuts';
+import { scanFile } from './scan';
 import { t } from './state';
 
 let tray: Tray | null = null;
@@ -19,10 +18,6 @@ function icon(name: string): NativeImage {
 
 function contextMenu(): Menu {
   return Menu.buildFromTemplate([
-    { label: t('snapArea'), accelerator: SHORTCUTS.region, registerAccelerator: false, click: () => void scanRegion() },
-    { label: t('fullScreen'), accelerator: SHORTCUTS.screen, registerAccelerator: false, click: () => void scanScreen() },
-    { label: t('openImage'), click: () => void pickImageFile() },
-    { type: 'separator' },
     { label: t('settingsMenu'), click: () => showSettings() },
     ...[updateMenuItem()].filter((i) => i !== null),
     { type: 'separator' },
@@ -37,7 +32,8 @@ export function createTray(): void {
   tray = new Tray(idle);
   tray.setToolTip('SnapQR');
   tray.setIgnoreDoubleClickEvents(true);
-  // Left click shows or hides the panel in both display modes; right click has the scan shortcuts.
+  // Left click shows or hides the panel in both display modes; right click has Settings, updates and Quit
+  // (scanning is in the panel and on the shortcuts).
   tray.on('click', (_e, bounds) => {
     setTrayBounds(bounds);
     togglePanel();
