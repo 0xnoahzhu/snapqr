@@ -39,6 +39,18 @@ function desktopUserAgent(): string {
   return app.userAgentFallback.replace(/\s(?:Electron|snapqr|SnapQR)\/\S+/g, '');
 }
 
+/**
+ * Runs in the page: the width, in CSS pixels, that should fit the screen, or 0 to leave the zoom alone (the page sets
+ * its own initial-scale). An image opened on its own fits its image; any other page fits everything it lays out.
+ */
+const FIT_WIDTH_JS = `(() => {
+  const meta = document.querySelector('meta[name="viewport" i]');
+  if (meta && /initial-scale\\s*=/i.test(meta.content)) return 0;
+  const img = document.contentType.startsWith('image/') ? document.images[0] : null;
+  if (img) return img.naturalWidth;
+  return Math.max(document.documentElement.scrollWidth, document.body ? document.body.scrollWidth : 0);
+})()`;
+
 function userAgentFor(d: Device): string {
   return d.userAgent ? d.userAgent.replace('%s', process.versions.chrome) : desktopUserAgent();
 }
@@ -98,6 +110,7 @@ class DeviceWindow {
     });
     for (const ev of ['did-navigate', 'did-navigate-in-page', 'page-title-updated'] as const) pageWc.on(ev as 'did-navigate', () => this.sendState());
     for (const ev of ['dom-ready', 'did-finish-load', 'did-navigate-in-page'] as const) pageWc.on(ev as 'dom-ready', () => void this.sampleScreen());
+    pageWc.on('did-finish-load', () => void this.fitToScreen());
     for (const wc of [pageWc, this.ui.webContents]) wc.on('before-input-event', (e, input) => this.shortcut(e, input));
 
     this.win.on('moved', () => {
@@ -215,6 +228,25 @@ class DeviceWindow {
     await dbg.sendCommand('Emulation.setUserAgentOverride', { userAgent: ua, ...(meta ? { userAgentMetadata: meta } : {}) });
     await dbg.sendCommand('Emulation.setTouchEmulationEnabled', { enabled: dev.touch, maxTouchPoints: dev.touch ? 5 : 0 });
     await dbg.sendCommand('Emulation.setEmitTouchEventsForMouse', { enabled: dev.touch, configuration: dev.mobile ? 'mobile' : 'desktop' });
+  }
+
+  /**
+   * Phones let you pinch-zoom a page and open a page wider than the screen zoomed out to fit, which matters most for an
+   * image opened on its own. The app locks every page's zoom at 1 (lockdown.ts), so on a phone or tablet this page gets
+   * its zoom back after each load, and a page that doesn't set its own initial-scale is zoomed out to its full width.
+   */
+  private async fitToScreen(): Promise<void> {
+    const dev = getDevice(this.deviceId);
+    const wc = this.page.webContents;
+    if (!dev.mobile || wc.isDestroyed()) return;
+    try {
+      await wc.setVisualZoomLevelLimits(0.1, 5);
+      const width: number = await wc.executeJavaScript(FIT_WIDTH_JS, true);
+      const scale = width > 0 ? Math.max(0.1, this.layoutCache.view.page.cssW / width) : 1;
+      if (scale < 0.99 && wc.debugger.isAttached()) await wc.debugger.sendCommand('Emulation.setPageScaleFactor', { pageScaleFactor: scale });
+    } catch {
+      // The page went away or navigated meanwhile; the next load fits it again.
+    }
   }
 
   private async start(url: string): Promise<void> {
