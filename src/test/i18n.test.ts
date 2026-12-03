@@ -17,7 +17,7 @@ test('system language matching', () => {
 });
 
 test('translator fills placeholders and falls back to English', () => {
-  assert.equal(translator('en')('codesFound', { n: 3 }), '3 codes found');
+  assert.equal(translator('en')('searchCodes', { n: 3 }), 'Search 3 codes');
   const zh = JSON.parse(readFileSync(join(process.cwd(), 'src/shared/locales/zh.json'), 'utf8')) as Record<string, string>;
   assert.equal(translator('zh')('openIn', { x: 'Chrome' }), zh.openIn.replace('{x}', 'Chrome'));
 });

@@ -109,10 +109,28 @@ function parseOtp(text: string): ParsedContent {
     if (label) fields.push({ key: 'account', value: label });
     const secret = u.searchParams.get('secret');
     if (secret) fields.push({ key: 'secret', value: secret, secret: true });
+    const digits = Number(u.searchParams.get('digits')) || 6;
+    if (u.hostname === 'hotp') fields.push({ key: 'type', value: 'value.hotp', translate: true, params: { d: digits } });
+    else fields.push({ key: 'type', value: 'value.totp', translate: true, params: { d: digits, p: Number(u.searchParams.get('period')) || 30 } });
   } catch {
     /* keep empty fields */
   }
   return make('otp', { fields, warnings: ['otp'] });
+}
+
+function safeDecode(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
+function email(uri: string, to: string, subject: string, body: string): ParsedContent {
+  const fields: Field[] = [{ key: 'to', value: to }];
+  if (subject) fields.push({ key: 'subject', value: subject });
+  if (body) fields.push({ key: 'message', value: body });
+  return make('email', { uri, fields });
 }
 
 /** Works out what a decoded string is, so the UI can offer the right actions. */
@@ -129,8 +147,9 @@ export function parseContent(raw: string): ParsedContent {
   if (lower.startsWith('otpauth://')) return parseOtp(text);
 
   if (lower.startsWith('mailto:')) {
-    const addr = decodeURIComponent(text.slice(7).split('?')[0]);
-    return make('email', { uri: text, fields: [{ key: 'to', value: addr }] });
+    const [addr, query = ''] = text.slice(7).split('?');
+    const q = new URLSearchParams(query);
+    return email(text, safeDecode(addr), q.get('subject') ?? '', q.get('body') ?? '');
   }
   if (lower.startsWith('matmsg:')) {
     const kv = new Map(splitEscaped(text.slice(7)));
@@ -139,7 +158,7 @@ export function parseContent(raw: string): ParsedContent {
     if (kv.get('SUB')) q.set('subject', kv.get('SUB')!);
     if (kv.get('BODY')) q.set('body', kv.get('BODY')!);
     const qs = q.toString().replace(/\+/g, '%20');
-    return make('email', { uri: `mailto:${to}${qs ? `?${qs}` : ''}`, fields: [{ key: 'to', value: to }] });
+    return email(`mailto:${to}${qs ? `?${qs}` : ''}`, to, kv.get('SUB') ?? '', kv.get('BODY') ?? '');
   }
   if (lower.startsWith('tel:')) {
     return make('phone', { uri: text, fields: [{ key: 'number', value: text.slice(4) }] });
@@ -147,15 +166,20 @@ export function parseContent(raw: string): ParsedContent {
   if (lower.startsWith('smsto:') || lower.startsWith('sms:')) {
     const body = text.slice(text.indexOf(':') + 1);
     const [num, ...msg] = body.split(':');
-    const fields: Field[] = [{ key: 'number', value: num.split('?')[0] }];
-    if (msg.length) fields.push({ key: 'message', value: msg.join(':') });
-    return make('sms', { uri: `sms:${num}`, fields });
+    const number = num.split('?')[0];
+    const message = msg.join(':') || new URLSearchParams(num.split('?')[1] ?? '').get('body') || '';
+    const fields: Field[] = [{ key: 'number', value: number }];
+    if (message) fields.push({ key: 'message', value: message });
+    // Messages fills in the text too, so the message isn't lost; nothing is sent until the user sends it.
+    return make('sms', { uri: `sms:${number}${message ? `&body=${encodeURIComponent(message)}` : ''}`, fields });
   }
   if (lower.startsWith('geo:')) {
-    const [lat, lng] = text.slice(4).split(/[,?;]/);
+    const [lat, lng] = text.slice(4).split(/[,?;]/).map((v) => Number(v));
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return make('text');
+    // Apple Maps: the Maps app on a Mac, the web map elsewhere.
     return make('geo', {
-      uri: `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`,
-      fields: [{ key: 'coords', value: `${lat}, ${lng}` }],
+      uri: `https://maps.apple.com/?ll=${lat},${lng}&q=${lat},${lng}`,
+      fields: [{ key: 'latitude', value: String(lat) }, { key: 'longitude', value: String(lng) }],
     });
   }
   // Other app links such as weixin://, alipays://, mailto variants...

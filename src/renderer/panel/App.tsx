@@ -2,9 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { api } from '../ui/api';
 import { useAppSync, useT } from '../ui/appStore';
 import { Icon } from '../ui/Icon';
-import { Home } from './Home';
-import { Busy, Empty, HistoryView, Status } from './Other';
-import { Results } from './Results';
+import { DetailView } from './Detail';
+import { ListView } from './List';
+import { Busy, Empty, Status } from './Other';
+import './panel.css';
 import { usePanel } from './store';
 
 /**
@@ -36,8 +37,12 @@ export function App() {
       api.on('results', p.showResults),
       api.on('busy', p.setBusy),
       api.on('status', p.setStatus),
+      // The panel hid: it opens next time on the list, with no search and no filter.
+      api.on('panel:reset', p.reset),
+      // Codes were added, removed or pruned: reload what is loaded, keeping the place.
+      api.on('history:changed', () => void usePanel.getState().load(true)),
     ];
-    void p.loadHistory();
+    void p.load();
     return () => offs.forEach((off) => off());
   }, []);
 
@@ -50,17 +55,25 @@ export function App() {
     return () => ro.disconnect();
   }, []);
 
-  // Keyboard: ⌘V paste an image, ⌘O open one, Esc back.
+  // Keyboard: ⌘V paste an image, ⌘O open one, ⌘, Settings, ↑/↓ between codes on a details page, Esc back or close.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.tagName === 'INPUT') return;
-      if (e.metaKey && e.key === 'v') void api.invoke('scan:clipboard');
-      else if (e.metaKey && e.key === 'o') void api.invoke('scan:pick-file');
-      else if (e.key === 'Escape') {
-        if (usePanel.getState().view !== 'home') usePanel.getState().go('home');
+      const p = usePanel.getState();
+      const typing = (e.target as HTMLElement).tagName === 'INPUT';
+      if (e.key === 'Escape') {
+        // In the search, Esc clears it first (the search box handles that).
+        if (typing && p.query) return;
+        if (p.view === 'list' && p.calOpen) p.toggleCalendar();
+        else if (p.view !== 'list') p.back();
         else void api.invoke('panel:hide');
-      } else return;
+      } else if (e.metaKey && e.key === 'o') void api.invoke('scan:pick-file');
+      // The tray menu shows ⌘, beside Settings…; it works while the panel has focus.
+      else if (e.metaKey && e.key === ',') void api.invoke('settings:open');
+      // In the search, ⌘V pastes text; a copied image is scanned there too (see Search).
+      else if (typing) return;
+      else if (e.metaKey && e.key === 'v') void api.invoke('scan:clipboard');
+      else if (p.view === 'detail' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) void p.step(e.key === 'ArrowUp' ? -1 : 1);
+      else return;
       e.preventDefault();
     };
     addEventListener('keydown', onKey);
@@ -68,7 +81,7 @@ export function App() {
   }, []);
 
   // When the window becomes active, Chromium can hand focus to the first control as if it had been tabbed to, which
-  // draws a focus ring on the History button. Nothing looks focused until the user moves focus with Tab; a control
+  // draws a focus ring on its first button. Nothing looks focused until the user moves focus with Tab; a control
   // focused by a click or by the window opening is let go again (text fields keep their focus).
   useEffect(() => {
     let keyboard = false;
@@ -113,10 +126,8 @@ export function App() {
     // corner radius isn't known here, so a CSS edge would be cut off at the corners.
     background: dropping ? `${DROP_TINT}, ${background(s.effect, s.glassTransparency, s.blurLevel)}` : background(s.effect, s.glassTransparency, s.blurLevel),
     minHeight: 60,
-    padding: 10,
     display: 'flex',
     flexDirection: 'column',
-    gap: 10,
     position: 'relative',
     transition: 'background 0.2s',
   };
@@ -124,6 +135,7 @@ export function App() {
   return (
     <div
       ref={root}
+      className={s.mode === 'desktop' ? 'desktop' : undefined}
       style={style}
       onDragOver={(e) => {
         e.preventDefault();
@@ -132,19 +144,31 @@ export function App() {
       onDragLeave={() => setDropping(false)}
       onDrop={onDrop}
     >
-      {view === 'home' && <Home />}
+      {view === 'list' && <ListView />}
+      {view === 'detail' && <DetailView />}
       {view === 'busy' && <Busy />}
-      {view === 'results' && <Results />}
       {view === 'empty' && <Empty />}
       {view === 'status' && <Status />}
-      {view === 'history' && <HistoryView />}
       {toast && (
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 12, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: view === 'detail' ? 96 : 14, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
           <span className="toast" role="status">
-            <span style={{ color: '#5ff0c8', display: 'flex' }}>
-              <Icon name="check" size={14} />
-            </span>
-            {t(toast.key, toast.params)}
+            {!toast.undo && (
+              <span style={{ color: '#5ff0c8', display: 'flex' }}>
+                <Icon name="check" size={14} />
+              </span>
+            )}
+            {t(toast.message.key, toast.message.params)}
+            {toast.undo && (
+              <button
+                className="undo"
+                onClick={() => {
+                  toast.undo!();
+                  usePanel.setState({ toast: null });
+                }}
+              >
+                {t('undo')}
+              </button>
+            )}
           </span>
         </div>
       )}

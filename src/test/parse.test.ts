@@ -36,3 +36,29 @@ test('other kinds', () => {
   assert.equal(parseContent('javascript://alert(1)').kind, 'text');
   assert.equal(parseContent('hello world').kind, 'text');
 });
+
+test('fields shown on the details page', () => {
+  const val = (text: string, key: string) => parseContent(text).fields.find((f) => f.key === key);
+  // Email: address, subject and body, from mailto: and MATMSG.
+  assert.equal(val('mailto:a@b.com?subject=Hi%20there&body=Yes', 'to')?.value, 'a@b.com');
+  assert.equal(val('mailto:a@b.com?subject=Hi%20there&body=Yes', 'subject')?.value, 'Hi there');
+  assert.equal(val('mailto:a@b.com?subject=Hi%20there&body=Yes', 'message')?.value, 'Yes');
+  assert.equal(val('MATMSG:TO:a@b.com;SUB:Hello;BODY:See you;;', 'subject')?.value, 'Hello');
+  // A broken escape stays as it was instead of throwing.
+  assert.equal(val('mailto:a@b.com?subject=100%', 'subject')?.value, '100%');
+  // SMS: the message goes along to Messages.
+  const sms = parseContent('SMSTO:+12025550100:Hi there');
+  assert.equal(sms.uri, 'sms:+12025550100&body=Hi%20there');
+  assert.equal(val('sms:+12025550100?body=Hey', 'message')?.value, 'Hey');
+  // Places: latitude and longitude, opened in Maps.
+  const geo = parseContent('geo:31.2304,121.4737');
+  assert.equal(geo.uri, 'https://maps.apple.com/?ll=31.2304,121.4737&q=31.2304,121.4737');
+  assert.equal(val('geo:31.2304,121.4737', 'latitude')?.value, '31.2304');
+  assert.equal(val('geo:31.2304,121.4737', 'longitude')?.value, '121.4737');
+  assert.equal(parseContent('geo:north,south').kind, 'text');
+  // 2FA: the kind of code, translated on the page.
+  const totp = val('otpauth://totp/GitHub:noah?secret=ABC&issuer=GitHub&digits=8&period=60', 'type');
+  assert.equal(totp?.value, 'value.totp');
+  assert.deepEqual(totp?.params, { d: 8, p: 60 });
+  assert.deepEqual(val('otpauth://hotp/x?secret=ABC', 'type')?.params, { d: 6 });
+});

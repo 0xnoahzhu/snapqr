@@ -2,6 +2,7 @@
 // result to every page, so the panel follows along.
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { LANGUAGES, languageName, type LangSetting } from '../../shared/i18n';
+import { KEEP_DAYS, type KeepDays } from '../../shared/types';
 import { DEFAULT_SHORTCUTS, shortcutFromKey, shortcutLabel, type ShortcutKind } from '../../shared/shortcuts';
 import { api } from '../ui/api';
 import { useApp, useAppSync, useT } from '../ui/appStore';
@@ -167,6 +168,23 @@ export function SettingsWindow() {
       <Group title={t('shortcuts')} foot={t('shortcutHint')}>
         <ShortcutRow kind="region" name={t('snapArea')} />
         <ShortcutRow kind="screen" name={t('fullScreen')} />
+      </Group>
+
+      <Group title={t('codes')} foot={s.keepDays ? t('keepHint') : undefined}>
+        <Row name={t('keepFor')}>
+          <select className="select" aria-label={t('keepFor')} value={s.keepDays} onChange={(e) => set({ keepDays: Number(e.target.value) as KeepDays })}>
+            {KEEP_DAYS.map((n) => (
+              <option key={n} value={n}>
+                {n === 0 ? t('keepForever') : n === 1 ? t('keepOneDay') : n === 365 ? t('keepOneYear') : t('keepNDays', { n })}
+              </option>
+            ))}
+          </select>
+        </Row>
+        <Row name="">
+          <button className="pill" style={{ marginLeft: 'auto' }} onClick={() => void api.invoke('history:clear')}>
+            {t('clearAll')}
+          </button>
+        </Row>
       </Group>
 
       <Group title={t('appearance')}>

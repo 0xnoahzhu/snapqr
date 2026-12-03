@@ -1,10 +1,11 @@
 import { app, Menu, nativeImage, Tray, type NativeImage } from 'electron';
-import { updateMenuItem } from './menus';
+import { pickImageFile, updateMenuItem } from './menus';
 import { setTrayBounds, togglePanel } from './panel';
 import { openSettings } from './settingsWindow';
 import { resourcePath } from './paths';
-import { scanFile } from './scan';
+import { scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
 import { t } from './state';
+import { getSettings } from './store';
 
 let tray: Tray | null = null;
 let idle: NativeImage;
@@ -23,15 +24,21 @@ function showAbout(): void {
   app.showAboutPanel();
 }
 
-/** Right click: everything that isn't scanning (that is the panel's and the shortcuts'). */
+/** Right click: every action. The shortcuts show next to Snap Area and Full Screen (they are global, not menu keys). */
 function contextMenu(): Menu {
+  const keys = getSettings().shortcuts;
+  const shortcut = (accel: string) => (accel ? { accelerator: accel, registerAccelerator: false } : {});
   return Menu.buildFromTemplate([
-    { label: t('about', { x: app.getVersion() }), click: () => showAbout() },
+    { label: t('snapArea'), ...shortcut(keys.region), click: () => void scanRegion() },
+    { label: t('fullScreen'), ...shortcut(keys.screen), click: () => void scanScreen() },
+    { label: t('scanCopiedImage'), click: () => void scanClipboard() },
+    { label: t('openImage'), click: () => void pickImageFile() },
     { type: 'separator' },
-    { label: t('settingsMenu'), click: () => openSettings() },
+    { label: t('aboutMenu'), click: () => showAbout() },
+    { label: t('settingsMenu'), accelerator: 'CommandOrControl+,', registerAccelerator: false, click: () => openSettings() },
     ...[updateMenuItem()].filter((i) => i !== null),
     { type: 'separator' },
-    { label: t('quit'), click: () => app.quit() },
+    { label: t('quit'), accelerator: 'CommandOrControl+Q', registerAccelerator: false, click: () => app.quit() },
   ]);
 }
 
@@ -42,9 +49,10 @@ export function createTray(): void {
   tray = new Tray(idle);
   tray.setToolTip('SnapQR');
   tray.setIgnoreDoubleClickEvents(true);
-  // Left click shows or hides the panel in both display modes. Right click has About, Settings (the only way to
-  // the Settings window), Check for Updates and Quit; scanning is in the panel and on the shortcuts.
-  tray.on('click', (_e, bounds) => {
+  // Left click shows or hides the panel (the scanned codes) in both display modes. Right click (or Control-click)
+  // has every action: scanning, About, Settings (the only way to the Settings window), Check for Updates and Quit.
+  tray.on('click', (e, bounds) => {
+    if (e.ctrlKey) return tray?.popUpContextMenu(contextMenu());
     setTrayBounds(bounds);
     togglePanel();
   });

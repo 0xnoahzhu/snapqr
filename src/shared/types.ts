@@ -6,7 +6,7 @@ export type ContentKind = 'url' | 'link' | 'wifi' | 'email' | 'phone' | 'sms' | 
 
 export type FieldKey =
   | 'network' | 'password' | 'security' | 'hidden' | 'name' | 'phone' | 'email' | 'company' | 'jobTitle'
-  | 'website' | 'address' | 'service' | 'account' | 'secret' | 'to' | 'number' | 'message' | 'coords';
+  | 'website' | 'address' | 'service' | 'account' | 'secret' | 'type' | 'to' | 'subject' | 'number' | 'message' | 'latitude' | 'longitude';
 
 export type WarningKey = 'http' | 'userinfo' | 'ip' | 'punycode' | 'shortener' | 'otp';
 
@@ -15,6 +15,8 @@ export interface Field {
   value: string;
   /** The value itself is a translation key (e.g. "value.yes") rather than literal text. */
   translate?: boolean;
+  /** Placeholders for a translated value ("value.totp" takes digits and period). */
+  params?: Record<string, number>;
   /** Hidden by default in the UI (passwords, OTP secrets). */
   secret?: boolean;
 }
@@ -131,6 +133,34 @@ export interface Settings {
   scanToolbar: ToolbarEdge;
   /** Global shortcuts as Electron accelerators; "" is off (main/shortcuts.ts). */
   shortcuts: Shortcuts;
+  /** Scanned codes older than this many days are deleted; 0 keeps them. */
+  keepDays: KeepDays;
+  /** Devices URLs were last opened in, most recent first (the Open in menu lists them). */
+  recentDevices: string[];
+}
+
+export const KEEP_DAYS = [1, 7, 30, 90, 365, 0] as const;
+export type KeepDays = (typeof KEEP_DAYS)[number];
+
+/** One page of saved codes for the panel's list, filtered in the main process so a long list stays quick. */
+export interface CodeQuery {
+  /** Text to look for in the code and its fields (not in secrets). */
+  q: string;
+  /** Scan time range, inclusive, in ms; either may be left out. */
+  from?: number;
+  to?: number;
+  offset: number;
+  limit: number;
+}
+
+export interface CodePage {
+  items: ScanResult[];
+  /** How many codes match the query. */
+  total: number;
+  /** How many codes are saved in all. */
+  all: number;
+  /** Local days ("2026-12-03") that have codes, for the calendar's dots. */
+  days: string[];
 }
 
 /** What the renderers need to draw: settings plus resolved values. */

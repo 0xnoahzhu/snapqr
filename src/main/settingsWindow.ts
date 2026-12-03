@@ -62,6 +62,10 @@ export function openSettings(): void {
   win.center();
 }
 
+export function isSettingsWindow(wc: Electron.WebContents): boolean {
+  return !!win && !win.isDestroyed() && win.webContents === wc;
+}
+
 /** Called by the Settings page whenever its content height changes. */
 export function resizeSettings(sender: Electron.WebContents, height: number): void {
   if (!win || win.webContents !== sender) return;

@@ -4,11 +4,11 @@ import { terminateDecoder } from './decoder';
 import { registerIpc } from './ipc';
 import { installLockDown } from './lockdown';
 import { CAPTURE_SCHEME, registerCaptureProtocol } from './overlay';
-import { createPanel, showPanel } from './panel';
+import { createPanel, sendToPanel, showPanel } from './panel';
 import { registerShortcuts } from './shortcuts';
 import { watchSettingsWindow } from './settingsWindow';
 import { watchState } from './state';
-import { getSettings } from './store';
+import { getSettings, onHistoryChange, onSettingsChange, pruneHistory } from './store';
 import { createTray } from './tray';
 import { startUpdates } from './update';
 
@@ -31,6 +31,13 @@ if (!app.requestSingleInstanceLock()) {
     createPanel();
     createTray();
     registerShortcuts();
+    // Codes older than the "keep for" setting go away at start, every hour, and when the setting changes.
+    onHistoryChange(() => sendToPanel('history:changed', null));
+    pruneHistory();
+    setInterval(() => pruneHistory(), 3_600_000);
+    onSettingsChange((next, prev) => {
+      if (next.keepDays !== prev.keepDays) pruneHistory();
+    });
     // The desktop window is visible from the start; the menu bar panel waits for a click on the icon.
     if (getSettings().mode === 'desktop') showPanel();
     void listBrowsers(); // warm the cache so the open menu appears instantly

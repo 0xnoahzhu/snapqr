@@ -12,6 +12,7 @@ export async function openWith(url: string, target: OpenTarget): Promise<string 
   if (!isWeb(url)) return;
   updateSettings({ lastOpenTarget: target });
   if (target.type === 'device') {
+    updateSettings({ recentDevices: [target.id, ...getSettings().recentDevices.filter((id) => id !== target.id)].slice(0, 3) });
     openInDevice(url, target.id);
     return getDevice(target.id).name;
   }

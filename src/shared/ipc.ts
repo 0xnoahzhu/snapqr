@@ -1,6 +1,6 @@
 // Channels between SnapQR's pages and the main process. The preload script only lets these through.
 import type { ShortcutKind } from './shortcuts';
-import type { AppState, DeviceState, Message, OverlayInit, PermissionState, ResultsPayload, ScanResult, Settings, StatusPayload, Detection } from './types';
+import type { AppState, CodePage, CodeQuery, DeviceState, Message, OverlayInit, PermissionState, ResultsPayload, ScanResult, Settings, StatusPayload, Detection } from './types';
 
 export type RegionChoice =
   | { kind: 'rect'; displayIndex: number; rect: { x: number; y: number; w: number; h: number } }
@@ -21,6 +21,7 @@ export interface InvokeMap {
   'scan:file': [[path: string], void];
   'panel:resize': [[height: number], void];
   'panel:hide': [[], void];
+  'settings:open': [[], void];
   'settings:resize': [[height: number], void];
   /** Sets a global shortcut ("" turns it off); ok is false when the keys are taken and the old one stays. */
   'shortcut:set': [[kind: ShortcutKind, accel: string], { ok: boolean }];
@@ -40,8 +41,16 @@ export interface InvokeMap {
   'permission:close': [[], void];
   'permission:restart': [[], void];
   copy: [[text: string], void];
-  'history:get': [[], ScanResult[]];
-  'history:clear': [[], void];
+  'history:query': [[query: CodeQuery], CodePage];
+  /** Resolves to the removed code and where it was, for Undo. */
+  'history:remove': [[id: string], { item: ScanResult; index: number } | null];
+  'history:restore': [[item: ScanResult, index: number], void];
+  /** Asks first (Settings window); resolves to true when the codes were deleted. */
+  'history:clear': [[], boolean];
+  /** Name of the app that opens a link such as weixin://…; empty when no app on this Mac does. */
+  'link:app': [[uri: string], string];
+  /** Hands a contact card to Contacts, which asks before adding it. */
+  'contact:add': [[text: string], void];
   'overlay:init': [[], OverlayInit | null];
   'overlay:choose': [[choice: RegionChoice], void];
   'device:state': [[], DeviceState | null];
@@ -60,6 +69,10 @@ export interface EventMap {
   'overlay:detections': Detection[];
   'device:state': DeviceState;
   'permission:state': PermissionState;
+  /** The panel hid: next time it opens it starts over (the list, no search, no filter). */
+  'panel:reset': null;
+  /** Saved codes changed (a scan, a removal, clearing, codes expiring). */
+  'history:changed': null;
 }
 
 export type InvokeChannel = keyof InvokeMap;
@@ -67,9 +80,9 @@ export type EventChannel = keyof EventMap;
 
 export const INVOKE_CHANNELS: InvokeChannel[] = [
   'app:state', 'settings:set', 'scan:region', 'scan:screen', 'scan:clipboard', 'scan:pick-file', 'scan:file',
-  'panel:resize', 'panel:hide', 'settings:resize', 'shortcut:set', 'shortcut:pause', 'open:menu', 'open:primary', 'open:external', 'open:search',
-  'open:screen-settings', 'copy', 'history:get', 'history:clear', 'overlay:init', 'overlay:choose',
+  'panel:resize', 'panel:hide', 'settings:open', 'settings:resize', 'shortcut:set', 'shortcut:pause', 'open:menu', 'open:primary', 'open:external', 'open:search',
+  'open:screen-settings', 'copy', 'history:query', 'history:remove', 'history:restore', 'history:clear', 'link:app', 'contact:add', 'overlay:init', 'overlay:choose',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
   'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart',
 ];
-export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'overlay:detections', 'device:state', 'permission:state'];
+export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'overlay:detections', 'device:state', 'permission:state', 'panel:reset', 'history:changed'];

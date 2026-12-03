@@ -6,7 +6,7 @@ import { pagePath, preloadPath } from './paths';
 import { registerUi } from './state';
 import { getSettings, onSettingsChange, updateSettings } from './store';
 
-export const PANEL_WIDTH = 360;
+export const PANEL_WIDTH = 380;
 const MENUBAR_GAP = 6;
 
 /**
@@ -76,6 +76,8 @@ export function createPanel(): BrowserWindow {
     const b = win.getBounds();
     updateSettings({ panelPos: { x: b.x, y: b.y } });
   });
+  // The next time it opens it starts over: the list, no search, no filter, nothing open.
+  win.on('hide', () => win?.webContents.send('panel:reset', null));
   win.on('closed', () => (win = null));
   onSettingsChange((next, prev) => {
     if (!win) return;

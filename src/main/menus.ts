@@ -1,10 +1,9 @@
 import { app, dialog, Menu, nativeImage, type BrowserWindow, type MenuItemConstructorOptions, type NativeImage } from 'electron';
 import { deviceIconMask } from '../shared/deviceIcon';
-import { DEVICE_GROUPS, DEVICES, getDevice, type Device, type DeviceGroup } from '../shared/devices';
+import { DEVICE_GROUPS, DEVICES, isDevice, getDevice, type Device, type DeviceGroup } from '../shared/devices';
 import type { StringKey } from '../shared/i18n';
 import type { OpenTarget } from '../shared/types';
 import { browserIcon, listBrowsers } from './browsers';
-import { openDevicePicker } from './device';
 import { openWith } from './open';
 import { keepPanelOpen, panelWindow } from './panel';
 import { scanFile } from './scan';
@@ -54,10 +53,14 @@ function deviceIcon(d: Device): NativeImage {
   return img;
 }
 
-/** The ▾ next to a result's Open button: browsers, then featured devices by group, then the full device list. */
+/**
+ * The ▾ next to a link's Open button: the default browser and the other browsers, the devices used last, then every
+ * device in a submenu per group. A native menu, so it can be as long as it needs and reach past the panel.
+ */
 export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y: number): Promise<void> {
   if (!/^https?:\/\//i.test(url)) return;
-  const current = getSettings().lastOpenTarget;
+  const s = getSettings();
+  const current = s.lastOpenTarget;
   const browsers = await listBrowsers();
   const def = browsers.find((b) => b.isDefault);
   const item = (label: string, target: OpenTarget, extra: Partial<MenuItemConstructorOptions> = {}): MenuItemConstructorOptions => ({
@@ -67,24 +70,19 @@ export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y
     click: () => void openWith(url, target),
     ...extra,
   });
+  const deviceItem = (d: Device) => item(d.name, { type: 'device', id: d.id }, { sublabel: `${d.w} × ${d.h}`, icon: deviceIcon(d) });
 
-  const template: MenuItemConstructorOptions[] = [item(def ? t('systemDefault', { x: def.name }) : t('systemDefaultPlain'), { type: 'default' }), { type: 'separator' }, { label: t('browsers'), enabled: false }];
-  for (const b of browsers) template.push(item(b.name, { type: 'browser', id: b.id }, { icon: await browserIcon(b) }));
-  if (!browsers.length) template.push({ label: t('noBrowsers'), enabled: false });
+  const template: MenuItemConstructorOptions[] = [item(def ? t('systemDefault', { x: def.name }) : t('systemDefaultPlain'), { type: 'default' })];
+  for (const b of browsers) if (!b.isDefault) template.push(item(b.name, { type: 'browser', id: b.id }, { icon: await browserIcon(b) }));
 
-  const curDevice = current.type === 'device' ? current.id : '';
+  const recent = s.recentDevices.filter(isDevice).map(getDevice);
+  if (recent.length) template.push({ type: 'separator' }, { label: t('recentDevices'), enabled: false }, ...recent.map(deviceItem));
+
+  template.push({ type: 'separator' });
   for (const g of DEVICE_GROUPS) {
-    const list = DEVICES.filter((d) => d.group === g && (d.featured || d.id === curDevice));
+    const list = DEVICES.filter((d) => d.group === g);
     if (!list.length) continue;
-    template.push({ type: 'separator' }, { label: plain(t(GROUP_LABEL[g])), enabled: false });
-    for (const d of list) template.push(item(d.name, { type: 'device', id: d.id }, { sublabel: `${d.w} × ${d.h}`, icon: deviceIcon(d) }));
+    template.push({ label: plain(t(GROUP_LABEL[g])), sublabel: String(list.length), submenu: list.map(deviceItem) });
   }
-  template.push(
-    { type: 'separator' },
-    {
-      label: t('allDevices', { n: DEVICES.length }),
-      click: () => openDevicePicker(url, curDevice ? getDevice(curDevice).id : 'iphone-16-pro'),
-    },
-  );
   void keepPanelOpen(() => new Promise<void>((done) => Menu.buildFromTemplate(template).popup({ window: win, x: Math.round(x), y: Math.round(y), callback: () => done() })));
 }
