@@ -41,7 +41,7 @@
 - **Hình ảnh**: dán ảnh (<kbd>⌘</kbd><kbd>V</kbd>), mở tệp (<kbd>⌘</kbd><kbd>O</kbd>), hoặc thả ảnh vào bảng hay biểu tượng trên thanh menu.
 - **Hiểu nội dung đọc được**: liên kết, Wi-Fi, email, điện thoại, SMS, vị trí, danh bạ, mã thiết lập 2FA và văn bản thuần, mỗi loại đi kèm các thao tác phù hợp. Liên kết sẽ có cảnh báo an toàn khi dùng HTTP không mã hóa, địa chỉ IP trần, tên miền giả mạo và dịch vụ rút gọn liên kết.
 - **Mở liên kết theo cách của bạn**: trong trình duyệt mặc định, bất kỳ trình duyệt nào đã cài, hoặc trên thiết bị mô phỏng.
-- **Cửa sổ thiết bị**: 49 thiết bị (toàn bộ thiết bị của Chrome DevTools cùng vài thiết bị khác) được vẽ với khung thật, vùng an toàn và user agent. Xoay, mở máy gập, chụp màn hình và kéo khung để di chuyển.
+- **Cửa sổ thiết bị**: 48 thiết bị (toàn bộ thiết bị của Chrome DevTools cùng vài thiết bị khác) được vẽ với khung thật, vùng an toàn và user agent. Xoay, mở máy gập, chụp màn hình và kéo khung để di chuyển.
 - **Bảng trên thanh menu hoặc cửa sổ màn hình**: một bảng nằm dưới biểu tượng thanh menu, hoặc một cửa sổ luôn ở trên cùng mà bạn có thể đặt ở bất kỳ đâu.
 - **Cửa sổ cài đặt**: bấm chuột phải vào biểu tượng thanh menu để mở Giới thiệu, Cài đặt, Kiểm tra cập nhật và Thoát. Ngôn ngữ, giao diện, thanh công cụ quét và cập nhật được đặt trong một cửa sổ riêng.
 - **Giao diện Liquid Glass**: giao diện sáng và tối theo hệ thống, với hiệu ứng kính có thể chỉnh độ trong suốt và độ mờ, hoặc nền đặc.

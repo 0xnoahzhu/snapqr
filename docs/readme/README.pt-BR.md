@@ -41,7 +41,7 @@
 - **Imagens**: cole uma imagem (<kbd>⌘</kbd><kbd>V</kbd>), abra um arquivo (<kbd>⌘</kbd><kbd>O</kbd>) ou solte um no painel ou no ícone da barra de menus.
 - **Entende o que lê**: links, Wi-Fi, e-mail, telefone, SMS, localizações, contatos, códigos de configuração de 2FA e texto simples, cada um com as ações certas. Os links recebem alertas de segurança para HTTP sem criptografia, endereços IP diretos, domínios parecidos com outros e encurtadores de links.
 - **Abra links do seu jeito**: no navegador padrão, em qualquer navegador instalado ou em um dispositivo emulado.
-- **Janela de dispositivo**: 49 dispositivos (todos os do Chrome DevTools e mais alguns) desenhados com molduras reais, áreas seguras e user agents. Gire, desdobre os dobráveis, tire capturas de tela e arraste a moldura para movê-la.
+- **Janela de dispositivo**: 48 dispositivos (todos os do Chrome DevTools e mais alguns) desenhados com molduras reais, áreas seguras e user agents. Gire, desdobre os dobráveis, tire capturas de tela e arraste a moldura para movê-la.
 - **Painel na barra de menus ou janela na mesa**: um painel sob o ícone da barra de menus ou uma janela sempre na frente que você pode colocar em qualquer lugar.
 - **Janela de ajustes**: clique com o botão direito no ícone da barra de menus para Sobre, Ajustes, Verificar atualizações e Encerrar. Idioma, aparência, barra de leitura e atualizações ficam em uma janela própria.
 - **Visual Liquid Glass**: aparência clara e escura acompanhando o sistema, com um efeito de vidro de transparência e desfoque ajustáveis, ou um fundo sólido.

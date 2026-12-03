@@ -67,8 +67,6 @@ export interface Device {
   insH?: number[];
   /** Foldables: the unfolded screen and its hinge. */
   span?: { w: number; h: number; hx: number; hw: number };
-  /** In-app browser to imitate (adds its title bar), e.g. "WeChat". */
-  inApp?: string;
 }
 
 export const DEVICE_SOURCE: string = data.source;

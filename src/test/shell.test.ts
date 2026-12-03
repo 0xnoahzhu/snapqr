@@ -4,7 +4,7 @@ import { DEVICES } from '../shared/devices';
 import { deviceView } from '../shared/shell';
 
 test('every device lays out in every orientation', () => {
-  assert.equal(DEVICES.length, 49);
+  assert.equal(DEVICES.length, 48);
   assert.equal(new Set(DEVICES.map((d) => d.id)).size, DEVICES.length);
   for (const d of DEVICES) {
     for (const [land, span] of [[false, false], [true, false], [false, true]] as const) {

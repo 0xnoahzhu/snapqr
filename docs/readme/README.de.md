@@ -41,7 +41,7 @@
 - **Bilder**: Füge ein Bild ein (<kbd>⌘</kbd><kbd>V</kbd>), öffne eine Datei (<kbd>⌘</kbd><kbd>O</kbd>) oder zieh eine auf das Panel oder das Menüleistensymbol.
 - **Versteht, was es liest**: Links, Wi-Fi, E-Mail, Telefon, SMS, Orte, Kontakte, 2FA-Einrichtungscodes und reiner Text, jeweils mit den passenden Aktionen. Bei Links warnt SnapQR vor unverschlüsseltem HTTP, nackten IP-Adressen, täuschend ähnlichen Domains und Linkverkürzern.
 - **Links öffnen, wie du willst**: im Standardbrowser, in jedem installierten Browser oder auf einem emulierten Gerät.
-- **Gerätefenster**: 49 Geräte (alle Geräte aus Chrome DevTools plus ein paar weitere), dargestellt mit echten Rahmen, Safe Areas und User-Agents. Drehen, Foldables aufklappen, Screenshots aufnehmen und den Rahmen zum Verschieben ziehen.
+- **Gerätefenster**: 48 Geräte (alle Geräte aus Chrome DevTools plus ein paar weitere), dargestellt mit echten Rahmen, Safe Areas und User-Agents. Drehen, Foldables aufklappen, Screenshots aufnehmen und den Rahmen zum Verschieben ziehen.
 - **Menüleisten-Panel oder Desktop-Fenster**: ein Panel unter dem Menüleistensymbol oder ein Fenster, das immer im Vordergrund bleibt und das du überall platzieren kannst.
 - **Einstellungsfenster**: Ein Rechtsklick auf das Menüleistensymbol zeigt Über, Einstellungen, Nach Updates suchen und Beenden. Sprache, Erscheinungsbild, Scan-Leiste und Updates stellst du in einem eigenen Fenster ein.
 - **Liquid-Glass-Look**: helles und dunkles Erscheinungsbild passend zum System, mit einem Glaseffekt, dessen Transparenz und Unschärfe du einstellen kannst, oder mit deckendem Hintergrund.

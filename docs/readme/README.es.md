@@ -41,7 +41,7 @@
 - **Imágenes**: pega una imagen (<kbd>⌘</kbd><kbd>V</kbd>), abre un archivo (<kbd>⌘</kbd><kbd>O</kbd>) o suelta uno en el panel o en el icono de la barra de menús.
 - **Entiende lo que lee**: enlaces, Wi-Fi, correo, teléfono, SMS, ubicaciones, contactos, códigos de configuración de 2FA y texto sin formato, cada uno con las acciones adecuadas. Los enlaces muestran avisos de seguridad ante HTTP sin cifrar, direcciones IP directas, dominios que imitan a otros y acortadores de enlaces.
 - **Abre los enlaces a tu manera**: en el navegador predeterminado, en cualquier navegador instalado o en un dispositivo emulado.
-- **Ventana de dispositivo**: 49 dispositivos (todos los de Chrome DevTools y algunos más) dibujados con marcos reales, áreas seguras y user agents. Gíralos, despliega los plegables, haz capturas de pantalla y arrastra el marco para moverlo.
+- **Ventana de dispositivo**: 48 dispositivos (todos los de Chrome DevTools y algunos más) dibujados con marcos reales, áreas seguras y user agents. Gíralos, despliega los plegables, haz capturas de pantalla y arrastra el marco para moverlo.
 - **Panel en la barra de menús o ventana de escritorio**: un panel bajo el icono de la barra de menús o una ventana siempre visible que puedes colocar donde quieras.
 - **Ventana de ajustes**: haz clic derecho en el icono de la barra de menús para Acerca de, Ajustes, Buscar actualizaciones y Salir. El idioma, el aspecto, la barra de escaneo y las actualizaciones se configuran en su propia ventana.
 - **Aspecto Liquid Glass**: apariencia clara y oscura según el sistema, con un efecto de cristal cuya transparencia y desenfoque puedes ajustar, o un fondo sólido.

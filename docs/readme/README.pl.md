@@ -41,7 +41,7 @@
 - **Obrazy**: wklej obraz (<kbd>⌘</kbd><kbd>V</kbd>), otwórz plik (<kbd>⌘</kbd><kbd>O</kbd>) lub upuść go na panel albo ikonę na pasku menu.
 - **Rozumie, co czyta**: linki, Wi-Fi, e-mail, telefon, SMS, lokalizacje, kontakty, kody konfiguracji 2FA i zwykły tekst — każdy z odpowiednimi akcjami. Przy linkach pojawiają się ostrzeżenia o nieszyfrowanym HTTP, gołych adresach IP, łudząco podobnych domenach i skracaczach linków.
 - **Otwieraj linki po swojemu**: w domyślnej przeglądarce, w dowolnej zainstalowanej przeglądarce lub na emulowanym urządzeniu.
-- **Okno urządzenia**: 49 urządzeń (wszystkie z Chrome DevTools i kilka dodatkowych) z prawdziwymi ramkami, bezpiecznymi obszarami i user agentami. Obracaj je, rozkładaj składane, rób zrzuty ekranu i przeciągaj ramkę, aby ją przesunąć.
+- **Okno urządzenia**: 48 urządzeń (wszystkie z Chrome DevTools i kilka dodatkowych) z prawdziwymi ramkami, bezpiecznymi obszarami i user agentami. Obracaj je, rozkładaj składane, rób zrzuty ekranu i przeciągaj ramkę, aby ją przesunąć.
 - **Panel na pasku menu lub okno na biurku**: panel pod ikoną na pasku menu albo okno zawsze na wierzchu, które możesz umieścić w dowolnym miejscu.
 - **Okno ustawień**: kliknij prawym przyciskiem ikonę na pasku menu, aby zobaczyć Informacje, Ustawienia, Sprawdź aktualizacje i Zakończ. Język, wygląd, pasek skanowania i aktualizacje ustawiasz w osobnym oknie.
 - **Wygląd Liquid Glass**: jasny i ciemny motyw zgodny z systemem, z efektem szkła o regulowanej przezroczystości i rozmyciu albo z pełnym tłem.

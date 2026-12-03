@@ -41,7 +41,7 @@
 - **Afbeeldingen**: plak een afbeelding (<kbd>⌘</kbd><kbd>V</kbd>), open een bestand (<kbd>⌘</kbd><kbd>O</kbd>) of sleep er een naar het paneel of het menubalksymbool.
 - **Begrijpt wat het leest**: links, Wi-Fi, e-mail, telefoon, sms, locaties, contacten, 2FA-instelcodes en platte tekst, elk met de juiste acties. Bij links verschijnen veiligheidswaarschuwingen voor onversleuteld HTTP, kale IP-adressen, misleidend gelijkende domeinen en linkverkorters.
 - **Open links zoals jij wilt**: in de standaardbrowser, in elke geïnstalleerde browser of op een geëmuleerd apparaat.
-- **Apparaatvenster**: 49 apparaten (alle apparaten uit Chrome DevTools plus een paar extra) met echte frames, veilige zones en user agents. Draai ze, vouw vouwbare toestellen open, maak schermafbeeldingen en sleep het frame om het te verplaatsen.
+- **Apparaatvenster**: 48 apparaten (alle apparaten uit Chrome DevTools plus een paar extra) met echte frames, veilige zones en user agents. Draai ze, vouw vouwbare toestellen open, maak schermafbeeldingen en sleep het frame om het te verplaatsen.
 - **Menubalkpaneel of bureaubladvenster**: een paneel onder het menubalksymbool, of een venster dat altijd bovenaan blijft en dat je overal kunt neerzetten.
 - **Instellingenvenster**: klik met de rechtermuisknop op het menubalksymbool voor Over, Instellingen, Zoek naar updates en Stop. Taal, weergave, de scanbalk en updates stel je in een eigen venster in.
 - **Liquid Glass-uiterlijk**: lichte en donkere weergave die het systeem volgt, met een glaseffect waarvan je de transparantie en vervaging kunt instellen, of een ondoorzichtige achtergrond.

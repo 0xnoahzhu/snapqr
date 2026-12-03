@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { CHROME_DEVICE_COUNT, DEVICE_GROUPS, DEVICES, getDevice, type DeviceGroup } from '../../shared/devices';
 import type { StringKey } from '../../shared/i18n';
 import type { DeviceAction } from '../../shared/ipc';
-import { IN_APP_BAR, type ShellPart } from '../../shared/shell';
+import type { ShellPart } from '../../shared/shell';
 import type { DeviceState, Message } from '../../shared/types';
 import { api } from '../ui/api';
 import { useAppSync, useT } from '../ui/appStore';
@@ -135,28 +135,6 @@ export function DeviceUi() {
           <div style={{ position: 'absolute', left: v.page.x, top: v.page.y, width: v.page.w, height: v.page.h, borderRadius: v.page.r, boxShadow: `0 0 0 ${Math.ceil(Math.max(v.screen.w, v.screen.h))}px ${state.screen.bg}`, overflow: 'hidden' }}>
             {state.snapshot && <img src={state.snapshot} alt="" draggable={false} style={{ display: 'block', width: '100%', height: '100%' }} />}
           </div>
-          {dev.inApp && (
-            <div
-              style={{
-                position: 'absolute',
-                left: v.page.x,
-                top: v.page.y - IN_APP_BAR * v.scale,
-                width: v.page.w,
-                height: IN_APP_BAR * v.scale,
-                background: '#ededed',
-                color: '#1d1d1f',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: `0 ${14 * v.scale}px`,
-                fontSize: 15 * v.scale,
-              }}
-            >
-              <Icon name="close" size={18 * v.scale} />
-              <span style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '70%' }}>{state.title || dev.inApp}</span>
-              <Icon name="more" size={18 * v.scale} />
-            </div>
-          )}
         </div>
         {v.over.map((p, i) => (
           <Part key={i} p={p} dark={state.screen.dark} />
