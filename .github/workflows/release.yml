@@ -97,10 +97,12 @@ jobs:
           APPLE_API_KEY: ${{ runner.temp }}/AuthKey.p8
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          # The build number (CFBundleVersion, shown in brackets in About SnapQR) counts this workflow's runs.
+          BUILD_NUMBER: ${{ github.run_number }}
         # Packages are built only here, never on a developer's Mac.
         run: |
           npm run build
-          npx electron-builder --mac --publish never
+          npx electron-builder --mac --publish never -c.buildVersion="$BUILD_NUMBER"
 
       - name: Check the signature and notarization
         run: |
@@ -108,6 +110,8 @@ jobs:
             codesign --verify --deep --strict --verbose=2 "$app"
             spctl --assess --type execute --verbose=2 "$app"
             xcrun stapler validate "$app"
+            plist="$app/Contents/Info.plist"
+            echo "$app: version $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$plist") (build $(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$plist"))"
           done
 
       - name: Publish the release
