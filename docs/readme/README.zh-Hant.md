@@ -1,0 +1,73 @@
+<p align="center"><img src="../../build/icon.png" width="128" height="128" alt="SnapQR 圖示"></p>
+
+<h1 align="center">SnapQR</h1>
+
+<p align="center">從 macOS 選單列掃描螢幕上的 QR 碼。</p>
+
+<p align="center">
+<a href="../../README.md">English</a> ·
+<a href="README.zh.md">简体中文</a> ·
+<b>繁體中文</b> ·
+<a href="README.ja.md">日本語</a> ·
+<a href="README.ko.md">한국어</a> ·
+<a href="README.es.md">Español</a> ·
+<a href="README.fr.md">Français</a> ·
+<a href="README.de.md">Deutsch</a> ·
+<a href="README.it.md">Italiano</a> ·
+<a href="README.pt-BR.md">Português (Brasil)</a> ·
+<a href="README.ru.md">Русский</a> ·
+<a href="README.tr.md">Türkçe</a> ·
+<a href="README.pl.md">Polski</a> ·
+<a href="README.nl.md">Nederlands</a> ·
+<a href="README.id.md">Bahasa Indonesia</a> ·
+<a href="README.vi.md">Tiếng Việt</a> ·
+<a href="README.th.md">ไทย</a> ·
+<a href="README.ar.md">العربية</a> ·
+<a href="README.hi.md">हिन्दी</a> ·
+<a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
+<img src="../screenshots/overview-light.png" width="720" alt="SnapQR 面板，旁邊是在 iPhone 16 Pro 裝置視窗中開啟的頁面">
+</picture>
+</p>
+
+## 功能
+
+- **框選辨識**（<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>）：自動標示螢幕上的條碼；可點選其中一個、一次掃描全部，或拖曳框選一個區域。
+- **全螢幕辨識**（<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>）：一次掃描所有顯示器，並列出找到的每個條碼。
+- **圖片**：貼上圖片（<kbd>⌘</kbd><kbd>V</kbd>）、開啟檔案（<kbd>⌘</kbd><kbd>O</kbd>），或將圖片拖放到面板或選單列圖示上。
+- **看懂內容**：連結、Wi-Fi、電子郵件、電話、簡訊、位置、聯絡人、雙重驗證（2FA）設定碼與純文字，各自提供合適的操作。遇到未加密的 HTTP、直接使用的 IP 位址、仿冒網域與短網址時，會提出安全警告。
+- **用你習慣的方式開啟連結**：使用預設瀏覽器、任何已安裝的瀏覽器，或模擬裝置開啟。
+- **裝置視窗**：49 款裝置（Chrome DevTools 的所有裝置，外加幾款），呈現真實的外框、安全區域與 User Agent。可旋轉、展開摺疊機、拍攝截圖，拖曳外框即可移動。
+- **選單列面板或桌面視窗**：選單列圖示下方的面板，或是可放在任何位置、永遠置頂的視窗。
+- **Liquid Glass 外觀**：淺色與深色外觀跟隨系統，可選擇透明度與模糊程度皆可調整的玻璃效果，或不透明背景。
+- **20 種語言**，預設跟隨系統語言。
+- **歷史記錄**：保留最近的掃描結果。
+
+## 截圖
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
+<img src="../screenshots/panel-light.png" width="720" alt="在一張圖片中找到三個條碼，未加密的 HTTP 連結附有安全警告，旁邊是設定畫面">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/devices-dark.png">
+<img src="../screenshots/devices-light.png" width="360" alt="裝置視窗中開啟的裝置列表">
+</picture>
+</p>
+
+## 系統需求
+
+- macOS 13 或以上版本，Apple silicon 或 Intel。
+- 「螢幕錄製」權限，第一次掃描螢幕時會詢問。
+
+## 授權條款
+
+[Apache License 2.0](../../LICENSE)

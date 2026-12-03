@@ -1,0 +1,73 @@
+<p align="center"><img src="../../build/icon.png" width="128" height="128" alt="SnapQR 아이콘"></p>
+
+<h1 align="center">SnapQR</h1>
+
+<p align="center">macOS 메뉴 막대에서 화면 속 QR 코드를 스캔하세요.</p>
+
+<p align="center">
+<a href="../../README.md">English</a> ·
+<a href="README.zh.md">简体中文</a> ·
+<a href="README.zh-Hant.md">繁體中文</a> ·
+<a href="README.ja.md">日本語</a> ·
+<b>한국어</b> ·
+<a href="README.es.md">Español</a> ·
+<a href="README.fr.md">Français</a> ·
+<a href="README.de.md">Deutsch</a> ·
+<a href="README.it.md">Italiano</a> ·
+<a href="README.pt-BR.md">Português (Brasil)</a> ·
+<a href="README.ru.md">Русский</a> ·
+<a href="README.tr.md">Türkçe</a> ·
+<a href="README.pl.md">Polski</a> ·
+<a href="README.nl.md">Nederlands</a> ·
+<a href="README.id.md">Bahasa Indonesia</a> ·
+<a href="README.vi.md">Tiếng Việt</a> ·
+<a href="README.th.md">ไทย</a> ·
+<a href="README.ar.md">العربية</a> ·
+<a href="README.hi.md">हिन्दी</a> ·
+<a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
+<img src="../screenshots/overview-light.png" width="720" alt="SnapQR 패널과 iPhone 16 Pro 기기 창에서 연 페이지">
+</picture>
+</p>
+
+## 기능
+
+- **영역 선택** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): 화면의 코드를 자동으로 강조 표시합니다. 하나를 클릭하거나, 모두 스캔하거나, 드래그해 영역을 선택하세요.
+- **전체 화면** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): 모든 디스플레이를 한 번에 스캔하고 찾은 코드를 모두 보여 줍니다.
+- **이미지**: 이미지를 붙여 넣거나(<kbd>⌘</kbd><kbd>V</kbd>), 파일을 열거나(<kbd>⌘</kbd><kbd>O</kbd>), 패널이나 메뉴 막대 아이콘에 끌어다 놓으세요.
+- **내용을 이해합니다**: 링크, Wi-Fi, 이메일, 전화, SMS, 위치, 연락처, 2단계 인증(2FA) 설정 코드, 일반 텍스트를 인식하고 각각에 맞는 동작을 제공합니다. 링크에 암호화되지 않은 HTTP, IP 주소 그대로의 주소, 비슷하게 위장한 도메인, 단축 URL이 쓰이면 안전 경고를 표시합니다.
+- **원하는 방식으로 링크 열기**: 기본 브라우저, 설치된 다른 브라우저, 또는 에뮬레이션된 기기에서 엽니다.
+- **기기 창**: 49개 기기(Chrome DevTools의 모든 기기와 몇 가지 추가 기기)를 실제 프레임, 안전 영역, 사용자 에이전트와 함께 그립니다. 회전하고, 폴더블을 펼치고, 스크린샷을 찍고, 프레임을 드래그해 옮길 수 있습니다.
+- **메뉴 막대 패널 또는 데스크톱 창**: 메뉴 막대 아이콘 아래에 열리는 패널, 또는 원하는 곳에 둘 수 있는 항상 위에 있는 창.
+- **Liquid Glass 스타일**: 시스템을 따르는 라이트·다크 모드와 함께, 투명도와 흐림을 조절할 수 있는 유리 효과나 불투명 배경을 고를 수 있습니다.
+- **20개 언어** 지원, 기본적으로 시스템 언어를 따릅니다.
+- 최근 스캔 **기록**.
+
+## 스크린샷
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
+<img src="../screenshots/panel-light.png" width="720" alt="이미지 하나에서 찾은 코드 세 개와 암호화되지 않은 HTTP 링크의 안전 경고, 옆에는 설정 화면">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/devices-dark.png">
+<img src="../screenshots/devices-light.png" width="360" alt="기기 창에 열린 기기 목록">
+</picture>
+</p>
+
+## 요구 사항
+
+- macOS 13 이상, Apple silicon 또는 Intel.
+- 화면 기록 권한(처음 화면을 스캔할 때 요청합니다).
+
+## 라이선스
+
+[Apache License 2.0](../../LICENSE)

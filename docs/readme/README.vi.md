@@ -1,0 +1,73 @@
+<p align="center"><img src="../../build/icon.png" width="128" height="128" alt="Biểu tượng SnapQR"></p>
+
+<h1 align="center">SnapQR</h1>
+
+<p align="center">Quét mã QR trên màn hình ngay từ thanh menu macOS.</p>
+
+<p align="center">
+<a href="../../README.md">English</a> ·
+<a href="README.zh.md">简体中文</a> ·
+<a href="README.zh-Hant.md">繁體中文</a> ·
+<a href="README.ja.md">日本語</a> ·
+<a href="README.ko.md">한국어</a> ·
+<a href="README.es.md">Español</a> ·
+<a href="README.fr.md">Français</a> ·
+<a href="README.de.md">Deutsch</a> ·
+<a href="README.it.md">Italiano</a> ·
+<a href="README.pt-BR.md">Português (Brasil)</a> ·
+<a href="README.ru.md">Русский</a> ·
+<a href="README.tr.md">Türkçe</a> ·
+<a href="README.pl.md">Polski</a> ·
+<a href="README.nl.md">Nederlands</a> ·
+<a href="README.id.md">Bahasa Indonesia</a> ·
+<b>Tiếng Việt</b> ·
+<a href="README.th.md">ไทย</a> ·
+<a href="README.ar.md">العربية</a> ·
+<a href="README.hi.md">हिन्दी</a> ·
+<a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
+<img src="../screenshots/overview-light.png" width="720" alt="Bảng SnapQR bên cạnh một trang được mở trong cửa sổ thiết bị iPhone 16 Pro">
+</picture>
+</p>
+
+## Tính năng
+
+- **Chọn vùng** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): mã trên màn hình được tự động làm nổi bật; nhấp vào một mã, quét tất cả, hoặc kéo để chọn một vùng.
+- **Toàn màn hình** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): quét mọi màn hình cùng lúc và liệt kê mọi mã tìm thấy.
+- **Hình ảnh**: dán ảnh (<kbd>⌘</kbd><kbd>V</kbd>), mở tệp (<kbd>⌘</kbd><kbd>O</kbd>), hoặc thả ảnh vào bảng hay biểu tượng trên thanh menu.
+- **Hiểu nội dung đọc được**: liên kết, Wi-Fi, email, điện thoại, SMS, vị trí, danh bạ, mã thiết lập 2FA và văn bản thuần, mỗi loại đi kèm các thao tác phù hợp. Liên kết sẽ có cảnh báo an toàn khi dùng HTTP không mã hóa, địa chỉ IP trần, tên miền giả mạo và dịch vụ rút gọn liên kết.
+- **Mở liên kết theo cách của bạn**: trong trình duyệt mặc định, bất kỳ trình duyệt nào đã cài, hoặc trên thiết bị mô phỏng.
+- **Cửa sổ thiết bị**: 49 thiết bị (toàn bộ thiết bị của Chrome DevTools cùng vài thiết bị khác) được vẽ với khung thật, vùng an toàn và user agent. Xoay, mở máy gập, chụp màn hình và kéo khung để di chuyển.
+- **Bảng trên thanh menu hoặc cửa sổ màn hình**: một bảng nằm dưới biểu tượng thanh menu, hoặc một cửa sổ luôn ở trên cùng mà bạn có thể đặt ở bất kỳ đâu.
+- **Giao diện Liquid Glass**: giao diện sáng và tối theo hệ thống, với hiệu ứng kính có thể chỉnh độ trong suốt và độ mờ, hoặc nền đặc.
+- **20 ngôn ngữ**, mặc định theo ngôn ngữ hệ thống.
+- **Lịch sử** các lần quét gần đây.
+
+## Ảnh chụp màn hình
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
+<img src="../screenshots/panel-light.png" width="720" alt="Ba mã được tìm thấy trong một ảnh, kèm cảnh báo an toàn cho liên kết HTTP không mã hóa, bên cạnh màn hình cài đặt">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../screenshots/devices-dark.png">
+<img src="../screenshots/devices-light.png" width="360" alt="Danh sách thiết bị mở trong cửa sổ thiết bị">
+</picture>
+</p>
+
+## Yêu cầu
+
+- macOS 13 trở lên, Apple silicon hoặc Intel.
+- Quyền Ghi màn hình, được yêu cầu vào lần đầu bạn quét màn hình.
+
+## Giấy phép
+
+[Apache License 2.0](../../LICENSE)
