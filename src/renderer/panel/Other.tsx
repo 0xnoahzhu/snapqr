@@ -5,6 +5,7 @@ import { AppIcon, Icon } from '../ui/Icon';
 import { dragRegion, HistoryRow, noDrag } from './Home';
 import { usePanel } from './store';
 
+/** A page's header: back to the home view, its title, and its own actions. */
 export function SubHeader({ title, right }: { title: string; right?: ReactNode }) {
   const t = useT();
   const go = usePanel((s) => s.go);
@@ -19,9 +20,12 @@ export function SubHeader({ title, right }: { title: string; right?: ReactNode }
       </span>
       <span style={{ display: 'flex', alignItems: 'center', gap: 2, ...noDrag }}>
         {right}
-        <button className="icon-btn" aria-label={t('close')} title={t('close')} onClick={() => (desktop ? go('home') : void api.invoke('panel:hide'))}>
-          <Icon name="close" size={14} />
-        </button>
+        {/* Like the home header: the desktop window has Hide; the menu bar panel closes when you click elsewhere. */}
+        {desktop && (
+          <button className="icon-btn" aria-label={t('hide')} title={t('hide')} onClick={() => void api.invoke('panel:hide')}>
+            <Icon name="minus" />
+          </button>
+        )}
       </span>
     </div>
   );
