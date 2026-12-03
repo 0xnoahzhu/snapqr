@@ -18,6 +18,7 @@
     "release": "node scripts/release.mjs"
   },
   "dependencies": {
+    "koffi": "^3.4.0",
     "zxing-wasm": "^3.1.8"
   },
   "devDependencies": {
@@ -51,7 +52,8 @@
     "files": [
       "dist/**/*",
       "!dist/test/**",
-      "package.json"
+      "package.json",
+      "!node_modules/@koromix/**"
     ],
     "asarUnpack": [
       "dist/main/decode-worker.js",
@@ -87,6 +89,12 @@
             "arm64",
             "x64"
           ]
+        }
+      ],
+      "extraResources": [
+        {
+          "from": "natives/koffi/darwin_${arch}",
+          "to": "koffi/darwin_${arch}"
         }
       ],
       "extendInfo": {

@@ -130,7 +130,7 @@
   "transparency": "Transparency",
   "blur": "Blur",
   "blurLevels": "Off|Subtle|Soft|Medium|Strong",
-  "blurHint": "Off blurs nothing, so what is behind the panel shows through clearly. The other levels use macOS system materials.",
+  "blurHint": "Off shows what is behind the panel clearly. Each level up frosts it more.",
   "modeMenubarShort": "Menu bar",
   "modeDesktopShort": "Desktop window",
 

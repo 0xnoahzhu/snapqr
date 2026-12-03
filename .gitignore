@@ -161,3 +161,6 @@ release/
 
 # macOS
 .DS_Store
+
+# koffi native modules for packaging (scripts/koffi-natives.mjs)
+natives/

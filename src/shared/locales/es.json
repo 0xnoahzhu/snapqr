@@ -130,7 +130,7 @@
   "transparency": "Transparencia",
   "blur": "Desenfoque",
   "blurLevels": "No|Sutil|Suave|Medio|Intenso",
-  "blurHint": "Sin desenfoque, lo que hay detrás del panel se ve con claridad. Los demás niveles usan materiales del sistema macOS.",
+  "blurHint": "Desactivado deja ver con claridad lo que hay detrás del panel. Cada nivel lo esmerila más.",
   "modeMenubarShort": "Barra de menús",
   "modeDesktopShort": "Ventana de escritorio",
 

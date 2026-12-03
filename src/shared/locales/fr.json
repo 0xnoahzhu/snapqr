@@ -130,7 +130,7 @@
   "transparency": "Transparence",
   "blur": "Flou",
   "blurLevels": "Non|Subtil|Doux|Moyen|Fort",
-  "blurHint": "Sans flou, ce qui se trouve derrière le panneau reste bien visible. Les autres niveaux utilisent les matériaux système de macOS.",
+  "blurHint": "Désactivé laisse voir nettement ce qui est derrière le panneau. Chaque niveau le dépolit davantage.",
   "modeMenubarShort": "Barre des menus",
   "modeDesktopShort": "Fenêtre de bureau",
 

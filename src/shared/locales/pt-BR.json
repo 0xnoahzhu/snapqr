@@ -130,7 +130,7 @@
   "transparency": "Transparência",
   "blur": "Desfoque",
   "blurLevels": "Não|Sutil|Suave|Médio|Forte",
-  "blurHint": "Sem desfoque, o que está atrás do painel aparece com nitidez. Os outros níveis usam materiais do sistema macOS.",
+  "blurHint": "Desativado mostra com clareza o que está atrás do painel. Cada nível o deixa mais fosco.",
   "modeMenubarShort": "Barra de menus",
   "modeDesktopShort": "Janela na mesa",
 

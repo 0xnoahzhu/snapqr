@@ -130,7 +130,7 @@
   "transparency": "Độ trong suốt",
   "blur": "Làm mờ",
   "blurLevels": "Tắt|Nhẹ|Dịu|Vừa|Mạnh",
-  "blurHint": "Khi tắt, không làm mờ nên nội dung phía sau bảng hiện rõ. Các mức khác dùng vật liệu hệ thống của macOS.",
+  "blurHint": "Tắt cho thấy rõ những gì phía sau bảng. Mỗi mức cao hơn làm mờ nhiều hơn.",
   "modeMenubarShort": "Thanh menu",
   "modeDesktopShort": "Cửa sổ màn hình",
 

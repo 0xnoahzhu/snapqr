@@ -130,7 +130,7 @@
   "transparency": "透明度",
   "blur": "模糊",
   "blurLevels": "關|輕微|柔和|中等|強",
-  "blurHint": "關閉時不做模糊，面板後方的內容清晰可見；其他段位使用 macOS 系統材質。",
+  "blurHint": "關閉時面板後面的內容清晰可見，檔位越高，霧面越重。",
   "modeMenubarShort": "選單列",
   "modeDesktopShort": "桌面視窗",
 

@@ -1,5 +1,6 @@
 import { app, BrowserWindow, screen, type Rectangle } from 'electron';
 import type { Settings } from '../shared/types';
+import { setGlassAlpha } from './glassAlpha';
 import { devToolsAllowed } from './lockdown';
 import { pagePath, preloadPath } from './paths';
 import { registerUi } from './state';
@@ -8,8 +9,11 @@ import { getSettings, onSettingsChange, updateSettings } from './store';
 export const PANEL_WIDTH = 360;
 const MENUBAR_GAP = 6;
 
-/** Glass blur levels 1..4 → macOS materials, from the lightest to the strongest frosting. Level 0 has none. */
-const MATERIALS = ['popover', 'menu', 'sidebar', 'under-window'] as const;
+/**
+ * Glass blur levels 1..4 → how strongly the macOS material shows (main/glassAlpha.ts): the rest is a clear view of
+ * what is behind the panel. Level 0 has no material at all.
+ */
+const BLUR_STRENGTH = [0.45, 0.65, 0.82, 1];
 
 let win: BrowserWindow | null = null;
 let height = 420;
@@ -23,7 +27,9 @@ let blurHiddenAt = 0;
 
 function applyEffect(w: BrowserWindow, s: Settings): void {
   if (process.platform !== 'darwin') return;
-  w.setVibrancy(s.effect === 'glass' && s.blurLevel > 0 ? MATERIALS[s.blurLevel - 1] ?? 'menu' : null);
+  const blur = s.effect === 'glass' && s.blurLevel > 0;
+  w.setVibrancy(blur ? 'popover' : null);
+  if (blur) setGlassAlpha(w, BLUR_STRENGTH[s.blurLevel - 1] ?? 1);
 }
 
 function applyMode(w: BrowserWindow, s: Settings): void {

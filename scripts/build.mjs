@@ -12,7 +12,8 @@ const dev = process.argv.includes('--dev');
 rmSync(out, { recursive: true, force: true });
 
 const common = { bundle: true, sourcemap: dev ? 'inline' : false, minify: !dev, logLevel: 'info', absWorkingDir: root };
-const node = { ...common, platform: 'node', format: 'cjs', target: 'node24', external: ['electron'] };
+// koffi stays a real module: it finds its native binary next to itself, or in the app's Resources when packaged.
+const node = { ...common, platform: 'node', format: 'cjs', target: 'node24', external: ['electron', 'koffi'] };
 
 await Promise.all([
   build({ ...node, entryPoints: { index: 'src/main/index.ts', 'decode-worker': 'src/main/decode-worker.ts' }, outdir: join(out, 'main') }),

@@ -130,7 +130,7 @@
   "transparency": "Transparantie",
   "blur": "Vervaging",
   "blurLevels": "Uit|Subtiel|Zacht|Gemiddeld|Sterk",
-  "blurHint": "Zonder vervaging is goed te zien wat achter het paneel ligt. De andere niveaus gebruiken systeemmaterialen van macOS.",
+  "blurHint": "Uit toont duidelijk wat achter het paneel ligt. Elk niveau maakt het matter.",
   "modeMenubarShort": "Menubalk",
   "modeDesktopShort": "Bureaubladvenster",
 

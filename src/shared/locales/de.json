@@ -130,7 +130,7 @@
   "transparency": "Transparenz",
   "blur": "Unschärfe",
   "blurLevels": "Aus|Dezent|Weich|Mittel|Stark",
-  "blurHint": "Ohne Unschärfe bleibt gut sichtbar, was hinter dem Panel liegt. Die anderen Stufen nutzen macOS-Systemmaterialien.",
+  "blurHint": "Aus zeigt klar, was hinter dem Fenster liegt. Jede Stufe macht es milchiger.",
   "modeMenubarShort": "Menüleiste",
   "modeDesktopShort": "Desktop-Fenster",
 

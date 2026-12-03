@@ -118,7 +118,7 @@
   "transparency": "Saydamlık",
   "blur": "Bulanıklık",
   "blurLevels": "Kapalı|Hafif|Yumuşak|Orta|Güçlü",
-  "blurHint": "Kapalıyken bulanıklaştırma yapılmaz, panelin arkası net görünür. Diğer düzeyler macOS sistem malzemelerini kullanır.",
+  "blurHint": "Kapalıyken panelin arkası net görünür. Her seviye onu daha buzlu yapar.",
   "modeMenubarShort": "Menü çubuğu",
   "modeDesktopShort": "Masaüstü penceresi",
   "devices": "Aygıtlar",

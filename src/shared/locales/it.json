@@ -130,7 +130,7 @@
   "transparency": "Trasparenza",
   "blur": "Sfocatura",
   "blurLevels": "No|Leggera|Morbida|Media|Forte",
-  "blurHint": "Senza sfocatura ciò che sta dietro al pannello si vede chiaramente. Gli altri livelli usano i materiali di sistema di macOS.",
+  "blurHint": "Disattivata mostra chiaramente cosa c’è dietro il pannello. Ogni livello lo rende più smerigliato.",
   "modeMenubarShort": "Barra dei menu",
   "modeDesktopShort": "Finestra sulla scrivania",
 

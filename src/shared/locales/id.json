@@ -130,7 +130,7 @@
   "transparency": "Transparansi",
   "blur": "Buram",
   "blurLevels": "Mati|Tipis|Lembut|Sedang|Kuat",
-  "blurHint": "Tanpa buram, isi di balik panel terlihat jelas. Tingkat lainnya memakai material sistem macOS.",
+  "blurHint": "Mati memperlihatkan dengan jelas apa yang ada di balik panel. Tiap tingkat membuatnya makin buram.",
   "modeMenubarShort": "Bar menu",
   "modeDesktopShort": "Jendela desktop",
 

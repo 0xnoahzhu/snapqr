@@ -130,7 +130,7 @@
   "transparency": "Przezroczystość",
   "blur": "Rozmycie",
   "blurLevels": "Wył.|Subtelne|Delikatne|Średnie|Mocne",
-  "blurHint": "Bez rozmycia to, co jest za panelem, widać wyraźnie. Pozostałe poziomy korzystają z materiałów systemowych macOS.",
+  "blurHint": "Wył. pokazuje wyraźnie to, co za panelem. Każdy poziom bardziej go matowi.",
   "modeMenubarShort": "Pasek menu",
   "modeDesktopShort": "Okno na biurku",
 

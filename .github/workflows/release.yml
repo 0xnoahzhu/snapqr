@@ -102,11 +102,20 @@ jobs:
         # Packages are built only here, never on a developer's Mac.
         run: |
           npm run build
+          # koffi's native module for both architectures (npm installed only this runner's).
+          node scripts/koffi-natives.mjs
           npx electron-builder --mac --publish never -c.buildVersion="$BUILD_NUMBER"
 
       - name: Check the signature and notarization
         run: |
           for app in release/mac-arm64/SnapQR.app release/mac/SnapQR.app; do
+            # The glass blur's native helper, for the app's own architecture (main/glassAlpha.ts).
+            case "$app" in *mac-arm64*) arch=arm64 ;; *) arch=x86_64 ;; esac
+            koffi="$app/Contents/Resources/koffi/darwin_${arch/x86_64/x64}/koffi.node"
+            if [ "$(lipo -archs "$koffi" 2>/dev/null)" != "$arch" ]; then
+              echo "::error::$koffi is missing or not $arch"
+              exit 1
+            fi
             codesign --verify --deep --strict --verbose=2 "$app"
             spctl --assess --type execute --verbose=2 "$app"
             xcrun stapler validate "$app"

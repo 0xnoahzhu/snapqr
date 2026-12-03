@@ -130,7 +130,7 @@
   "transparency": "투명도",
   "blur": "흐림",
   "blurLevels": "끔|약하게|부드럽게|보통|강하게",
-  "blurHint": "끄면 흐리게 하지 않아 패널 뒤가 선명하게 비쳐 보입니다. 다른 단계는 macOS 시스템 재질을 사용합니다.",
+  "blurHint": "끄면 패널 뒤가 선명하게 보입니다. 단계를 올릴수록 더 뿌옇게 됩니다.",
   "modeMenubarShort": "메뉴 막대",
   "modeDesktopShort": "데스크톱 창",
 
