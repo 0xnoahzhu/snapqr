@@ -53,10 +53,10 @@ button.tool:hover {
   background: rgba(255, 255, 255, 0.16);
 }
 .tool.primary {
-  background: linear-gradient(180deg, #3b9bff, #0a58d6);
+  background: linear-gradient(135deg, #19c9a5, #0a62e0);
 }
 .tool.primary:hover {
-  background: linear-gradient(180deg, #4ea6ff, #1666e0);
+  background: linear-gradient(135deg, #1fd9b3, #1670ee);
 }
 .tool.info {
   color: rgba(255, 255, 255, 0.8);

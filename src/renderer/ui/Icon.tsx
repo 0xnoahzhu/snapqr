@@ -64,13 +64,13 @@ export function AppIcon({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" style={{ display: 'block', flex: 'none', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.25))' }}>
       <defs>
-        <linearGradient id="snapqr-tile" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3b9bff" />
-          <stop offset="1" stopColor="#0a58d6" />
+        <linearGradient id="snapqr-tile" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0" stopColor="#19c9a5" />
+          <stop offset="1" stopColor="#0a62e0" />
         </linearGradient>
         <linearGradient id="snapqr-glow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6ff5cc" stopOpacity="0" />
-          <stop offset="1" stopColor="#6ff5cc" stopOpacity="0.45" />
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.4" />
         </linearGradient>
       </defs>
       <rect width="100" height="100" rx="22.5" fill="url(#snapqr-tile)" />
@@ -87,7 +87,7 @@ export function AppIcon({ size = 20 }: { size?: number }) {
         <rect key={`${x}-${y}`} x={x} y={y} width="5" height="5" rx="1.2" fill="#fff" />
       ))}
       <rect x="12" y="38" width="76" height="11" fill="url(#snapqr-glow)" />
-      <rect x="12" y="48" width="76" height="3.5" rx="1.75" fill="#6ff5cc" />
+      <rect x="12" y="48" width="76" height="3.5" rx="1.75" fill="#fff" />
     </svg>
   );
 }

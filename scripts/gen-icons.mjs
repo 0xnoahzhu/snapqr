@@ -72,9 +72,10 @@ const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 
 /**
  * The SnapQR mark ("Snap Frame"): a viewfinder's four corners around a small QR code, crossed by a scan line.
+ * ink (and scan, which defaults to it) is a colour [r, g, b, a] or a function of the point that returns one.
  * Coordinates are on a 0..100 grid mapped onto the box (gx, gy, gs).
  */
-function glyph(gx, gy, gs, ink, scan = [111, 245, 204]) {
+function glyph(gx, gy, gs, ink, scan = ink) {
   const u = (v) => (v / 100) * gs;
   const box = (x, y, w, h, r) => [gx + u(x), gy + u(y), u(w), u(h), u(r)];
   const shapes = CORNERS.map(([sx, sy]) => bracket(gx + u(50 + sx * 23), gy + u(50 + sy * 23), sx, sy, u(7), u(9), u(3), ink));
@@ -88,8 +89,9 @@ function glyph(gx, gy, gs, ink, scan = [111, 245, 204]) {
   for (const [x, y] of [[54, 54], [62, 54], [58, 62], [54, 62]]) shapes.push(rect(...box(x, y, 5, 5, 1.2), ink));
   // The scan line, with a glow fading in above it.
   const [gy0, gh] = [gy + u(38), u(11)];
-  shapes.push(rect(...box(12, 38, 76, 11, 0), (_px, py) => [...scan, 0.45 * clamp((py - gy0) / gh)]));
-  shapes.push(rect(...box(12, 48, 76, 3.5, 1.75), [...scan, 1]));
+  const paint = (px, py) => (typeof scan === 'function' ? scan(px, py) : scan);
+  shapes.push(rect(...box(12, 38, 76, 11, 0), (px, py) => [...paint(px, py).slice(0, 3), 0.4 * clamp((py - gy0) / gh)]));
+  shapes.push(rect(...box(12, 48, 76, 3.5, 1.75), scan));
   return shapes;
 }
 
@@ -136,12 +138,12 @@ function render(size, shapes, ss = 4) {
 
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const clamp = (v) => Math.min(1, Math.max(0, v));
-/** A top-to-bottom gradient over box (y, s). */
-const vertical = (y, s, from, to) => (_px, py) => [...mix(from, to, clamp((py - y) / s)), 1];
+/** Teal to blue along the diagonal of box (x, y, s). */
+const diagonal = (x, y, s, from, to) => (px, py) => [...mix(from, to, clamp((px - x + py - y) / (2 * s))), 1];
 const WHITE = [255, 255, 255, 1];
 const BLACK = [0, 0, 0, 1];
-const SKY = [59, 155, 255];
-const BLUE = [10, 88, 214];
+const TEAL = [25, 201, 165];
+const BLUE = [10, 98, 224];
 
 function save(rel, size, shapes, ss) {
   const file = join(root, rel);
@@ -152,12 +154,13 @@ function save(rel, size, shapes, ss) {
 
 // App icon: macOS-style rounded square on the 1024 grid (824px body, 100px margin).
 const B0 = 100 / 1024, BS = 824 / 1024;
-const appIcon = [rect(B0, B0, BS, BS, 185 / 1024, vertical(B0, BS, SKY, BLUE)), ...glyph(B0, B0, BS, WHITE)];
+const appIcon = [rect(B0, B0, BS, BS, 185 / 1024, diagonal(B0, B0, BS, TEAL, BLUE)), ...glyph(B0, B0, BS, WHITE)];
 save('build/icon.png', 1024, appIcon, 3);
 save('resources/icon.png', 256, appIcon, 4); // dialogs (main/update.ts)
 
-// Dark variant, kept for an Icon Composer (.icon) build: navy tile, light blue mark.
-const darkIcon = [rect(B0, B0, BS, BS, 185 / 1024, vertical(B0, BS, [42, 53, 80], [15, 20, 36])), ...glyph(B0, B0, BS, [108, 180, 255, 1])];
+// Dark variant, kept for an Icon Composer (.icon) build: graphite tile, gradient mark.
+const darkTile = (_px, py) => [...mix([34, 37, 44], [18, 20, 24], clamp((py - B0) / BS)), 1];
+const darkIcon = [rect(B0, B0, BS, BS, 185 / 1024, darkTile), ...glyph(B0, B0, BS, diagonal(B0 + BS * 0.16, B0 + BS * 0.16, BS * 0.68, [47, 224, 181], [61, 139, 255]))];
 save('build/icon-dark.png', 1024, darkIcon, 3);
 
 // macOS menu bar template icons (black + alpha; the system tints them).
@@ -170,6 +173,6 @@ save('resources/trayDoneTemplate.png', 16, done, 8);
 save('resources/trayDoneTemplate@2x.png', 32, done, 8);
 
 // Windows / Linux tray: full-colour small icon.
-const trayColor = [rect(0.03, 0.03, 0.94, 0.94, 0.22, vertical(0.03, 0.94, SKY, BLUE)), ...glyph(0.03, 0.03, 0.94, WHITE)];
+const trayColor = [rect(0.03, 0.03, 0.94, 0.94, 0.22, diagonal(0.03, 0.03, 0.94, TEAL, BLUE)), ...glyph(0.03, 0.03, 0.94, WHITE)];
 save('resources/tray.png', 32, trayColor, 8);
 save('resources/tray@2x.png', 64, trayColor, 6);

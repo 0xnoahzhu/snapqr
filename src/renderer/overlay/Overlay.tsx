@@ -5,8 +5,8 @@ import { api } from '../ui/api';
 import { useApp, useAppSync, useT } from '../ui/appStore';
 import { Icon, type IconName } from '../ui/Icon';
 
-const SELECT = '#0a58d6';
-const FOUND = '#3b9bff';
+const SELECT = '#0a62e0';
+const FOUND = '#19c9a5';
 
 const choose = (choice: RegionChoice) => void api.invoke('overlay:choose', choice);
 
@@ -52,12 +52,12 @@ function draw(ctx: CanvasRenderingContext2D, detections: Detection[] | null, hov
       polygon(ctx, d.points, 8);
       ctx.lineWidth = on ? 3 : 2;
       ctx.strokeStyle = FOUND;
-      ctx.shadowColor = on ? 'rgba(59, 155, 255, 0.8)' : 'transparent';
+      ctx.shadowColor = on ? 'rgba(25, 201, 165, 0.8)' : 'transparent';
       ctx.shadowBlur = on ? 14 : 0;
       ctx.stroke();
       ctx.shadowBlur = 0;
       if (on) {
-        ctx.fillStyle = 'rgba(59, 155, 255, 0.14)';
+        ctx.fillStyle = 'rgba(25, 201, 165, 0.14)';
         ctx.fill();
       }
       if (detections.length > 1) {

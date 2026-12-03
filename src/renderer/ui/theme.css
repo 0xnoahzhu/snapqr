@@ -1,10 +1,10 @@
 /* SnapQR "Liquid Glass" style: translucent panels with light edges, pill buttons,
-   and the app icon's blue gradient for primary actions. */
+   and the logo's teal-to-blue gradient for primary actions. */
 :root {
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, monospace;
-  --grad: linear-gradient(180deg, #3b9bff, #0a58d6);
-  --grad-hover: linear-gradient(180deg, #2f8ef5, #084ec2);
+  --grad: linear-gradient(135deg, #19c9a5, #0a62e0);
+  --grad-hover: linear-gradient(135deg, #16b694, #0956c7);
   --r-card: 18px;
   --r-tile: 18px;
   color-scheme: light;
@@ -26,7 +26,7 @@
   --btn-hover: rgba(255, 255, 255, 0.8);
   --btn-line: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
   --hover: rgba(22, 22, 26, 0.07);
-  --accent: #0a58d6;
+  --accent: #0a62e0;
   --sep: rgba(22, 22, 26, 0.1);
   --dash: rgba(22, 22, 26, 0.22);
   --warn-bg: rgba(255, 170, 60, 0.22);
@@ -268,7 +268,7 @@ input:focus-visible {
 
 input[type='range'] {
   width: 100%;
-  accent-color: #0a58d6;
+  accent-color: #0a62e0;
 }
 
 .search {
