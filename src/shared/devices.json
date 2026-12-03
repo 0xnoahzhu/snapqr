@@ -1,0 +1,1807 @@
+{
+ "source": "Chrome DevTools front_end/models/emulation/EmulatedDevices.ts (2026-10-30) + SnapQR extras",
+ "groups": [
+  "iphone",
+  "android",
+  "fold",
+  "tablet",
+  "display"
+ ],
+ "devices": [
+  {
+   "id": "iphone-se",
+   "name": "iPhone SE",
+   "group": "iphone",
+   "w": 375,
+   "h": 667,
+   "dpr": 2,
+   "featured": true,
+   "src": "chrome",
+   "shell": {
+    "fam": "iphone-home",
+    "metal": "#d8d8da"
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-xr",
+   "name": "iPhone XR",
+   "group": "iphone",
+   "w": 414,
+   "h": 896,
+   "dpr": 2,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "notch",
+    "x": 92,
+    "y": 0,
+    "width": 231,
+    "height": 33,
+    "upper-radius": 6,
+    "lower-radius": 25
+   },
+   "insV": [
+    44,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    44,
+    21,
+    44
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#e4e4e2",
+    "bz": 10,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-12-pro",
+   "name": "iPhone 12 Pro",
+   "group": "iphone",
+   "w": 390,
+   "h": 844,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "notch",
+    "x": 90,
+    "y": 0,
+    "width": 210,
+    "height": 32,
+    "upper-radius": 6,
+    "lower-radius": 23
+   },
+   "insV": [
+    47,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    47,
+    21,
+    47
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#3b4a5c",
+    "bz": 9,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-14",
+   "name": "iPhone 14",
+   "group": "iphone",
+   "w": 390,
+   "h": 844,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "notch",
+    "x": 114,
+    "y": 0,
+    "width": 162,
+    "height": 34,
+    "upper-radius": 5,
+    "lower-radius": 22
+   },
+   "insV": [
+    47,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    47,
+    21,
+    47
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#2c2f36",
+    "bz": 10,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-14-plus",
+   "name": "iPhone 14 Plus",
+   "group": "iphone",
+   "w": 428,
+   "h": 926,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "notch",
+    "x": 133,
+    "y": 0,
+    "width": 161,
+    "height": 34,
+    "upper-radius": 5,
+    "lower-radius": 22
+   },
+   "insV": [
+    47,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    47,
+    21,
+    47
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#e6e1d8",
+    "bz": 10,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-14-pro",
+   "name": "iPhone 14 Pro",
+   "group": "iphone",
+   "w": 393,
+   "h": 852,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 134,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#4a4252",
+    "bz": 9,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-14-pro-max",
+   "name": "iPhone 14 Pro Max",
+   "group": "iphone",
+   "w": 430,
+   "h": 932,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 153,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#5f5b56",
+    "bz": 9,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-15",
+   "name": "iPhone 15",
+   "group": "iphone",
+   "w": 393,
+   "h": 852,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 134,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#dfe8e2",
+    "bz": 10,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-15-plus",
+   "name": "iPhone 15 Plus",
+   "group": "iphone",
+   "w": 430,
+   "h": 932,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 153,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#f0dfe1",
+    "bz": 10,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-15-pro",
+   "name": "iPhone 15 Pro",
+   "group": "iphone",
+   "w": 393,
+   "h": 852,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 134,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#8d8a84",
+    "bz": 9,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-15-pro-max",
+   "name": "iPhone 15 Pro Max",
+   "group": "iphone",
+   "w": 430,
+   "h": 932,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 153,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#3f4654",
+    "bz": 9,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-16e",
+   "name": "iPhone 16e",
+   "group": "iphone",
+   "w": 390,
+   "h": 844,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "notch",
+    "x": 114,
+    "y": 0,
+    "width": 162,
+    "height": 34,
+    "upper-radius": 5,
+    "lower-radius": 22
+   },
+   "insV": [
+    47,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    47,
+    21,
+    47
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#ececee",
+    "bz": 10,
+    "cam": false
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-16",
+   "name": "iPhone 16",
+   "group": "iphone",
+   "w": 393,
+   "h": 852,
+   "dpr": 3,
+   "featured": true,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 134,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#5a6cb2",
+    "bz": 10,
+    "cam": true
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-16-wechat",
+   "name": "iPhone 16 · WeChat",
+   "group": "iphone",
+   "w": 393,
+   "h": 852,
+   "dpr": 3,
+   "featured": true,
+   "src": "snapqr",
+   "cut": {
+    "shape": "pill",
+    "x": 134,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "inApp": "WeChat",
+   "shell": {
+    "fam": "iphone",
+    "metal": "#2f3033",
+    "bz": 10,
+    "cam": true
+   },
+   "uaLabel": "WeChat in-app",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1 MicroMessenger/8.0.61(0x18003d2e) NetType/WIFI Language/zh_CN",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-16-plus",
+   "name": "iPhone 16 Plus",
+   "group": "iphone",
+   "w": 430,
+   "h": 932,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 153,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#2f9a98",
+    "bz": 10,
+    "cam": true
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-16-pro",
+   "name": "iPhone 16 Pro",
+   "group": "iphone",
+   "w": 402,
+   "h": 874,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 139,
+    "y": 14,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    62,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    62,
+    21,
+    62
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#a59886",
+    "bz": 9,
+    "cam": true
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "iphone-16-pro-max",
+   "name": "iPhone 16 Pro Max",
+   "group": "iphone",
+   "w": 440,
+   "h": 956,
+   "dpr": 3,
+   "featured": true,
+   "src": "chrome",
+   "cut": {
+    "shape": "pill",
+    "x": 158,
+    "y": 14,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    62,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    62,
+    21,
+    62
+   ],
+   "shell": {
+    "fam": "iphone",
+    "metal": "#c3b6a2",
+    "bz": 9,
+    "cam": true
+   },
+   "uaLabel": "iOS Safari",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-7",
+   "name": "Pixel 7",
+   "group": "android",
+   "w": 412,
+   "h": 915,
+   "dpr": 2.625,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 183,
+    "y": 0,
+    "width": 55,
+    "height": 52,
+    "cx": 206,
+    "cy": 26,
+    "radius": 13
+   },
+   "insV": [
+    52,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    52,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#2b2d31",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "13",
+    "architecture": "",
+    "model": "Pixel 7",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-8",
+   "name": "Pixel 8",
+   "group": "android",
+   "w": 412,
+   "h": 915,
+   "dpr": 2.625,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 182,
+    "y": 0,
+    "width": 46,
+    "height": 50,
+    "cx": 206,
+    "cy": 25,
+    "radius": 14
+   },
+   "insV": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    50,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#d9d4cc",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "Pixel 8",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-8-pro",
+   "name": "Pixel 8 Pro",
+   "group": "android",
+   "w": 448,
+   "h": 997,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 205,
+    "y": 0,
+    "width": 37,
+    "height": 50,
+    "cx": 224,
+    "cy": 25,
+    "radius": 14
+   },
+   "insV": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    50,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#8fb3d9",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "Pixel 8 Pro",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-8a",
+   "name": "Pixel 8a",
+   "group": "android",
+   "w": 412,
+   "h": 915,
+   "dpr": 2.625,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 185,
+    "y": 0,
+    "width": 42,
+    "height": 46,
+    "cx": 206,
+    "cy": 26,
+    "radius": 13
+   },
+   "insV": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    46,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#bcd7cf",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "Pixel 8a",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-9",
+   "name": "Pixel 9",
+   "group": "android",
+   "w": 412,
+   "h": 924,
+   "dpr": 2.625,
+   "featured": true,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 188,
+    "y": 0,
+    "width": 37,
+    "height": 58,
+    "cx": 206,
+    "cy": 29,
+    "radius": 14
+   },
+   "insV": [
+    58,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    58,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#e3b5c6",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "Pixel 9",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-9-pro",
+   "name": "Pixel 9 Pro",
+   "group": "android",
+   "w": 427,
+   "h": 952,
+   "dpr": 3,
+   "featured": true,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 195,
+    "y": 0,
+    "width": 36,
+    "height": 68,
+    "cx": 213,
+    "cy": 34,
+    "radius": 16
+   },
+   "insV": [
+    68,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    68,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#d8d2c6",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "Pixel 9 Pro",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-9-pro-xl",
+   "name": "Pixel 9 Pro XL",
+   "group": "android",
+   "w": 448,
+   "h": 997,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 205,
+    "y": 0,
+    "width": 38,
+    "height": 66,
+    "cx": 224,
+    "cy": 33,
+    "radius": 16
+   },
+   "insV": [
+    66,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    66,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#3a3d42",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "Pixel 9 Pro XL",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-10",
+   "name": "Pixel 10",
+   "group": "android",
+   "w": 412,
+   "h": 924,
+   "dpr": 2.625,
+   "featured": true,
+   "src": "chrome",
+   "cut": {
+    "shape": "circle",
+    "x": 188,
+    "y": 0,
+    "width": 37,
+    "height": 58,
+    "cx": 206,
+    "cy": 29,
+    "radius": 14
+   },
+   "insV": [
+    58,
+    0,
+    0,
+    0
+   ],
+   "insH": [
+    0,
+    58,
+    0,
+    0
+   ],
+   "shell": {
+    "fam": "android",
+    "metal": "#2f3b52",
+    "brand": "pixel"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "16",
+    "architecture": "",
+    "model": "Pixel 10",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "samsung-galaxy-s8",
+   "name": "Samsung Galaxy S8+",
+   "group": "android",
+   "w": 360,
+   "h": 740,
+   "dpr": 4,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "android-bezel",
+    "metal": "#1d1f24",
+    "bzT": 34,
+    "bzB": 30,
+    "brand": "samsung"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 8.0.0; SM-G955U Build/R16NW) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "8.0.0",
+    "architecture": "",
+    "model": "SM-G955U",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "samsung-galaxy-s20-ultra",
+   "name": "Samsung Galaxy S20 Ultra",
+   "group": "android",
+   "w": 412,
+   "h": 915,
+   "dpr": 3.5,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "android",
+    "metal": "#2a2b2f",
+    "brand": "samsung"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-G981B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "13",
+    "architecture": "",
+    "model": "SM-G981B",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "surface-pro-7",
+   "name": "Surface Pro 7",
+   "group": "tablet",
+   "w": 912,
+   "h": 1368,
+   "dpr": 2,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "tablet",
+    "metal": "#bfc1c4",
+    "bz": 34,
+    "r": 18,
+    "sr": 4,
+    "camLeft": true,
+    "landDefault": true
+   },
+   "uaLabel": "Windows Chrome",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Safari/537.36",
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "ipad-mini",
+   "name": "iPad Mini",
+   "group": "tablet",
+   "w": 768,
+   "h": 1024,
+   "dpr": 2,
+   "featured": true,
+   "src": "chrome",
+   "shell": {
+    "fam": "ipad-home",
+    "metal": "#c9cacd"
+   },
+   "uaLabel": "iPadOS Safari",
+   "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPad",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "ipad-air",
+   "name": "iPad Air 11″",
+   "group": "tablet",
+   "w": 820,
+   "h": 1180,
+   "dpr": 2,
+   "featured": false,
+   "src": "snapqr",
+   "shell": {
+    "fam": "tablet",
+    "metal": "#a7b5c9",
+    "bz": 22,
+    "r": 44,
+    "sr": 22,
+    "camLeft": true,
+    "ios": true
+   },
+   "uaLabel": "iPadOS Safari",
+   "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPad",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "ipad-pro-13",
+   "name": "iPad Pro 13",
+   "group": "tablet",
+   "w": 1032,
+   "h": 1376,
+   "dpr": 2,
+   "featured": true,
+   "src": "chrome",
+   "shell": {
+    "fam": "tablet",
+    "metal": "#5f6166",
+    "bz": 20,
+    "r": 42,
+    "sr": 22,
+    "camLeft": true,
+    "ios": true
+   },
+   "uaLabel": "iPadOS Safari (desktop UA)",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPad",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "surface-pro-10",
+   "name": "Surface Pro 10",
+   "group": "tablet",
+   "w": 960,
+   "h": 1440,
+   "dpr": 2,
+   "featured": true,
+   "src": "chrome",
+   "shell": {
+    "fam": "tablet",
+    "metal": "#2a2b2e",
+    "bz": 26,
+    "r": 22,
+    "sr": 8,
+    "camLeft": true,
+    "landDefault": true
+   },
+   "uaLabel": "Windows Chrome",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Safari/537.36",
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "surface-duo",
+   "name": "Surface Duo",
+   "group": "fold",
+   "w": 540,
+   "h": 720,
+   "dpr": 2.5,
+   "featured": false,
+   "src": "chrome",
+   "span": {
+    "w": 1114,
+    "h": 720,
+    "hx": 540,
+    "hw": 34
+   },
+   "shell": {
+    "fam": "duo",
+    "metal": "#e9e8e4"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 11.0; Surface Duo) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "11.0",
+    "architecture": "",
+    "model": "Surface Duo",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "samsung-galaxy-a55",
+   "name": "Samsung Galaxy A55",
+   "group": "android",
+   "w": 360,
+   "h": 800,
+   "dpr": 2.25,
+   "featured": true,
+   "src": "chrome",
+   "shell": {
+    "fam": "android",
+    "metal": "#c9d4e8",
+    "brand": "samsung"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "SM-A556B",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "pixel-9-pro-fold",
+   "name": "Pixel 9 Pro Fold",
+   "group": "fold",
+   "w": 412,
+   "h": 922,
+   "dpr": 2.625,
+   "featured": true,
+   "src": "chrome",
+   "span": {
+    "w": 836,
+    "h": 842,
+    "hx": 418,
+    "hw": 0
+   },
+   "shell": {
+    "fam": "android",
+    "metal": "#3a3d42",
+    "brand": "pixel",
+    "fold": true
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro Fold) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "Pixel 9 Pro Fold",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "galaxy-z-fold-6",
+   "name": "Galaxy Z Fold 6",
+   "group": "fold",
+   "w": 412,
+   "h": 968,
+   "dpr": 2.625,
+   "featured": true,
+   "src": "chrome",
+   "span": {
+    "w": 744,
+    "h": 860,
+    "hx": 372,
+    "hw": 0
+   },
+   "shell": {
+    "fam": "android",
+    "metal": "#2f3238",
+    "brand": "samsung",
+    "fold": true
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "14",
+    "architecture": "",
+    "model": "SM-F956U",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "galaxy-z-fold-5",
+   "name": "Galaxy Z Fold 5",
+   "group": "fold",
+   "w": 344,
+   "h": 882,
+   "dpr": 2.625,
+   "featured": false,
+   "src": "chrome",
+   "span": {
+    "w": 690,
+    "h": 829,
+    "hx": 345,
+    "hw": 0
+   },
+   "shell": {
+    "fam": "android",
+    "metal": "#c7cdd6",
+    "brand": "samsung",
+    "fold": true
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "10.0",
+    "architecture": "",
+    "model": "SM-F946U",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "asus-zenbook-fold",
+   "name": "Asus Zenbook Fold",
+   "group": "fold",
+   "w": 853,
+   "h": 1280,
+   "dpr": 1.5,
+   "featured": false,
+   "src": "chrome",
+   "span": {
+    "w": 1706,
+    "h": 1280,
+    "hx": 800,
+    "hw": 107
+   },
+   "shell": {
+    "fam": "tablet",
+    "metal": "#2c2e33",
+    "bz": 22,
+    "r": 26,
+    "sr": 10,
+    "camLeft": true,
+    "fold": true
+   },
+   "uaLabel": "Windows Chrome",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Safari/537.36",
+   "uaMeta": {
+    "platform": "Windows",
+    "platformVersion": "11.0",
+    "architecture": "",
+    "model": "UX9702AA",
+    "mobile": false
+   },
+   "mobile": false,
+   "touch": true
+  },
+  {
+   "id": "samsung-galaxy-a51-71",
+   "name": "Samsung Galaxy A51/71",
+   "group": "android",
+   "w": 412,
+   "h": 914,
+   "dpr": 2.625,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "android",
+    "metal": "#2b2f3a",
+    "brand": "samsung"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 8.0.0; SM-G955U Build/R16NW) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "8.0.0",
+    "architecture": "",
+    "model": "SM-G955U",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "nest-hub-max",
+   "name": "Nest Hub Max",
+   "group": "display",
+   "w": 1280,
+   "h": 800,
+   "dpr": 2,
+   "featured": true,
+   "src": "chrome",
+   "shell": {
+    "fam": "hub",
+    "metal": "#f1f0ec"
+   },
+   "uaLabel": "Nest Hub",
+   "userAgent": "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Safari/537.36 CrKey/1.54.250320",
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "galaxy-tab-s4",
+   "name": "Galaxy Tab S4",
+   "group": "tablet",
+   "w": 712,
+   "h": 1138,
+   "dpr": 2.25,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "tablet",
+    "metal": "#26272b",
+    "bz": 40,
+    "r": 30,
+    "sr": 6,
+    "camLeft": true
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 8.1.0; SM-T837A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "8.1.0",
+    "architecture": "",
+    "model": "SM-T837A",
+    "mobile": false
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "jiophone-2",
+   "name": "JioPhone 2",
+   "group": "android",
+   "w": 240,
+   "h": 320,
+   "dpr": 1,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "feature",
+    "metal": "#1e1f22"
+   },
+   "uaLabel": "KaiOS",
+   "userAgent": "Mozilla/5.0 (Mobile; LYF/F300B/LYF-F300B-001-01-15-130718-i;Android; rv:48.0) Gecko/48.0 Firefox/48.0 KAIOS/2.5",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "",
+    "architecture": "",
+    "model": "LYF/F300B/LYF-F300B-001-01-15-130718-i",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "laptop-with-touch",
+   "name": "Laptop with touch",
+   "group": "display",
+   "w": 1280,
+   "h": 950,
+   "dpr": 1,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "laptop",
+    "metal": "#2d2f33"
+   },
+   "uaLabel": "Desktop Chrome",
+   "userAgent": "",
+   "mobile": false,
+   "touch": true
+  },
+  {
+   "id": "laptop-with-hidpi-screen",
+   "name": "Laptop with HiDPI screen",
+   "group": "display",
+   "w": 1440,
+   "h": 900,
+   "dpr": 2,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "laptop",
+    "metal": "#c3c6cb"
+   },
+   "uaLabel": "Desktop Chrome",
+   "userAgent": "",
+   "mobile": false,
+   "touch": false
+  },
+  {
+   "id": "laptop-with-mdpi-screen",
+   "name": "Laptop with MDPI screen",
+   "group": "display",
+   "w": 1280,
+   "h": 800,
+   "dpr": 1,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "laptop",
+    "metal": "#8d9197"
+   },
+   "uaLabel": "Desktop Chrome",
+   "userAgent": "",
+   "mobile": false,
+   "touch": false
+  },
+  {
+   "id": "moto-g4",
+   "name": "Moto G4",
+   "group": "android",
+   "w": 360,
+   "h": 640,
+   "dpr": 3,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "android-bezel",
+    "metal": "#1b1c1f",
+    "bzT": 70,
+    "bzB": 70,
+    "brand": "moto"
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 6.0.1; Moto G (4)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "6.0.1",
+    "architecture": "",
+    "model": "Moto G (4)",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "moto-g-power",
+   "name": "Moto G Power",
+   "group": "android",
+   "w": 412,
+   "h": 823,
+   "dpr": 1.75,
+   "featured": false,
+   "src": "chrome",
+   "shell": {
+    "fam": "android",
+    "metal": "#3c4a5c",
+    "brand": "moto",
+    "punchLeft": true
+   },
+   "uaLabel": "Android Chrome",
+   "userAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s Mobile Safari/537.36",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "11",
+    "architecture": "",
+    "model": "moto g power (2022)",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "facebook-on-android",
+   "name": "Facebook on Android",
+   "group": "android",
+   "w": 412,
+   "h": 892,
+   "dpr": 3.5,
+   "featured": false,
+   "src": "chrome",
+   "inApp": "Facebook",
+   "shell": {
+    "fam": "android",
+    "metal": "#2b2d31",
+    "brand": "pixel"
+   },
+   "uaLabel": "Facebook in-app",
+   "userAgent": "Mozilla/5.0 (Linux; Android 12; Pixel 6 Build/SQ3A.220705.004; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/%s Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/407.0.0.0.65;]",
+   "uaMeta": {
+    "platform": "Android",
+    "platformVersion": "12",
+    "architecture": "",
+    "model": "Pixel 6",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
+   "id": "desktop-1080p",
+   "name": "Desktop 1080p",
+   "group": "display",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "featured": true,
+   "src": "snapqr",
+   "shell": {
+    "fam": "monitor",
+    "metal": "#c4c6cb"
+   },
+   "uaLabel": "Desktop Chrome",
+   "mobile": false,
+   "touch": false
+  }
+ ]
+}

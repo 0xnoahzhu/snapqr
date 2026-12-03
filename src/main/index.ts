@@ -1,0 +1,53 @@
+import { app, globalShortcut, protocol } from 'electron';
+import { listBrowsers } from './browsers';
+import { terminateDecoder } from './decoder';
+import { registerIpc } from './ipc';
+import { installLockDown } from './lockdown';
+import { CAPTURE_SCHEME, registerCaptureProtocol } from './overlay';
+import { createPanel, showPanel } from './panel';
+import { registerShortcuts } from './shortcuts';
+import { watchState } from './state';
+import { getSettings } from './store';
+import { createTray } from './tray';
+
+protocol.registerSchemesAsPrivileged([{ scheme: CAPTURE_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => showPanel());
+  installLockDown();
+
+  void app.whenReady().then(() => {
+    // A menu bar utility: no Dock icon unless the device window is open.
+    if (process.platform === 'darwin') app.dock?.hide();
+    app.setAboutPanelOptions({ applicationName: 'SnapQR', applicationVersion: app.getVersion(), copyright: '© Noah Zhu' });
+    watchState();
+    registerCaptureProtocol();
+    registerIpc();
+    createPanel();
+    createTray();
+    registerShortcuts();
+    // The desktop window is visible from the start; the menu bar panel waits for a click on the icon.
+    if (getSettings().mode === 'desktop') showPanel();
+    void listBrowsers(); // warm the cache so the open menu appears instantly
+  });
+
+  // In development, surface renderer errors in the terminal.
+  if (!app.isPackaged) {
+    app.on('web-contents-created', (_, wc) => {
+      wc.on('console-message', (e) => {
+        if (e.level === 'warning' || e.level === 'error') console.log(`[renderer ${e.level}] ${e.message} (${e.sourceId}:${e.lineNumber})`);
+      });
+      wc.on('preload-error', (_e, path, err) => console.log(`[preload error] ${path}: ${err}`));
+    });
+  }
+
+  // Keep running in the menu bar when windows close.
+  app.on('window-all-closed', () => undefined);
+  app.on('activate', () => showPanel());
+  app.on('will-quit', () => {
+    globalShortcut.unregisterAll();
+    terminateDecoder();
+  });
+}

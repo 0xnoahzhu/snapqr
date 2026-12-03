@@ -1,0 +1,157 @@
+import type { Lang, LangSetting, StringKey } from './i18n';
+import type { DeviceView } from './shell';
+
+export type ContentKind = 'url' | 'link' | 'wifi' | 'email' | 'phone' | 'sms' | 'geo' | 'contact' | 'otp' | 'text';
+
+export type FieldKey =
+  | 'network' | 'password' | 'security' | 'hidden' | 'name' | 'phone' | 'email' | 'company' | 'jobTitle'
+  | 'website' | 'address' | 'service' | 'account' | 'secret' | 'to' | 'number' | 'message' | 'coords';
+
+export type WarningKey = 'http' | 'userinfo' | 'ip' | 'punycode' | 'shortener' | 'otp';
+
+export interface Field {
+  key: FieldKey;
+  value: string;
+  /** The value itself is a translation key (e.g. "value.yes") rather than literal text. */
+  translate?: boolean;
+  /** Hidden by default in the UI (passwords, OTP secrets). */
+  secret?: boolean;
+}
+
+export interface ParsedContent {
+  kind: ContentKind;
+  /** For url/link/email/phone/sms/geo: the URI the "open" action uses. */
+  uri?: string;
+  /** For url: the hostname, shown highlighted so users can check where a code really leads. */
+  host?: string;
+  fields: Field[];
+  /** Things the user should know before opening (phishing hints, plain http...). */
+  warnings: WarningKey[];
+}
+
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export type ScanSource = 'region' | 'screen' | 'image' | 'clipboard';
+
+export interface ScanResult {
+  id: string;
+  text: string;
+  /** Barcode format reported by zxing, e.g. "QRCode". */
+  format: string;
+  parsed: ParsedContent;
+  /** Small PNG data URL of the code as it appeared, to tell several results apart. */
+  thumb?: string;
+  source: ScanSource;
+  time: number;
+}
+
+/** A message for the panel: a translation key plus its parameters. */
+export interface Message {
+  key: StringKey;
+  params?: Record<string, string | number>;
+}
+
+export interface ResultsPayload {
+  source: ScanSource;
+  results: ScanResult[];
+  /** Set when nothing was found. */
+  empty?: Message;
+  /** Set when the single result was copied automatically. */
+  autoCopied?: boolean;
+}
+
+export interface StatusPayload {
+  level: 'info' | 'error';
+  message: Message;
+  /** Optional action button: opening the macOS screen-recording settings. */
+  action?: 'open-screen-settings';
+}
+
+export interface Detection {
+  index: number;
+  /** Polygon corners in window (DIP) coordinates. */
+  points: { x: number; y: number }[];
+  box: Box;
+  preview: string;
+  kind: ContentKind;
+}
+
+export interface OverlayInit {
+  displayIndex: number;
+  imageUrl: string;
+  width: number;
+  height: number;
+  detections: Detection[] | null;
+}
+
+export type OpenTarget = { type: 'default' } | { type: 'browser'; id: string } | { type: 'device'; id: string };
+
+export type DisplayMode = 'menubar' | 'desktop';
+export type Appearance = 'system' | 'light' | 'dark';
+export type WindowEffect = 'solid' | 'glass';
+
+export interface Settings {
+  mode: DisplayMode;
+  appearance: Appearance;
+  effect: WindowEffect;
+  /** Glass transparency, 0 (opaque tint) to 100 (clear). */
+  glassTransparency: number;
+  /** Glass blur level 0..3, mapped to macOS materials. */
+  glassBlur: number;
+  language: LangSetting;
+  autoCopySingle: boolean;
+  launchAtLogin: boolean;
+  lastOpenTarget: OpenTarget;
+  /** Desktop-window mode: top-left corner of the panel. */
+  panelPos?: { x: number; y: number };
+  /** Top-left corner of the device window. */
+  devicePos?: { x: number; y: number };
+  /** The "drag the frame to move" hint was dismissed by moving the device window once. */
+  deviceHintSeen: boolean;
+}
+
+/** What the renderers need to draw: settings plus resolved values. */
+export interface AppState {
+  settings: Settings;
+  /** Resolved UI language. */
+  lang: Lang;
+  /** Language the system asks for, shown in "System (…)". */
+  systemLang: Lang;
+  dark: boolean;
+  version: string;
+  shortcuts: { region: string; screen: string };
+  /** Label for the primary open button, e.g. "Chrome" or "iPhone 16 Pro". */
+  openLabel: string;
+}
+
+/** Where everything sits in the device window, in window DIPs. Computed by the main process. */
+export interface DeviceLayout {
+  view: DeviceView;
+  device: { x: number; y: number };
+  chip: { x: number; y: number };
+  toolbar: { x: number; y: number };
+  picker: { x: number; y: number; maxH: number };
+  hint: { x: number; y: number };
+  width: number;
+  height: number;
+}
+
+export interface DeviceState {
+  deviceId: string;
+  landscape: boolean;
+  spanned: boolean;
+  url: string;
+  title: string;
+  pickerOpen: boolean;
+  showHint: boolean;
+  layout: DeviceLayout;
+  /** Colour of the page, used for the screen around it (status bar, home indicator area). */
+  screen: { bg: string; dark: boolean };
+  /** A still of the page (data URL), shown in its place while the picker covers it; empty otherwise. */
+  snapshot: string;
+}

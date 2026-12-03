@@ -1,0 +1,60 @@
+// Channels between SnapQR's pages and the main process. The preload script only lets these through.
+import type { AppState, DeviceState, Message, OverlayInit, ResultsPayload, ScanResult, Settings, StatusPayload, Detection } from './types';
+
+export type RegionChoice =
+  | { kind: 'rect'; displayIndex: number; rect: { x: number; y: number; w: number; h: number } }
+  | { kind: 'pick'; displayIndex: number; index: number }
+  | { kind: 'all' }
+  | { kind: 'cancel' };
+
+export type DeviceAction = 'picker' | 'device' | 'rotate' | 'fold' | 'reload' | 'open-external' | 'copy-url' | 'screenshot' | 'close';
+
+/** Renderer → main requests and what they resolve to. */
+export interface InvokeMap {
+  'app:state': [[], AppState];
+  'settings:set': [[patch: Partial<Settings>], void];
+  'scan:region': [[], void];
+  'scan:screen': [[], void];
+  'scan:clipboard': [[], void];
+  'scan:pick-file': [[], void];
+  'scan:file': [[path: string], void];
+  'panel:resize': [[height: number], void];
+  'panel:hide': [[], void];
+  'panel:more-menu': [[x: number, y: number], void];
+  'open:menu': [[url: string, x: number, y: number], void];
+  /** Resolves to the name of what opened it, for the toast. */
+  'open:primary': [[url: string], string | undefined];
+  'open:external': [[uri: string], void];
+  'open:search': [[text: string], void];
+  'open:screen-settings': [[], void];
+  copy: [[text: string], void];
+  'history:get': [[], ScanResult[]];
+  'history:clear': [[], void];
+  'overlay:init': [[], OverlayInit | null];
+  'overlay:choose': [[choice: RegionChoice], void];
+  'device:state': [[], DeviceState | null];
+  'device:action': [[action: DeviceAction, arg?: unknown], Message | void];
+  'device:passthrough': [[on: boolean], void];
+}
+
+/** Main → renderer events. */
+export interface EventMap {
+  'app-state': AppState;
+  results: ResultsPayload;
+  status: StatusPayload;
+  busy: boolean;
+  view: 'home' | 'history' | 'settings';
+  'overlay:detections': Detection[];
+  'device:state': DeviceState;
+}
+
+export type InvokeChannel = keyof InvokeMap;
+export type EventChannel = keyof EventMap;
+
+export const INVOKE_CHANNELS: InvokeChannel[] = [
+  'app:state', 'settings:set', 'scan:region', 'scan:screen', 'scan:clipboard', 'scan:pick-file', 'scan:file',
+  'panel:resize', 'panel:hide', 'panel:more-menu', 'open:menu', 'open:primary', 'open:external', 'open:search',
+  'open:screen-settings', 'copy', 'history:get', 'history:clear', 'overlay:init', 'overlay:choose',
+  'device:state', 'device:action', 'device:passthrough',
+];
+export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'view', 'overlay:detections', 'device:state'];

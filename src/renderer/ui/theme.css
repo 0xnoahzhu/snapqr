@@ -1,0 +1,265 @@
+/* SnapQR "Liquid Glass" style: translucent panels with light edges, pill buttons,
+   and the logo's teal-to-blue gradient for primary actions. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --grad: linear-gradient(135deg, #19c9a5, #0a62e0);
+  --grad-hover: linear-gradient(135deg, #16b694, #0956c7);
+  --r-card: 18px;
+  --r-tile: 18px;
+  color-scheme: light;
+}
+
+.light {
+  --glass-rgb: 255, 255, 255;
+  --solid: #f5f5f9;
+  --edge: inset 0 0 0 1px rgba(255, 255, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --fg: #16161a;
+  --fg2: rgba(22, 22, 26, 0.62);
+  --fg3: rgba(22, 22, 26, 0.45);
+  --card: rgba(255, 255, 255, 0.5);
+  --card-solid: #ffffff;
+  --card-line: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  --tile: rgba(255, 255, 255, 0.55);
+  --tile-hover: rgba(255, 255, 255, 0.75);
+  --btn: rgba(255, 255, 255, 0.55);
+  --btn-hover: rgba(255, 255, 255, 0.8);
+  --btn-line: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  --hover: rgba(22, 22, 26, 0.07);
+  --accent: #0a62e0;
+  --sep: rgba(22, 22, 26, 0.1);
+  --dash: rgba(22, 22, 26, 0.22);
+  --warn-bg: rgba(255, 170, 60, 0.22);
+  --warn-fg: #8a4300;
+  --err-fg: #b3261e;
+  --b-url: rgba(10, 98, 224, 0.14);
+  --b-url-fg: #0a55c8;
+  --b-wifi: rgba(25, 201, 165, 0.18);
+  --b-wifi-fg: #0b7d66;
+  --b-other: rgba(255, 255, 255, 0.6);
+  --b-other-fg: #16161a;
+  --popover: rgba(250, 250, 253, 0.97);
+  --pop-shadow: 0 14px 40px rgba(40, 20, 80, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --ok: #0b7d66;
+}
+
+.dark {
+  color-scheme: dark;
+  --glass-rgb: 28, 28, 36;
+  --solid: #1f1f27;
+  --edge: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --fg: #f4f4f8;
+  --fg2: rgba(244, 244, 248, 0.62);
+  --fg3: rgba(244, 244, 248, 0.42);
+  --card: rgba(255, 255, 255, 0.08);
+  --card-solid: #2a2a33;
+  --card-line: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --tile: rgba(255, 255, 255, 0.1);
+  --tile-hover: rgba(255, 255, 255, 0.16);
+  --btn: rgba(255, 255, 255, 0.1);
+  --btn-hover: rgba(255, 255, 255, 0.18);
+  --btn-line: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --hover: rgba(255, 255, 255, 0.1);
+  --accent: #6cb4ff;
+  --sep: rgba(255, 255, 255, 0.12);
+  --dash: rgba(255, 255, 255, 0.25);
+  --warn-bg: rgba(255, 159, 10, 0.18);
+  --warn-fg: #ffbf70;
+  --err-fg: #ff8a80;
+  --b-url: rgba(108, 180, 255, 0.18);
+  --b-url-fg: #8cc4ff;
+  --b-wifi: rgba(47, 224, 181, 0.18);
+  --b-wifi-fg: #5ff0c8;
+  --b-other: rgba(255, 255, 255, 0.12);
+  --b-other-fg: #f4f4f8;
+  --popover: rgba(40, 40, 48, 0.97);
+  --pop-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --ok: #5ff0c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  font: 13px/1.4 var(--font);
+  color: var(--fg);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  cursor: default;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+/* Pill buttons */
+.pill {
+  height: 28px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--btn);
+  box-shadow: var(--btn-line);
+}
+.pill:hover {
+  background: var(--btn-hover);
+}
+.pill.primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.pill.primary:hover {
+  background: var(--grad-hover);
+}
+.pill:disabled {
+  opacity: 0.45;
+}
+
+/* Small round icon buttons */
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg2);
+  flex: none;
+}
+.icon-btn:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.badge {
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 10.5px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.seg {
+  display: flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--hover);
+  gap: 2px;
+}
+.seg button {
+  flex: 1;
+  font-size: 12px;
+  height: 24px;
+  border-radius: 999px;
+}
+.seg button.on {
+  background: var(--card-solid);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: #0a62e0;
+}
+
+.search {
+  width: 100%;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 12px;
+  background: var(--hover);
+  color: var(--fg);
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+.search:focus {
+  box-shadow: 0 0 0 2px rgba(10, 98, 224, 0.5);
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(22, 22, 24, 0.88);
+  color: #fff;
+  font-weight: 600;
+  font-size: 12.5px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tile {
+  background: var(--tile);
+  color: var(--fg);
+  box-shadow: var(--card-line);
+}
+.tile:hover {
+  background: var(--tile-hover);
+}
+.tile-primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.tile-primary:hover {
+  background: var(--grad-hover);
+}
+.row:hover {
+  background: var(--hover);
+}
+.card {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--card-line);
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
