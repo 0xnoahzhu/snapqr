@@ -25,7 +25,7 @@ function Pill({ icon, label, primary, onClick }: { icon: IconName; label: string
 
 function SmallIcon({ icon, label, onClick }: { icon: IconName; label: string; onClick: () => void }) {
   return (
-    <button className="icon-btn" style={{ width: 24, height: 22 }} aria-label={label} title={label} onClick={onClick}>
+    <button className="icon-btn tip" style={{ width: 24, height: 22 }} aria-label={label} data-tip={label} onClick={onClick}>
       <Icon name={icon} size={13} />
     </button>
   );
@@ -98,8 +98,13 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
       </div>
     );
 
-  const secret = p.fields.find((f) => f.secret);
-  const actions: ReactNode[] = [<Pill key="copy" icon="copy" label={t('copy')} onClick={() => copy(r.text)} />];
+  // Copy is an icon (its name shows on hover), so the actions fit beside the thumbnail on one line.
+  // Wi-Fi fields (the password too) have copy buttons on their rows, and the raw WIFI: text is of no use.
+  const actions: ReactNode[] = [
+    <button key="copy" className="pill tip" style={{ width: 28, padding: 0, flex: 'none' }} aria-label={t('copy')} data-tip={t('copy')} onClick={() => copy(r.text)}>
+      <Icon name="copy" size={14} />
+    </button>,
+  ];
   if (p.kind === 'url' && p.uri) {
     actions.push(
       <span key="open" style={{ display: 'inline-flex', minWidth: 0 }}>
@@ -112,8 +117,7 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
         </button>
       </span>,
     );
-  } else if (p.kind === 'wifi' && secret) actions.push(<Pill key="pw" icon="copy" label={t('copyPassword')} primary onClick={() => copy(secret.value)} />);
-  else if (p.kind === 'email' && p.uri) actions.push(<Pill key="m" icon="mail" label={t('writeEmail')} primary onClick={() => external(p.uri!)} />);
+  } else if (p.kind === 'email' && p.uri) actions.push(<Pill key="m" icon="mail" label={t('writeEmail')} primary onClick={() => external(p.uri!)} />);
   else if (p.kind === 'phone' && p.uri) actions.push(<Pill key="c" icon="call" label={t('call')} primary onClick={() => external(p.uri!)} />);
   else if (p.kind === 'sms' && p.uri) actions.push(<Pill key="s" icon="message" label={t('sendMessage')} primary onClick={() => external(p.uri!)} />);
   else if (p.kind === 'geo' && p.uri) actions.push(<Pill key="g" icon="pin" label={t('openMap')} primary onClick={() => external(p.uri!)} />);
@@ -122,8 +126,7 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
     actions.push(<Pill key="q" icon="search" label={t('search')} onClick={() => void api.invoke('open:search', r.text).then(() => flash({ key: 'searched' }))} />);
 
   return (
-    <div className="card" style={{ flexDirection: 'column' }}>
-      <div style={{ display: 'flex', gap: 10 }}>
+    <div className="card">
       {r.thumb ? (
         <img src={r.thumb} alt="" style={{ flex: 'none', width: 52, height: 52, borderRadius: 10, background: '#fff', padding: 3, objectFit: 'contain', boxShadow: '0 0 0 0.5px rgba(0,0,0,0.12)' }} />
       ) : (
@@ -149,10 +152,8 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
             <span>{t(`warn.${w}`)}</span>
           </div>
         ))}
+        {p.kind !== 'wifi' && <div style={{ display: 'flex', gap: 6, minWidth: 0 }}>{actions}</div>}
       </div>
-      </div>
-      {/* Under the thumbnail too, so the buttons get the card's full width and stay on one line. */}
-      <div style={{ display: 'flex', gap: 6, minWidth: 0 }}>{actions}</div>
     </div>
   );
 }

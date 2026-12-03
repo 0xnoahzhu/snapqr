@@ -191,6 +191,32 @@ input:focus-visible {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
+/* A button's name, shown above it on hover (for icon-only buttons; data-tip holds the text). */
+.tip {
+  position: relative;
+}
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(22, 22, 24, 0.88);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.tip:hover::after {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+
 input[type='range'] {
   width: 100%;
   accent-color: #0a62e0;
