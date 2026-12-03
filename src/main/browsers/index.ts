@@ -1,4 +1,4 @@
-import { app, type NativeImage } from 'electron';
+import { app, nativeImage, type NativeImage } from 'electron';
 import type { BrowserInfo } from './types';
 import * as darwin from './darwin';
 import * as win32 from './win32';
@@ -37,6 +37,10 @@ export function launchBrowser(browser: BrowserInfo, url: string): Promise<void> 
 /** 16px icon for menus. Not available for Linux .desktop files. */
 export async function browserIcon(browser: BrowserInfo): Promise<NativeImage | undefined> {
   if (process.platform === 'linux') return undefined;
+  if (!icons.has(browser.path) && browser.iconPng) {
+    const icon = nativeImage.createFromBuffer(Buffer.from(browser.iconPng, 'base64'), { scaleFactor: 2 });
+    if (!icon.isEmpty()) icons.set(browser.path, icon);
+  }
   if (!icons.has(browser.path)) {
     try {
       const icon = await app.getFileIcon(browser.path, { size: 'normal' });
