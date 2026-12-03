@@ -41,7 +41,7 @@
 - **Immagini**: incolla un’immagine (<kbd>⌘</kbd><kbd>V</kbd>), apri un file (<kbd>⌘</kbd><kbd>O</kbd>) o trascinane uno sul pannello o sull’icona nella barra dei menu.
 - **Capisce cosa legge**: link, Wi-Fi, email, telefono, SMS, posizioni, contatti, codici di configurazione 2FA e testo semplice, ognuno con le azioni giuste. Per i link mostra avvisi di sicurezza in caso di HTTP non cifrato, indirizzi IP diretti, domini sosia e accorciatori di link.
 - **Apri i link come preferisci**: nel browser predefinito, in qualsiasi browser installato o in un dispositivo emulato.
-- **Finestra dispositivo**: 49 dispositivi (tutti quelli di Chrome DevTools più qualcuno in più) disegnati con cornici reali, aree sicure e user agent. Ruotali, apri i pieghevoli, cattura screenshot e trascina la cornice per spostarla.
+- **Finestra dispositivo**: 49 dispositivi (tutti quelli di Chrome DevTools più qualcuno in più, come un iPhone con il browser integrato di WeChat) disegnati con cornici reali, aree sicure e user agent. Ruotali, apri i pieghevoli, cattura screenshot e trascina la cornice per spostarla.
 - **Pannello nella barra dei menu o finestra sulla scrivania**: un pannello sotto l’icona nella barra dei menu, oppure una finestra sempre in primo piano da posizionare dove vuoi.
 - **Finestra delle impostazioni**: fai clic destro sull’icona nella barra dei menu per Informazioni, Impostazioni, Verifica aggiornamenti ed Esci. Lingua, aspetto, barra di scansione e aggiornamenti si impostano in una finestra dedicata.
 - **Aspetto Liquid Glass**: modalità chiara e scura che seguono il sistema, con un effetto vetro di cui puoi regolare trasparenza e sfocatura, oppure uno sfondo opaco.

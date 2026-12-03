@@ -41,7 +41,7 @@
 - **Images**: paste an image (<kbd>⌘</kbd><kbd>V</kbd>), open a file (<kbd>⌘</kbd><kbd>O</kbd>), or drop one on the panel or the menu bar icon.
 - **Understands what it reads**: links, Wi-Fi, email, phone, SMS, locations, contacts, 2FA setup codes and plain text, each with the right actions. Links get safety warnings for plain HTTP, raw IP addresses, look-alike domains and link shorteners.
 - **Open links your way**: in the default browser, any installed browser, or an emulated device.
-- **Device window**: 49 devices (all of Chrome DevTools' devices plus a few extras) drawn with real frames, safe areas and user agents. Rotate, unfold foldables, take screenshots, and drag the frame to move it.
+- **Device window**: 49 devices (all of Chrome DevTools' devices plus a few extras, such as an iPhone with WeChat's in-app browser) drawn with real frames, safe areas and user agents. Rotate, unfold foldables, take screenshots, and drag the frame to move it.
 - **Menu bar panel or desktop window**: a panel under the menu bar icon, or an always-on-top window you can place anywhere.
 - **Settings window**: right-click the menu bar icon for About, Settings, Check for Updates and Quit. Language, appearance, the scan toolbar and updates are set in a window of their own.
 - **Liquid Glass look**: light and dark appearance following the system, with a glass effect whose transparency and blur you can adjust, or a solid background.
