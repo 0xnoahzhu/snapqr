@@ -46,6 +46,7 @@
 - **Tampilan Liquid Glass**: tampilan terang dan gelap mengikuti sistem, dengan efek kaca yang transparansi dan blurnya bisa diatur, atau latar belakang pekat.
 - **20 bahasa**, mengikuti bahasa sistem secara default.
 - **Riwayat** pindaian terbaru.
+- **Memperbarui diri sendiri** dari GitHub Releases: memeriksa sesaat setelah dibuka dan setiap beberapa jam, mengunduh di latar belakang (atau saat Anda mengklik Unduh), lalu memasang saat Anda keluar atau mengklik Mulai Ulang untuk Memperbarui.
 
 ## Tangkapan layar
 

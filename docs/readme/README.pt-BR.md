@@ -46,6 +46,7 @@
 - **Visual Liquid Glass**: aparência clara e escura acompanhando o sistema, com um efeito de vidro de transparência e desfoque ajustáveis, ou um fundo sólido.
 - **20 idiomas**, seguindo o idioma do sistema por padrão.
 - **Histórico** dos escaneamentos recentes.
+- **Atualiza sozinho** pelo GitHub Releases: verifica pouco depois de abrir e a cada poucas horas, baixa em segundo plano (ou quando você clica em Baixar) e instala quando você sai ou clica em Reiniciar para atualizar.
 
 ## Capturas de tela
 

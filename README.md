@@ -46,6 +46,7 @@
 - **Liquid Glass look**: light and dark appearance following the system, with a glass effect whose transparency and blur you can adjust, or a solid background.
 - **20 languages**, following the system language by default.
 - **History** of recent scans.
+- **Updates itself** from GitHub Releases: checks shortly after launch and every few hours, downloads in the background (or when you click Download), and installs when you quit or click Restart to Update.
 
 ## Screenshots
 

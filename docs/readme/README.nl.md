@@ -46,6 +46,7 @@
 - **Liquid Glass-uiterlijk**: lichte en donkere weergave die het systeem volgt, met een glaseffect waarvan je de transparantie en vervaging kunt instellen, of een ondoorzichtige achtergrond.
 - **20 talen**, standaard volgens de systeemtaal.
 - **Geschiedenis** van recente scans.
+- **Werkt zichzelf bij** via GitHub Releases: controleert kort na het starten en daarna om de paar uur, downloadt op de achtergrond (of wanneer je op Download klikt) en installeert wanneer je stopt of op Herstart om bij te werken klikt.
 
 ## Schermafbeeldingen
 

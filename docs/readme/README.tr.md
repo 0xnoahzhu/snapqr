@@ -46,6 +46,7 @@
 - **Liquid Glass görünümü**: sisteme uyan açık ve koyu görünüm; saydamlığı ve bulanıklığı ayarlanabilen cam efekti ya da opak arka plan.
 - **20 dil**, varsayılan olarak sistem dilini izler.
 - **Geçmiş**: son taramalarınız.
+- GitHub Releases üzerinden **kendini günceller**: açıldıktan kısa süre sonra ve birkaç saatte bir denetler, arka planda (ya da İndir düğmesine tıkladığınızda) indirir ve uygulamadan çıktığınızda ya da Güncellemek için yeniden başlat düğmesine tıkladığınızda yükler.
 
 ## Ekran görüntüleri
 

@@ -46,6 +46,7 @@
 - **Liquid-Glass-Look**: helles und dunkles Erscheinungsbild passend zum System, mit einem Glaseffekt, dessen Transparenz und Unschärfe du einstellen kannst, oder mit deckendem Hintergrund.
 - **20 Sprachen**, standardmäßig passend zur Systemsprache.
 - **Verlauf** der letzten Scans.
+- **Aktualisiert sich selbst** über GitHub Releases: prüft kurz nach dem Start und danach alle paar Stunden, lädt Updates im Hintergrund herunter (oder wenn du auf „Laden“ klickst) und installiert sie beim Beenden oder wenn du auf „Neu starten zum Aktualisieren“ klickst.
 
 ## Screenshots
 

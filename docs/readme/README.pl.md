@@ -46,6 +46,7 @@
 - **Wygląd Liquid Glass**: jasny i ciemny motyw zgodny z systemem, z efektem szkła o regulowanej przezroczystości i rozmyciu albo z pełnym tłem.
 - **20 języków**, domyślnie zgodnie z językiem systemu.
 - **Historia** ostatnich skanów.
+- **Aktualizuje się sama** z GitHub Releases: sprawdza wkrótce po uruchomieniu i co kilka godzin, pobiera w tle (lub po kliknięciu Pobierz) i instaluje przy zamykaniu albo po kliknięciu Uruchom ponownie, aby zaktualizować.
 
 ## Zrzuty ekranu
 

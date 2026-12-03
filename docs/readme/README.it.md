@@ -46,6 +46,7 @@
 - **Aspetto Liquid Glass**: modalità chiara e scura che seguono il sistema, con un effetto vetro di cui puoi regolare trasparenza e sfocatura, oppure uno sfondo opaco.
 - **20 lingue**, con la lingua di sistema come impostazione predefinita.
 - **Cronologia** delle scansioni recenti.
+- **Si aggiorna da sola** tramite GitHub Releases: controlla poco dopo l’avvio e poi a intervalli di qualche ora, scarica in background (o quando fai clic su Scarica) e installa quando esci o fai clic su Riavvia per aggiornare.
 
 ## Screenshot
 

@@ -46,6 +46,7 @@
 - **Apparence Liquid Glass** : modes clair et sombre qui suivent le système, avec un effet de verre dont la transparence et le flou sont réglables, ou un fond opaque.
 - **20 langues**, la langue du système étant utilisée par défaut.
 - **Historique** des scans récents.
+- **Se met à jour toute seule** depuis GitHub Releases : vérifie peu après le lancement puis toutes les quelques heures, télécharge en arrière-plan (ou quand vous cliquez sur Télécharger) et installe la mise à jour quand vous quittez l’app ou cliquez sur Redémarrer pour mettre à jour.
 
 ## Captures d’écran
 

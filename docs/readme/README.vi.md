@@ -46,6 +46,7 @@
 - **Giao diện Liquid Glass**: giao diện sáng và tối theo hệ thống, với hiệu ứng kính có thể chỉnh độ trong suốt và độ mờ, hoặc nền đặc.
 - **20 ngôn ngữ**, mặc định theo ngôn ngữ hệ thống.
 - **Lịch sử** các lần quét gần đây.
+- **Tự cập nhật** từ GitHub Releases: kiểm tra ngay sau khi khởi động và cứ vài giờ một lần, tải về trong nền (hoặc khi bạn nhấn Tải về), rồi cài đặt khi bạn thoát hoặc nhấn Khởi động lại để cập nhật.
 
 ## Ảnh chụp màn hình
 

@@ -46,6 +46,7 @@
 - **Aspecto Liquid Glass**: apariencia clara y oscura según el sistema, con un efecto de cristal cuya transparencia y desenfoque puedes ajustar, o un fondo sólido.
 - **20 idiomas**, siguiendo el idioma del sistema de forma predeterminada.
 - **Historial** de escaneos recientes.
+- **Se actualiza sola** desde GitHub Releases: comprueba si hay novedades poco después de abrirse y cada pocas horas, descarga en segundo plano (o cuando haces clic en Descargar) e instala al salir o al hacer clic en Reiniciar para actualizar.
 
 ## Capturas de pantalla
 
