@@ -9,6 +9,11 @@ import { usePanel } from './store';
 
 const MASK = '••••••••';
 
+/** Lets a long URL or value wrap after / ? & = # rather than in the middle of a word. */
+function breakable(text: string): ReactNode[] {
+  return text.split(/(?<=[/?&=#])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+}
+
 function Pill({ icon, label, primary, onClick }: { icon: IconName; label: string; primary?: boolean; onClick: () => void }) {
   return (
     <button className={primary ? 'pill primary' : 'pill'} onClick={onClick}>
@@ -49,8 +54,8 @@ function FieldRow({ label, value, children }: { label: string; value: string; ch
   return (
     <>
       <span style={{ color: 'var(--fg2)', whiteSpace: 'nowrap' }}>{label}</span>
-      <span className="mono selectable" style={{ wordBreak: 'break-all' }}>
-        {value}
+      <span className="mono selectable" style={{ overflowWrap: 'anywhere' }}>
+        {breakable(value)}
       </span>
       <span style={{ display: 'flex' }}>{children}</span>
     </>
@@ -79,10 +84,10 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
   if (p.kind === 'url' && p.host) {
     const [a, host, rest] = splitUrl(r.text, p.host);
     body = (
-      <div className="mono selectable" style={{ fontSize: 12, lineHeight: 1.45, wordBreak: 'break-all' }}>
-        <span style={{ color: 'var(--fg2)' }}>{a}</span>
+      <div className="mono selectable" style={{ fontSize: 12, lineHeight: 1.45, overflowWrap: 'anywhere' }}>
+        <span style={{ color: 'var(--fg2)' }}>{breakable(a)}</span>
         <b>{host}</b>
-        <span style={{ color: 'var(--fg2)' }}>{rest}</span>
+        <span style={{ color: 'var(--fg2)' }}>{breakable(rest)}</span>
       </div>
     );
   } else if (p.fields.length) body = <Fields r={r} />;
@@ -97,12 +102,12 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
   const actions: ReactNode[] = [<Pill key="copy" icon="copy" label={t('copy')} onClick={() => copy(r.text)} />];
   if (p.kind === 'url' && p.uri) {
     actions.push(
-      <span key="open" style={{ display: 'inline-flex' }}>
-        <button className="pill primary" style={{ borderRadius: '999px 0 0 999px', maxWidth: 200 }} onClick={() => void openPrimary()}>
+      <span key="open" style={{ display: 'inline-flex', minWidth: 0 }}>
+        <button className="pill primary" style={{ borderRadius: '999px 0 0 999px', minWidth: 0 }} title={t('openIn', { x: openLabel })} onClick={() => void openPrimary()}>
           <Icon name="open" size={14} />
-          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{t('openIn', { x: openLabel })}</span>
+          <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t('openIn', { x: openLabel })}</span>
         </button>
-        <button className="pill primary" style={{ borderRadius: '0 999px 999px 0', padding: '0 8px 0 6px', marginLeft: 1 }} aria-label={t('chooseTarget')} title={t('chooseTarget')} onClick={openMenu}>
+        <button className="pill primary" style={{ flex: 'none', borderRadius: '0 999px 999px 0', padding: '0 8px 0 6px', marginLeft: 1 }} aria-label={t('chooseTarget')} title={t('chooseTarget')} onClick={openMenu}>
           <Icon name="caret" size={13} />
         </button>
       </span>,
@@ -117,7 +122,8 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
     actions.push(<Pill key="q" icon="search" label={t('search')} onClick={() => void api.invoke('open:search', r.text).then(() => flash({ key: 'searched' }))} />);
 
   return (
-    <div className="card">
+    <div className="card" style={{ flexDirection: 'column' }}>
+      <div style={{ display: 'flex', gap: 10 }}>
       {r.thumb ? (
         <img src={r.thumb} alt="" style={{ flex: 'none', width: 52, height: 52, borderRadius: 10, background: '#fff', padding: 3, objectFit: 'contain', boxShadow: '0 0 0 0.5px rgba(0,0,0,0.12)' }} />
       ) : (
@@ -143,8 +149,10 @@ function Card({ r, index, total }: { r: ScanResult; index: number; total: number
             <span>{t(`warn.${w}`)}</span>
           </div>
         ))}
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{actions}</div>
       </div>
+      </div>
+      {/* Under the thumbnail too, so the buttons get the card's full width and stay on one line. */}
+      <div style={{ display: 'flex', gap: 6, minWidth: 0 }}>{actions}</div>
     </div>
   );
 }
