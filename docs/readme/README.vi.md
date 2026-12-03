@@ -43,6 +43,7 @@
 - **Mở liên kết theo cách của bạn**: trong trình duyệt mặc định, bất kỳ trình duyệt nào đã cài, hoặc trên thiết bị mô phỏng.
 - **Cửa sổ thiết bị**: 49 thiết bị (toàn bộ thiết bị của Chrome DevTools cùng vài thiết bị khác) được vẽ với khung thật, vùng an toàn và user agent. Xoay, mở máy gập, chụp màn hình và kéo khung để di chuyển.
 - **Bảng trên thanh menu hoặc cửa sổ màn hình**: một bảng nằm dưới biểu tượng thanh menu, hoặc một cửa sổ luôn ở trên cùng mà bạn có thể đặt ở bất kỳ đâu.
+- **Cửa sổ cài đặt**: bấm chuột phải vào biểu tượng thanh menu để mở Giới thiệu, Cài đặt, Kiểm tra cập nhật và Thoát. Ngôn ngữ, giao diện, thanh công cụ quét và cập nhật được đặt trong một cửa sổ riêng.
 - **Giao diện Liquid Glass**: giao diện sáng và tối theo hệ thống, với hiệu ứng kính có thể chỉnh độ trong suốt và độ mờ, hoặc nền đặc.
 - **20 ngôn ngữ**, mặc định theo ngôn ngữ hệ thống.
 - **Lịch sử** các lần quét gần đây.
@@ -67,7 +68,7 @@
 ## Yêu cầu
 
 - macOS 13 trở lên, Apple silicon hoặc Intel.
-- Quyền Ghi màn hình, được yêu cầu vào lần đầu bạn quét màn hình.
+- Quyền Ghi màn hình. Cấp quyền sẽ thêm SnapQR vào danh sách trong Cài đặt hệ thống, và một hướng dẫn nhỏ bên cạnh chỉ chỗ để bật nó.
 
 ## Giấy phép
 

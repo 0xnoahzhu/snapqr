@@ -43,6 +43,7 @@
 - **Open links your way**: in the default browser, any installed browser, or an emulated device.
 - **Device window**: 49 devices (all of Chrome DevTools' devices plus a few extras) drawn with real frames, safe areas and user agents. Rotate, unfold foldables, take screenshots, and drag the frame to move it.
 - **Menu bar panel or desktop window**: a panel under the menu bar icon, or an always-on-top window you can place anywhere.
+- **Settings window**: right-click the menu bar icon for About, Settings, Check for Updates and Quit. Language, appearance, the scan toolbar and updates are set in a window of their own.
 - **Liquid Glass look**: light and dark appearance following the system, with a glass effect whose transparency and blur you can adjust, or a solid background.
 - **20 languages**, following the system language by default.
 - **History** of recent scans.
@@ -67,7 +68,7 @@
 ## Requirements
 
 - macOS 13 or later, Apple silicon or Intel.
-- Screen Recording permission, asked for the first time you scan the screen.
+- Screen Recording permission. Grant Access adds SnapQR to the list in System Settings, and a small guide next to it shows where to switch it on.
 
 ## License
 

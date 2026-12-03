@@ -43,6 +43,7 @@
 - **Otwieraj linki po swojemu**: w domyślnej przeglądarce, w dowolnej zainstalowanej przeglądarce lub na emulowanym urządzeniu.
 - **Okno urządzenia**: 49 urządzeń (wszystkie z Chrome DevTools i kilka dodatkowych) z prawdziwymi ramkami, bezpiecznymi obszarami i user agentami. Obracaj je, rozkładaj składane, rób zrzuty ekranu i przeciągaj ramkę, aby ją przesunąć.
 - **Panel na pasku menu lub okno na biurku**: panel pod ikoną na pasku menu albo okno zawsze na wierzchu, które możesz umieścić w dowolnym miejscu.
+- **Okno ustawień**: kliknij prawym przyciskiem ikonę na pasku menu, aby zobaczyć Informacje, Ustawienia, Sprawdź aktualizacje i Zakończ. Język, wygląd, pasek skanowania i aktualizacje ustawiasz w osobnym oknie.
 - **Wygląd Liquid Glass**: jasny i ciemny motyw zgodny z systemem, z efektem szkła o regulowanej przezroczystości i rozmyciu albo z pełnym tłem.
 - **20 języków**, domyślnie zgodnie z językiem systemu.
 - **Historia** ostatnich skanów.
@@ -67,7 +68,7 @@
 ## Wymagania
 
 - macOS 13 lub nowszy, Apple silicon lub Intel.
-- Uprawnienie Nagrywanie ekranu, o które aplikacja prosi przy pierwszym skanowaniu ekranu.
+- Uprawnienie Nagrywanie ekranu. Przycisk Udziel dostępu dodaje SnapQR do listy w Ustawieniach systemowych, a mały przewodnik obok pokazuje, gdzie je włączyć.
 
 ## Licencja
 

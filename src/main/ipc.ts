@@ -2,7 +2,7 @@ import { BrowserWindow, ipcMain, shell, type IpcMainInvokeEvent } from 'electron
 import type { InvokeChannel, InvokeMap, RegionChoice } from '../shared/ipc';
 import { copyText } from './clipboard';
 import { deviceWindowFor } from './device';
-import { pickImageFile, setLaunchAtLogin, showMoreMenu, showOpenMenu } from './menus';
+import { pickImageFile, setLaunchAtLogin, showOpenMenu } from './menus';
 import { openExternalUri, openPrimary } from './open';
 import { hidePanel, panelWindow, resizePanel } from './panel';
 import { closePermissionHelper, dragAppIcon, isPermissionHelper, openPermissionHelper, openScreenSettings, permissionState, resizePermissionHelper, restartApp } from './permission';
@@ -41,10 +41,6 @@ export function registerIpc(): void {
   handle('scan:file', (e, path) => void (fromPanel(e) && str(path) && scanFile(path)));
   handle('panel:resize', (e, h) => void (fromPanel(e) && Number.isFinite(h) && resizePanel(h)));
   handle('panel:hide', (e) => void (fromPanel(e) && hidePanel()));
-  handle('panel:more-menu', (e, x, y) => {
-    const w = BrowserWindow.fromWebContents(e.sender);
-    if (fromPanel(e) && w) showMoreMenu(w, x, y);
-  });
   handle('open:menu', async (e, url, x, y) => {
     const w = BrowserWindow.fromWebContents(e.sender);
     if (fromPanel(e) && w && str(url)) await showOpenMenu(w, url, x, y);

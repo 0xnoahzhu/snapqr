@@ -43,6 +43,7 @@
 - **Ouvrez les liens à votre façon** : dans le navigateur par défaut, dans n’importe quel navigateur installé ou dans un appareil émulé.
 - **Fenêtre d’appareil** : 49 appareils (tous ceux de Chrome DevTools, plus quelques autres) dessinés avec leurs vrais cadres, zones sûres et user agents. Faites-les pivoter, dépliez les pliables, prenez des captures d’écran et faites glisser le cadre pour le déplacer.
 - **Panneau dans la barre des menus ou fenêtre de bureau** : un panneau sous l’icône de la barre des menus, ou une fenêtre toujours au premier plan que vous placez où vous voulez.
+- **Fenêtre des réglages** : faites un clic droit sur l’icône de la barre des menus pour À propos, Réglages, Rechercher des mises à jour et Quitter. La langue, l’apparence, la barre de scan et les mises à jour se règlent dans une fenêtre à part.
 - **Apparence Liquid Glass** : modes clair et sombre qui suivent le système, avec un effet de verre dont la transparence et le flou sont réglables, ou un fond opaque.
 - **20 langues**, la langue du système étant utilisée par défaut.
 - **Historique** des scans récents.
@@ -67,7 +68,7 @@
 ## Configuration requise
 
 - macOS 13 ou version ultérieure, Apple silicon ou Intel.
-- Autorisation Enregistrement de l’écran, demandée la première fois que vous scannez l’écran.
+- Autorisation Enregistrement de l’écran. Autoriser l’accès ajoute SnapQR à la liste des Réglages Système, et un petit guide à côté montre où l’activer.
 
 ## Licence
 

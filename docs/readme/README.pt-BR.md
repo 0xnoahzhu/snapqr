@@ -43,6 +43,7 @@
 - **Abra links do seu jeito**: no navegador padrão, em qualquer navegador instalado ou em um dispositivo emulado.
 - **Janela de dispositivo**: 49 dispositivos (todos os do Chrome DevTools e mais alguns) desenhados com molduras reais, áreas seguras e user agents. Gire, desdobre os dobráveis, tire capturas de tela e arraste a moldura para movê-la.
 - **Painel na barra de menus ou janela na mesa**: um painel sob o ícone da barra de menus ou uma janela sempre na frente que você pode colocar em qualquer lugar.
+- **Janela de ajustes**: clique com o botão direito no ícone da barra de menus para Sobre, Ajustes, Verificar atualizações e Encerrar. Idioma, aparência, barra de leitura e atualizações ficam em uma janela própria.
 - **Visual Liquid Glass**: aparência clara e escura acompanhando o sistema, com um efeito de vidro de transparência e desfoque ajustáveis, ou um fundo sólido.
 - **20 idiomas**, seguindo o idioma do sistema por padrão.
 - **Histórico** dos escaneamentos recentes.
@@ -67,7 +68,7 @@
 ## Requisitos
 
 - macOS 13 ou posterior, Apple silicon ou Intel.
-- Permissão de Gravação de Tela, solicitada na primeira vez que você escaneia a tela.
+- Permissão de Gravação de Tela. Permitir acesso adiciona o SnapQR à lista dos Ajustes do Sistema, e um pequeno guia ao lado mostra onde ativá-lo.
 
 ## Licença
 

@@ -43,6 +43,7 @@
 - **Open links zoals jij wilt**: in de standaardbrowser, in elke geïnstalleerde browser of op een geëmuleerd apparaat.
 - **Apparaatvenster**: 49 apparaten (alle apparaten uit Chrome DevTools plus een paar extra) met echte frames, veilige zones en user agents. Draai ze, vouw vouwbare toestellen open, maak schermafbeeldingen en sleep het frame om het te verplaatsen.
 - **Menubalkpaneel of bureaubladvenster**: een paneel onder het menubalksymbool, of een venster dat altijd bovenaan blijft en dat je overal kunt neerzetten.
+- **Instellingenvenster**: klik met de rechtermuisknop op het menubalksymbool voor Over, Instellingen, Zoek naar updates en Stop. Taal, weergave, de scanbalk en updates stel je in een eigen venster in.
 - **Liquid Glass-uiterlijk**: lichte en donkere weergave die het systeem volgt, met een glaseffect waarvan je de transparantie en vervaging kunt instellen, of een ondoorzichtige achtergrond.
 - **20 talen**, standaard volgens de systeemtaal.
 - **Geschiedenis** van recente scans.
@@ -67,7 +68,7 @@
 ## Vereisten
 
 - macOS 13 of nieuwer, Apple silicon of Intel.
-- Toestemming voor schermopname, gevraagd de eerste keer dat je het scherm scant.
+- Toestemming voor schermopname. Toegang geven voegt SnapQR toe aan de lijst in Systeeminstellingen, en een kleine gids ernaast laat zien waar je het inschakelt.
 
 ## Licentie
 

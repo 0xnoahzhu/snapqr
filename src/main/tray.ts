@@ -17,8 +17,17 @@ function icon(name: string): NativeImage {
   return img;
 }
 
+/** The About panel comes to the front even though SnapQR, a menu bar app, usually isn't the active app. */
+function showAbout(): void {
+  if (process.platform === 'darwin') app.focus({ steal: true });
+  app.showAboutPanel();
+}
+
+/** Right click: everything that isn't scanning (that is the panel's and the shortcuts'). */
 function contextMenu(): Menu {
   return Menu.buildFromTemplate([
+    { label: t('about', { x: app.getVersion() }), click: () => showAbout() },
+    { type: 'separator' },
     { label: t('settingsMenu'), click: () => openSettings() },
     ...[updateMenuItem()].filter((i) => i !== null),
     { type: 'separator' },
@@ -33,8 +42,8 @@ export function createTray(): void {
   tray = new Tray(idle);
   tray.setToolTip('SnapQR');
   tray.setIgnoreDoubleClickEvents(true);
-  // Left click shows or hides the panel in both display modes. Right click has Settings (the only way to the
-  // Settings window), Check for Updates and Quit; scanning is in the panel and on the shortcuts.
+  // Left click shows or hides the panel in both display modes. Right click has About, Settings (the only way to
+  // the Settings window), Check for Updates and Quit; scanning is in the panel and on the shortcuts.
   tray.on('click', (_e, bounds) => {
     setTrayBounds(bounds);
     togglePanel();

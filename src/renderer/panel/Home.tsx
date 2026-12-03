@@ -1,4 +1,4 @@
-import type { CSSProperties, MouseEvent } from 'react';
+import type { CSSProperties } from 'react';
 import { api } from '../ui/api';
 import { useApp, useT } from '../ui/appStore';
 import { AppIcon, Icon, type IconName } from '../ui/Icon';
@@ -9,11 +9,6 @@ import { UpdateBanner } from './Update';
 /** In desktop-window mode the header is the handle that moves the window. */
 export const dragRegion = (desktop: boolean): CSSProperties => (desktop ? ({ WebkitAppRegion: 'drag' } as CSSProperties) : {});
 export const noDrag = { WebkitAppRegion: 'no-drag' } as CSSProperties;
-
-export function openMoreMenu(e: MouseEvent<HTMLElement>): void {
-  const r = e.currentTarget.getBoundingClientRect();
-  void api.invoke('panel:more-menu', r.left, r.bottom + 4);
-}
 
 function Header() {
   const t = useT();
@@ -28,9 +23,6 @@ function Header() {
       <span style={{ display: 'flex', gap: 2, ...noDrag }}>
         <button className="icon-btn" aria-label={t('history')} title={t('history')} onClick={() => go('history')}>
           <Icon name="history" />
-        </button>
-        <button className="icon-btn" aria-label={t('more')} title={t('more')} onClick={openMoreMenu}>
-          <Icon name="more" />
         </button>
         {desktop && (
           <button className="icon-btn" aria-label={t('hide')} title={t('hide')} onClick={() => void api.invoke('panel:hide')}>

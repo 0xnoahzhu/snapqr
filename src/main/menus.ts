@@ -24,21 +24,10 @@ export function setLaunchAtLogin(on: boolean): void {
   if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: on });
 }
 
-/** Check for Updates… in the ⋯ and menu bar menus; none in a build that does not update itself. */
+/** Check for Updates… in the menu bar icon's menu; none in a build that does not update itself. */
 export function updateMenuItem(): MenuItemConstructorOptions | null {
   if (updateState().status === 'off') return null;
   return { label: t('checkForUpdates'), click: () => void promptForUpdates() };
-}
-
-/** The ⋯ button in the panel. Scanning is on the panel itself and settings are in the Settings window. */
-export function showMoreMenu(win: BrowserWindow, x: number, y: number): void {
-  const template: MenuItemConstructorOptions[] = [
-    { label: t('about', { x: app.getVersion() }), click: () => app.showAboutPanel() },
-    ...[updateMenuItem()].filter((i) => i !== null),
-    { type: 'separator' },
-    { label: t('quit'), accelerator: 'CommandOrControl+Q', registerAccelerator: false, click: () => app.quit() },
-  ];
-  void keepPanelOpen(() => new Promise<void>((done) => Menu.buildFromTemplate(template).popup({ window: win, x: Math.round(x), y: Math.round(y), callback: () => done() })));
 }
 
 /** Menus read & as a mnemonic marker and drop it; && shows one ("Laptops & displays", "AT&T"). */

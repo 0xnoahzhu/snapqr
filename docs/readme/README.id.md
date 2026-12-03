@@ -43,6 +43,7 @@
 - **Buka tautan sesuai keinginan**: di browser default, browser lain yang terpasang, atau perangkat yang diemulasikan.
 - **Jendela perangkat**: 49 perangkat (semua perangkat di Chrome DevTools ditambah beberapa lagi) digambar dengan bingkai asli, area aman, dan user agent. Putar, buka perangkat lipat, ambil tangkapan layar, dan seret bingkai untuk memindahkannya.
 - **Panel bar menu atau jendela desktop**: panel di bawah ikon bar menu, atau jendela yang selalu di atas dan bisa diletakkan di mana saja.
+- **Jendela pengaturan**: klik kanan ikon bar menu untuk Tentang, Pengaturan, Periksa Pembaruan, dan Keluar. Bahasa, tampilan, bilah alat pindai, dan pembaruan diatur di jendelanya sendiri.
 - **Tampilan Liquid Glass**: tampilan terang dan gelap mengikuti sistem, dengan efek kaca yang transparansi dan blurnya bisa diatur, atau latar belakang pekat.
 - **20 bahasa**, mengikuti bahasa sistem secara default.
 - **Riwayat** pindaian terbaru.
@@ -67,7 +68,7 @@
 ## Persyaratan
 
 - macOS 13 atau lebih baru, Apple silicon atau Intel.
-- Izin Perekaman Layar, yang diminta saat pertama kali Anda memindai layar.
+- Izin Perekaman Layar. Beri akses menambahkan SnapQR ke daftar di Pengaturan Sistem, dan panduan kecil di sebelahnya menunjukkan tempat untuk menyalakannya.
 
 ## Lisensi
 

@@ -43,6 +43,7 @@
 - **Abre los enlaces a tu manera**: en el navegador predeterminado, en cualquier navegador instalado o en un dispositivo emulado.
 - **Ventana de dispositivo**: 49 dispositivos (todos los de Chrome DevTools y algunos más) dibujados con marcos reales, áreas seguras y user agents. Gíralos, despliega los plegables, haz capturas de pantalla y arrastra el marco para moverlo.
 - **Panel en la barra de menús o ventana de escritorio**: un panel bajo el icono de la barra de menús o una ventana siempre visible que puedes colocar donde quieras.
+- **Ventana de ajustes**: haz clic derecho en el icono de la barra de menús para Acerca de, Ajustes, Buscar actualizaciones y Salir. El idioma, el aspecto, la barra de escaneo y las actualizaciones se configuran en su propia ventana.
 - **Aspecto Liquid Glass**: apariencia clara y oscura según el sistema, con un efecto de cristal cuya transparencia y desenfoque puedes ajustar, o un fondo sólido.
 - **20 idiomas**, siguiendo el idioma del sistema de forma predeterminada.
 - **Historial** de escaneos recientes.
@@ -67,7 +68,7 @@
 ## Requisitos
 
 - macOS 13 o posterior, Apple silicon o Intel.
-- Permiso de Grabación de pantalla, que se solicita la primera vez que escaneas la pantalla.
+- Permiso de Grabación de pantalla. Dar acceso añade SnapQR a la lista de Ajustes del Sistema, y una pequeña guía a su lado muestra dónde activarlo.
 
 ## Licencia
 

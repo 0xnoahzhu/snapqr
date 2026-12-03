@@ -43,6 +43,7 @@
 - **Apri i link come preferisci**: nel browser predefinito, in qualsiasi browser installato o in un dispositivo emulato.
 - **Finestra dispositivo**: 49 dispositivi (tutti quelli di Chrome DevTools più qualcuno in più) disegnati con cornici reali, aree sicure e user agent. Ruotali, apri i pieghevoli, cattura screenshot e trascina la cornice per spostarla.
 - **Pannello nella barra dei menu o finestra sulla scrivania**: un pannello sotto l’icona nella barra dei menu, oppure una finestra sempre in primo piano da posizionare dove vuoi.
+- **Finestra delle impostazioni**: fai clic destro sull’icona nella barra dei menu per Informazioni, Impostazioni, Verifica aggiornamenti ed Esci. Lingua, aspetto, barra di scansione e aggiornamenti si impostano in una finestra dedicata.
 - **Aspetto Liquid Glass**: modalità chiara e scura che seguono il sistema, con un effetto vetro di cui puoi regolare trasparenza e sfocatura, oppure uno sfondo opaco.
 - **20 lingue**, con la lingua di sistema come impostazione predefinita.
 - **Cronologia** delle scansioni recenti.
@@ -67,7 +68,7 @@
 ## Requisiti
 
 - macOS 13 o versioni successive, Apple silicon o Intel.
-- Autorizzazione Registrazione schermo, richiesta la prima volta che scansioni lo schermo.
+- Autorizzazione Registrazione schermo. Consenti l’accesso aggiunge SnapQR all’elenco in Impostazioni di Sistema e una piccola guida accanto mostra dove attivarlo.
 
 ## Licenza
 

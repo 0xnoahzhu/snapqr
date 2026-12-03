@@ -43,6 +43,7 @@
 - **Bağlantıları istediğiniz gibi açın**: varsayılan tarayıcıda, yüklü herhangi bir tarayıcıda ya da öykünülen bir cihazda.
 - **Cihaz penceresi**: gerçek çerçeveleri, güvenli alanları ve user agent’larıyla çizilen 49 cihaz (Chrome DevTools’taki tüm cihazlar ve birkaç tane daha). Döndürün, katlanabilir cihazları açın, ekran görüntüsü alın ve çerçeveyi sürükleyerek taşıyın.
 - **Menü çubuğu paneli veya masaüstü penceresi**: menü çubuğu simgesinin altında açılan bir panel ya da istediğiniz yere koyabileceğiniz, her zaman üstte duran bir pencere.
+- **Ayarlar penceresi**: menü çubuğu simgesine sağ tıklayınca Hakkında, Ayarlar, Güncellemeleri denetle ve Çık görünür. Dil, görünüm, tarama araç çubuğu ve güncellemeler ayrı bir pencerede ayarlanır.
 - **Liquid Glass görünümü**: sisteme uyan açık ve koyu görünüm; saydamlığı ve bulanıklığı ayarlanabilen cam efekti ya da opak arka plan.
 - **20 dil**, varsayılan olarak sistem dilini izler.
 - **Geçmiş**: son taramalarınız.
@@ -67,7 +68,7 @@
 ## Gereksinimler
 
 - macOS 13 veya üzeri, Apple silicon ya da Intel.
-- Ekran Kaydı izni; ekranı ilk kez taradığınızda istenir.
+- Ekran Kaydı izni. Erişim ver, SnapQR’ı Sistem Ayarları’ndaki listeye ekler; yanındaki küçük rehber onu nerede açacağınızı gösterir.
 
 ## Lisans
 

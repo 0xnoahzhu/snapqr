@@ -43,6 +43,7 @@
 - **Links öffnen, wie du willst**: im Standardbrowser, in jedem installierten Browser oder auf einem emulierten Gerät.
 - **Gerätefenster**: 49 Geräte (alle Geräte aus Chrome DevTools plus ein paar weitere), dargestellt mit echten Rahmen, Safe Areas und User-Agents. Drehen, Foldables aufklappen, Screenshots aufnehmen und den Rahmen zum Verschieben ziehen.
 - **Menüleisten-Panel oder Desktop-Fenster**: ein Panel unter dem Menüleistensymbol oder ein Fenster, das immer im Vordergrund bleibt und das du überall platzieren kannst.
+- **Einstellungsfenster**: Ein Rechtsklick auf das Menüleistensymbol zeigt Über, Einstellungen, Nach Updates suchen und Beenden. Sprache, Erscheinungsbild, Scan-Leiste und Updates stellst du in einem eigenen Fenster ein.
 - **Liquid-Glass-Look**: helles und dunkles Erscheinungsbild passend zum System, mit einem Glaseffekt, dessen Transparenz und Unschärfe du einstellen kannst, oder mit deckendem Hintergrund.
 - **20 Sprachen**, standardmäßig passend zur Systemsprache.
 - **Verlauf** der letzten Scans.
@@ -67,7 +68,7 @@
 ## Voraussetzungen
 
 - macOS 13 oder neuer, Apple silicon oder Intel.
-- Berechtigung „Bildschirmaufnahme“, die beim ersten Scannen des Bildschirms abgefragt wird.
+- Berechtigung „Bildschirmaufnahme“. „Zugriff erlauben“ fügt SnapQR der Liste in den Systemeinstellungen hinzu, und eine kleine Anleitung daneben zeigt, wo du es einschaltest.
 
 ## Lizenz
 

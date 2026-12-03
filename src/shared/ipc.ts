@@ -20,7 +20,6 @@ export interface InvokeMap {
   'scan:file': [[path: string], void];
   'panel:resize': [[height: number], void];
   'panel:hide': [[], void];
-  'panel:more-menu': [[x: number, y: number], void];
   'settings:resize': [[height: number], void];
   'open:menu': [[url: string, x: number, y: number], void];
   /** Resolves to the name of what opened it, for the toast. */
@@ -63,7 +62,7 @@ export type EventChannel = keyof EventMap;
 
 export const INVOKE_CHANNELS: InvokeChannel[] = [
   'app:state', 'settings:set', 'scan:region', 'scan:screen', 'scan:clipboard', 'scan:pick-file', 'scan:file',
-  'panel:resize', 'panel:hide', 'panel:more-menu', 'settings:resize', 'open:menu', 'open:primary', 'open:external', 'open:search',
+  'panel:resize', 'panel:hide', 'settings:resize', 'open:menu', 'open:primary', 'open:external', 'open:search',
   'open:screen-settings', 'copy', 'history:get', 'history:clear', 'overlay:init', 'overlay:choose',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
   'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart',
