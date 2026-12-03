@@ -85,6 +85,9 @@ export function showMoreMenu(win: BrowserWindow, x: number, y: number): void {
   void keepPanelOpen(() => new Promise<void>((done) => Menu.buildFromTemplate(template).popup({ window: win, x: Math.round(x), y: Math.round(y), callback: () => done() })));
 }
 
+/** Menus read & as a mnemonic marker and drop it; && shows one ("Laptops & displays", "AT&T"). */
+const plain = (s: string) => s.replace(/&/g, '&&');
+
 const same = (a: OpenTarget, b: OpenTarget) => a.type === b.type && (a.type === 'default' || (b.type !== 'default' && a.id === b.id));
 
 const GROUP_LABEL: Record<DeviceGroup, StringKey> = { iphone: 'gIphone', android: 'gAndroid', fold: 'gFold', tablet: 'gTablet', display: 'gDisplay' };
@@ -96,7 +99,7 @@ export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y
   const browsers = await listBrowsers();
   const def = browsers.find((b) => b.isDefault);
   const item = (label: string, target: OpenTarget, extra: Partial<MenuItemConstructorOptions> = {}): MenuItemConstructorOptions => ({
-    label,
+    label: plain(label),
     type: 'checkbox',
     checked: same(current, target),
     click: () => void openWith(url, target),
@@ -111,7 +114,7 @@ export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y
   for (const g of DEVICE_GROUPS) {
     const list = DEVICES.filter((d) => d.group === g && (d.featured || d.id === curDevice));
     if (!list.length) continue;
-    template.push({ type: 'separator' }, { label: t(GROUP_LABEL[g]), enabled: false });
+    template.push({ type: 'separator' }, { label: plain(t(GROUP_LABEL[g])), enabled: false });
     for (const d of list) template.push(item(d.name, { type: 'device', id: d.id }, { sublabel: `${d.w} × ${d.h}` }));
   }
   template.push(
