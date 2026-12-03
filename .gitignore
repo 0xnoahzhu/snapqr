@@ -156,7 +156,7 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# SnapQR build output
+# Packages built by electron-builder (the release workflow)
 release/
 
 # macOS

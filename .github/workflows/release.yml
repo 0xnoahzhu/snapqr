@@ -97,7 +97,10 @@ jobs:
           APPLE_API_KEY: ${{ runner.temp }}/AuthKey.p8
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-        run: npm run dist
+        # Packages are built only here, never on a developer's Mac.
+        run: |
+          npm run build
+          npx electron-builder --mac --publish never
 
       - name: Check the signature and notarization
         run: |
