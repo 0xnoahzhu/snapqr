@@ -1,5 +1,6 @@
-import { app, dialog, Menu, type BrowserWindow, type MenuItemConstructorOptions } from 'electron';
-import { DEVICE_GROUPS, DEVICES, getDevice, type DeviceGroup } from '../shared/devices';
+import { app, dialog, Menu, nativeImage, type BrowserWindow, type MenuItemConstructorOptions, type NativeImage } from 'electron';
+import { deviceIconMask } from '../shared/deviceIcon';
+import { DEVICE_GROUPS, DEVICES, getDevice, type Device, type DeviceGroup } from '../shared/devices';
 import { LANGUAGES, languageName, type StringKey } from '../shared/i18n';
 import type { OpenTarget } from '../shared/types';
 import { browserIcon, listBrowsers } from './browsers';
@@ -92,6 +93,23 @@ const same = (a: OpenTarget, b: OpenTarget) => a.type === b.type && (a.type === 
 
 const GROUP_LABEL: Record<DeviceGroup, StringKey> = { iphone: 'gIphone', android: 'gAndroid', fold: 'gFold', tablet: 'gTablet', display: 'gDisplay' };
 
+const deviceIcons = new Map<string, NativeImage>();
+
+/** A device's silhouette at 16 pt, a template image that the menu tints for light and dark. */
+function deviceIcon(d: Device): NativeImage {
+  let img = deviceIcons.get(d.id);
+  if (!img) {
+    const size = 32; // 16 pt at 2x
+    const mask = deviceIconMask(d, size);
+    const bgra = Buffer.alloc(size * size * 4); // black, premultiplied: only the alpha byte is set
+    for (let i = 0; i < mask.length; i++) bgra[i * 4 + 3] = mask[i];
+    img = nativeImage.createFromBitmap(bgra, { width: size, height: size, scaleFactor: 2 });
+    img.setTemplateImage(true);
+    deviceIcons.set(d.id, img);
+  }
+  return img;
+}
+
 /** The ▾ next to a result's Open button: browsers, then featured devices by group, then the full device list. */
 export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y: number): Promise<void> {
   if (!/^https?:\/\//i.test(url)) return;
@@ -115,7 +133,7 @@ export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y
     const list = DEVICES.filter((d) => d.group === g && (d.featured || d.id === curDevice));
     if (!list.length) continue;
     template.push({ type: 'separator' }, { label: plain(t(GROUP_LABEL[g])), enabled: false });
-    for (const d of list) template.push(item(d.name, { type: 'device', id: d.id }, { sublabel: `${d.w} × ${d.h}` }));
+    for (const d of list) template.push(item(d.name, { type: 'device', id: d.id }, { sublabel: `${d.w} × ${d.h}`, icon: deviceIcon(d) }));
   }
   template.push(
     { type: 'separator' },

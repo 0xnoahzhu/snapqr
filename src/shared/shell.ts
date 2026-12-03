@@ -34,6 +34,8 @@ export interface DeviceView {
   under: ShellPart[];
   over: ShellPart[];
   screen: ShellPart & { r: number };
+  /** What the device stands on: a laptop's keyboard half, a monitor's stand, a hub's base. Also in `under`. */
+  base: ShellPart[];
   /** The frame's body (no buttons, base or shadow) in the current orientation, and its corner radius. */
   frame: { x: number; y: number; w: number; h: number; r: number };
   /** Where the web page goes, relative to the drawing, and its CSS viewport. */
@@ -232,11 +234,13 @@ export function deviceView(dev: Device, landscape: boolean, spannedWanted: boole
     for (let row = 0; row < 4; row++)
       for (let col = 0; col < 5; col++) over.push(rect(screen.x + col * (kw / 5) + 4, ky + 66 + row * 36, kw / 5 - 8, 28, 7, '#2a2c31', 'inset 0 -2px 0 rgba(0,0,0,0.35)'));
   }
+  const base: Part[] = [];
   let extraH = 0;
   let minX = -3;
   let maxX = FW + 3;
   if (S.base === 'laptop') {
     under.push(rect(-FW * 0.07, FH, FW * 1.14, 22, '0 0 18px 18px', S.metal, '0 14px 30px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.25)'));
+    base.push(under[under.length - 1]);
     under.push(rect(cx - 90, FH, 180, 9, '0 0 10px 10px', 'rgba(0,0,0,0.18)'));
     extraH = 22;
     minX = -FW * 0.07;
@@ -245,10 +249,12 @@ export function deviceView(dev: Device, landscape: boolean, spannedWanted: boole
   if (S.base === 'stand') {
     under.unshift(rect(cx - 220, FH + 170, 440, 22, 11, '#b8bbc1', '0 10px 24px rgba(0,0,0,0.3)'));
     under.unshift(rect(cx - 70, FH - 10, 140, 185, 6, '#cfd2d7'));
+    base.push(under[0], under[1]);
     extraH = 192;
   }
   if (S.base === 'hub') {
     under.unshift(rect(cx - FW * 0.36, FH - FH * 0.2, FW * 0.72, FH * 0.36, '40px 40px 60px 60px', '#d9d6ce', '0 16px 30px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(0,0,0,0.06)'));
+    base.push(under[0]);
     extraH = FH * 0.16;
   }
   const rotR = (r: number | string) => {
@@ -291,6 +297,7 @@ export function deviceView(dev: Device, landscape: boolean, spannedWanted: boole
     h: px(H + 6),
     under: under.map(out),
     over: overOut,
+    base: base.map(out),
     screen: { ...scr, r: px(S.sr) },
     frame: (({ x, y, w, h }) => ({ x, y, w, h, r: px(S.r) }))(out(rect(0, 0, FW, FH, S.r, ''))),
     page: { x: px(ins[3]), y: px(top), w: px(cssW), h: px(cssH), cssW, cssH, r: px(pageR) },
