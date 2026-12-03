@@ -15,15 +15,18 @@
   padding: 10px 10px 6px;
 }
 
-/* The app's name above the search, as on the menu bar icon. */
-.brand {
+/* The top bar: the window's traffic lights sit at its left, the scan buttons at its right. */
+.wbar {
   display: flex;
   align-items: center;
-  gap: 9px;
-  height: 28px;
-  padding: 0 0 0 2px;
-  font-size: 15px;
-  font-weight: 700;
+  gap: 2px;
+  height: 30px;
+  margin: -2px -2px 0 70px;
+}
+.wbar .icon-btn {
+  width: 32px;
+  height: 30px;
+  border-radius: 8px;
 }
 
 .searchbox {
@@ -221,8 +224,8 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  height: 44px;
-  padding: 0 8px 0 6px;
+  height: 48px;
+  padding: 0 8px 0 76px;
 }
 .back-btn {
   height: 28px;

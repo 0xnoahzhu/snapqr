@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import type { CodeQuery, Message, ResultsPayload, ScanResult, StatusPayload } from '../../shared/types';
+import type { CodeQuery, Message, ScanResult, StatusPayload } from '../../shared/types';
 import { api } from '../ui/api';
 
-export type View = 'list' | 'detail' | 'busy' | 'empty' | 'status';
+export type View = 'list' | 'detail' | 'status';
 export type Range = 'all' | 'today' | 'week' | 'month' | 'custom';
 
 /** Codes are fetched from the main process a page at a time as the list scrolls. */
@@ -41,9 +41,8 @@ interface PanelStore {
   calMonth: number;
   /** The code whose details are open. */
   detail: ScanResult | null;
-  /** Codes from the scan that just happened, marked NEW. */
+  /** The code just shown from a scan ("Show in SnapQR"), marked NEW in the list. */
   fresh: Set<string>;
-  empty: Message | null;
   status: StatusPayload | null;
   /** Shown secrets ("<id>:<field>"). */
   revealed: Record<string, boolean>;
@@ -65,8 +64,7 @@ interface PanelStore {
   back: () => void;
   step: (dir: 1 | -1) => Promise<void>;
   remove: (r: ScanResult) => Promise<void>;
-  showResults: (p: ResultsPayload) => void;
-  setBusy: (busy: boolean) => void;
+  showCode: (r: ScanResult) => void;
   setStatus: (s: StatusPayload) => void;
   toggleReveal: (key: string) => void;
   flash: (m: Message, undo?: () => void) => void;
@@ -117,7 +115,6 @@ export const usePanel = create<PanelStore>((set, get) => ({
   // Until the first page arrives, so the first-run screen does not flash.
   loading: true,
   fresh: new Set(),
-  empty: null,
   status: null,
   toast: null,
   hiddenUpdate: null,
@@ -202,22 +199,12 @@ export const usePanel = create<PanelStore>((set, get) => ({
     if (removed) get().flash({ key: 'removed' }, () => void api.invoke('history:restore', removed.item, removed.index));
   },
 
-  // A scan finished: one code opens on its own; several show in the list, marked NEW.
-  showResults: (p) => {
-    if (!p.results.length) {
-      set({ empty: p.empty ?? null, view: 'empty' });
-      return;
-    }
-    set({ ...initial(), fresh: new Set(p.results.map((r) => r.id)), scrollKey: get().scrollKey + 1 });
-    if (p.results.length === 1) set({ detail: p.results[0], view: 'detail' });
+  // "Show in SnapQR" on a scan's card: the code's details, over the whole list (no search, no filter).
+  showCode: (r) => {
+    set({ ...initial(), fresh: new Set([r.id]), scrollKey: get().scrollKey + 1, detail: r, view: 'detail' });
     void get().load();
-    if (p.autoCopied) get().flash({ key: 'autoCopied' });
   },
 
-  setBusy: (busy) => {
-    if (busy) set({ view: 'busy' });
-    else if (get().view === 'busy') set({ view: 'list' });
-  },
   setStatus: (status) => set({ status, view: 'status' }),
   toggleReveal: (key) => set((s) => ({ revealed: { ...s.revealed, [key]: !s.revealed[key] } })),
   flash: (message, undo) => {

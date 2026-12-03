@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { RegionChoice } from '../../shared/ipc';
-import type { Box, Detection, OverlayInit, ToolbarEdge } from '../../shared/types';
+import type { Box, Detection, Message, OverlayInit, PlacedResult, ResultsView, ToolbarEdge } from '../../shared/types';
 import { api } from '../ui/api';
 import { useApp, useAppSync, useT } from '../ui/appStore';
 import { Icon, type IconName } from '../ui/Icon';
+import { boundsOf, Placed, ResultCard } from '../ui/ResultCard';
 
 const SELECT = '#0a62e0';
 const FOUND = '#19c9a5';
@@ -29,6 +30,61 @@ function polygon(ctx: CanvasRenderingContext2D, points: { x: number; y: number }
     else ctx.moveTo(x, y);
   });
   ctx.closePath();
+}
+
+/** The codes a scan found on this display, each with its place in the whole list. */
+type Shown = { item: PlacedResult; i: number }[];
+
+function hitResult(shown: Shown, x: number, y: number): number {
+  const hit = shown.find(({ item }) => {
+    const b = boundsOf(item.points);
+    return x >= b.x - 10 && x <= b.x + b.w + 10 && y >= b.y - 10 && y <= b.y + b.h + 10;
+  });
+  return hit ? hit.i : -1;
+}
+
+function numberBadge(ctx: CanvasRenderingContext2D, points: { x: number; y: number }[], n: number, on: boolean) {
+  const x = Math.min(...points.map((p) => p.x)) - 8;
+  const y = Math.min(...points.map((p) => p.y)) - 8;
+  ctx.fillStyle = on ? FOUND : '#fff';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+  ctx.shadowBlur = 6;
+  ctx.beginPath();
+  ctx.arc(x, y, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = on ? '#04342c' : '#222';
+  ctx.font = '700 12px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(n), x, y + 0.5);
+}
+
+/** After a scan: the codes found stay lit, the chosen one most. */
+function drawResults(ctx: CanvasRenderingContext2D, shown: Shown, selected: number, total: number) {
+  const W = innerWidth;
+  const H = innerHeight;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+  for (const { item } of shown) {
+    polygon(ctx, item.points, 8);
+    ctx.fill();
+  }
+  ctx.restore();
+  for (const { item, i } of shown) {
+    const on = i === selected;
+    polygon(ctx, item.points, 8);
+    ctx.lineWidth = on ? 3 : 2;
+    ctx.strokeStyle = on ? FOUND : 'rgba(255, 255, 255, 0.85)';
+    ctx.shadowColor = on ? 'rgba(25, 201, 165, 0.8)' : 'transparent';
+    ctx.shadowBlur = on ? 14 : 0;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    if (total > 1) numberBadge(ctx, item.points, i + 1, on);
+  }
 }
 
 function draw(ctx: CanvasRenderingContext2D, detections: Detection[] | null, hover: number, sel: Box | null, mouse: { x: number; y: number }) {
@@ -161,31 +217,63 @@ export function Overlay() {
   const [mouse, setMouse] = useState({ x: -1, y: -1 });
   const [sel, setSel] = useState<Box | null>(null);
   const [size, setSize] = useState({ w: innerWidth, h: innerHeight });
+  const [results, setResults] = useState<ResultsView | null>(null);
+  const [note, setNote] = useState<Message | null>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
-  const hover = start.current ? -1 : hitTest(detections, mouse.x, mouse.y);
+  const resultsRef = useRef(results);
+  resultsRef.current = results;
+  const hover = start.current || results ? -1 : hitTest(detections, mouse.x, mouse.y);
 
   useEffect(() => {
-    const off = api.on('overlay:detections', setDetections);
+    let noteTimer: ReturnType<typeof setTimeout> | undefined;
+    const showResults = (view: ResultsView) => {
+      start.current = null;
+      setSel(null);
+      setResults(view);
+    };
+    const offs = [
+      api.on('overlay:detections', setDetections),
+      api.on('overlay:results', showResults),
+      // Nothing in the box or the code picked: say so, and let the user try again.
+      api.on('overlay:note', (m) => {
+        start.current = null;
+        setSel(null);
+        setNote(m);
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => setNote(null), 4000);
+      }),
+    ];
     void api.invoke('overlay:init').then((init) => {
       if (!init) return;
       setDisplayIndex(init.displayIndex);
       setInset(init.inset);
       setImage(init.imageUrl);
       if (init.detections) setDetections(init.detections);
+      if (init.results) showResults(init.results);
     });
     const onResize = () => setSize({ w: innerWidth, h: innerHeight });
     const onKey = (e: KeyboardEvent) => {
+      const view = resultsRef.current;
       if (e.key === 'Escape') choose({ kind: 'cancel' });
-      else if (e.key === 'Enter' || e.key.toLowerCase() === 'a') choose({ kind: 'all' });
+      else if (view) {
+        const n = view.items.length;
+        if (e.key === 'Tab' && n > 1) {
+          e.preventDefault();
+          void api.invoke('overlay:select', (view.selected + (e.shiftKey ? n - 1 : 1)) % n);
+        }
+      } else if (e.key === 'Enter' || e.key.toLowerCase() === 'a') choose({ kind: 'all' });
     };
     addEventListener('resize', onResize);
     addEventListener('keydown', onKey);
     return () => {
-      off();
+      offs.forEach((off) => off());
+      clearTimeout(noteTimer);
       removeEventListener('resize', onResize);
       removeEventListener('keydown', onKey);
     };
   }, []);
+
+  const shown: Shown = results ? results.items.map((item, i) => ({ item, i })).filter(({ item }) => item.displayIndex === displayIndex) : [];
 
   useEffect(() => {
     const c = canvas.current;
@@ -195,8 +283,12 @@ export function Overlay() {
     c.height = Math.round(size.h * dpr);
     const ctx = c.getContext('2d')!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(ctx, detections, hover, sel, mouse);
-  }, [detections, hover, sel, mouse, size]);
+    if (results) drawResults(ctx, shown, results.selected, results.items.length);
+    else draw(ctx, detections, hover, sel, mouse);
+    // `shown` follows from `results` and `displayIndex`.
+  }, [detections, hover, sel, mouse, size, results, displayIndex]);
+
+  if (results) return <ResultsPhase image={image} canvas={canvas} inset={inset} results={results} shown={shown} />;
 
   const n = detections?.length ?? 0;
   const hint = detections === null ? t('ovFinding') : n === 0 ? t('ovNone') : n === 1 ? t('ovFoundOne') : t('ovFound', { n });
@@ -204,7 +296,7 @@ export function Overlay() {
 
   return (
     <div
-      className={sel ? 'selecting' : d ? 'pointing' : ''}
+      className={sel ? 'ov selecting' : d ? 'ov pointing' : 'ov'}
       style={{ position: 'fixed', inset: 0 }}
       onMouseDown={(e) => {
         if (e.button === 2) return choose({ kind: 'cancel' });
@@ -242,6 +334,7 @@ export function Overlay() {
           <span className="act">{t('clickToScan')}</span>
         </div>
       )}
+      {note && <div className="pillnote">{t(note.key, note.params)}</div>}
       {inset && (
         <div className={edge === 'left' || edge === 'right' ? 'toolbar upright' : 'toolbar'} style={toolbarStyle(edge, inset)} onMouseDown={(e) => e.stopPropagation()} onMouseUp={(e) => e.stopPropagation()}>
           {detections === null ? (
@@ -256,6 +349,40 @@ export function Overlay() {
           <Tool icon="close" label={`${t('cancel')} · Esc`} edge={edge} onClick={() => choose({ kind: 'cancel' })} />
         </div>
       )}
+    </div>
+  );
+}
+
+/** The frozen screen after a scan: the codes lit, a card beside the chosen one. A click away or Esc closes it. */
+function ResultsPhase({ image, canvas, inset, results, shown }: { image: string; canvas: RefObject<HTMLCanvasElement | null>; inset: Inset | null; results: ResultsView; shown: Shown }) {
+  const t = useT();
+  const total = results.items.length;
+  const chosen = shown.find(({ i }) => i === results.selected);
+  const pad = inset ?? { top: 0, left: 0, bottom: 0, right: 0 };
+  const area = { x: pad.left, y: pad.top, w: innerWidth - pad.left - pad.right, h: innerHeight - pad.top - pad.bottom };
+  const hint = results.note ? t(results.note.key, results.note.params) : total > 1 ? t('ovResults', { n: total }) : t('ovDone');
+  return (
+    <div
+      className="ov results"
+      style={{ position: 'fixed', inset: 0 }}
+      onMouseDown={(e) => {
+        if (e.button !== 0) return choose({ kind: 'cancel' });
+        const i = hitResult(shown, e.clientX, e.clientY);
+        if (i >= 0) void api.invoke('overlay:select', i);
+        else choose({ kind: 'cancel' });
+      }}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      {image && <img className="shot" src={image} alt="" draggable={false} />}
+      <canvas ref={canvas} className="canvas" />
+      {chosen && (
+        <Placed key={chosen.i} target={boundsOf(chosen.item.points)} area={area}>
+          <ResultCard r={chosen.item.result} index={chosen.i} total={total} autoCopied={results.autoCopied} />
+        </Placed>
+      )}
+      <div className="pillnote" style={{ bottom: pad.bottom + 22 }}>
+        {hint}
+      </div>
     </div>
   );
 }

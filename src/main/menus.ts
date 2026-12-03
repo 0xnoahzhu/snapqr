@@ -57,7 +57,8 @@ function deviceIcon(d: Device): NativeImage {
  * The ▾ next to a link's Open button: the default browser and the other browsers, the devices used last, then every
  * device in a submenu per group. A native menu, so it can be as long as it needs and reach past the panel.
  */
-export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y: number): Promise<void> {
+/** The Open in menu; onOpen runs once something is chosen. */
+export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y: number, onOpen?: () => void): Promise<void> {
   if (!/^https?:\/\//i.test(url)) return;
   const s = getSettings();
   const current = s.lastOpenTarget;
@@ -67,7 +68,10 @@ export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y
     label: plain(label),
     type: 'checkbox',
     checked: same(current, target),
-    click: () => void openWith(url, target),
+    click: () => {
+      onOpen?.();
+      void openWith(url, target);
+    },
     ...extra,
   });
   const deviceItem = (d: Device) => item(d.name, { type: 'device', id: d.id }, { sublabel: `${d.w} × ${d.h}`, icon: deviceIcon(d) });

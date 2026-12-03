@@ -3,9 +3,14 @@ body {
   margin: 0;
   overflow: hidden;
   background: #000;
-  cursor: crosshair;
   user-select: none;
   font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif;
+}
+.ov {
+  cursor: crosshair;
+}
+.ov.results {
+  cursor: default;
 }
 .shot,
 .canvas {
@@ -14,7 +19,7 @@ body {
   width: 100vw;
   height: 100vh;
 }
-.pointing {
+.ov.pointing {
   cursor: pointer;
 }
 .toolbar {
@@ -136,7 +141,7 @@ button.tool:hover {
     transform: rotate(360deg);
   }
 }
-.tip {
+.ov .tip {
   position: fixed;
   max-width: 380px;
   padding: 7px 11px;
@@ -148,7 +153,7 @@ button.tool:hover {
   pointer-events: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
-.tip .act {
+.ov .tip .act {
   display: block;
   margin-top: 4px;
   font-family: -apple-system, 'PingFang SC', sans-serif;

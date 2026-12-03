@@ -6,14 +6,15 @@ import { addContact } from './contacts';
 import { deviceWindowFor } from './device';
 import { pickImageFile, setLaunchAtLogin, showOpenMenu } from './menus';
 import { openExternalUri, openPrimary } from './open';
-import { hidePanel, panelWindow, resizePanel } from './panel';
+import { hidePanel, openCodeInPanel, panelWindow, resizePanel } from './panel';
 import { closePermissionHelper, dragAppIcon, isPermissionHelper, openPermissionHelper, openScreenSettings, permissionState, resizePermissionHelper, restartApp } from './permission';
 import { activeRegionSession, scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
 import { appState, isUi, t } from './state';
-import { cleanSettings, clearHistory, historyCount, queryHistory, removeHistory, restoreHistory, updateSettings } from './store';
-import { isSettingsWindow, openSettings, resizeSettings } from './settingsWindow';
+import { cleanSettings, clearHistory, findHistory, historyCount, queryHistory, removeHistory, restoreHistory, updateSettings } from './store';
+import { isSettingsWindow, openSettings } from './settingsWindow';
 import { pauseShortcuts, setShortcut } from './shortcuts';
-import { downloadUpdate, installUpdate } from './update';
+import { downloadUpdate, installUpdate, promptForUpdates } from './update';
+import { isViewer, viewerInit } from './viewer';
 
 type Handler<C extends InvokeChannel> = (e: IpcMainInvokeEvent, ...args: InvokeMap[C][0]) => InvokeMap[C][1] | Promise<InvokeMap[C][1]>;
 
@@ -26,6 +27,15 @@ function handle<C extends InvokeChannel>(channel: C, fn: Handler<C>): void {
 }
 
 const fromPanel = (e: IpcMainInvokeEvent) => e.sender === panelWindow()?.webContents;
+/** The frozen screen showing results, if this page is one of its windows. */
+const overlayOf = (e: IpcMainInvokeEvent) => {
+  const s = activeRegionSession();
+  return s?.owns(e.sender) ? s : null;
+};
+/** Pages with result cards: the SnapQR window, the frozen screen, the image viewer. */
+const fromCards = (e: IpcMainInvokeEvent) => fromPanel(e) || !!overlayOf(e) || isViewer(e.sender);
+/** Something opened from a card on the frozen screen: the screen thaws, or it would cover what opened. */
+const thaw = (e: IpcMainInvokeEvent) => overlayOf(e)?.close();
 const str = (v: unknown): v is string => typeof v === 'string';
 const num = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
 
@@ -69,11 +79,23 @@ export function registerIpc(): void {
   handle('settings:open', (e) => void (fromPanel(e) && openSettings()));
   handle('open:menu', async (e, url, x, y) => {
     const w = BrowserWindow.fromWebContents(e.sender);
-    if (fromPanel(e) && w && str(url)) await showOpenMenu(w, url, x, y);
+    if (fromCards(e) && w && str(url)) await showOpenMenu(w, url, x, y, () => thaw(e));
   });
-  handle('open:primary', (e, url) => (fromPanel(e) && str(url) ? openPrimary(url) : undefined));
-  handle('open:external', async (e, uri) => void (fromPanel(e) && str(uri) && (await openExternalUri(uri))));
-  handle('open:search', async (e, text) => void (fromPanel(e) && str(text) && (await shell.openExternal(`https://www.bing.com/search?q=${encodeURIComponent(text)}`))));
+  handle('open:primary', (e, url) => {
+    if (!fromCards(e) || !str(url)) return undefined;
+    thaw(e);
+    return openPrimary(url);
+  });
+  handle('open:external', async (e, uri) => {
+    if (!fromCards(e) || !str(uri)) return;
+    thaw(e);
+    await openExternalUri(uri);
+  });
+  handle('open:search', async (e, text) => {
+    if (!fromCards(e) || !str(text)) return;
+    thaw(e);
+    await shell.openExternal(`https://www.bing.com/search?q=${encodeURIComponent(text)}`);
+  });
   handle('copy', async (_e, text) => void (str(text) && (await copyText(text))));
   handle('history:query', (e, q) => {
     const query = (q ?? {}) as unknown as Record<string, unknown>;
@@ -94,19 +116,31 @@ export function registerIpc(): void {
   });
   handle('history:clear', (e) => (isSettingsWindow(e.sender) ? askToClear(e) : false));
   handle('link:app', (_e, uri) => (str(uri) && /^[a-z][a-z0-9+.-]*:/i.test(uri) ? app.getApplicationNameForProtocol(uri) : ''));
-  handle('contact:add', async (e, text) => void (fromPanel(e) && str(text) && (await addContact(text))));
+  handle('contact:add', async (e, text) => {
+    if (!fromCards(e) || !str(text)) return;
+    thaw(e);
+    await addContact(text);
+  });
+  handle('code:show', (e, id) => {
+    if (!fromCards(e) || !str(id)) return;
+    const r = findHistory(id);
+    if (!r) return;
+    thaw(e);
+    openCodeInPanel(r);
+  });
 
   // Settings window
-  handle('settings:resize', (e, h) => void (Number.isFinite(h) && resizeSettings(e.sender, h)));
+  handle('update:check', (e) => void (isSettingsWindow(e.sender) && promptForUpdates()));
   handle('shortcut:set', (_e, kind, accel) => (SHORTCUT_KINDS.includes(kind) && str(accel) ? setShortcut(kind, accel) : { ok: false }));
   handle('shortcut:pause', (e, on) => pauseShortcuts(e.sender, on === true));
 
   // Snap Area overlay
   handle('overlay:init', (e) => activeRegionSession()?.init(e.sender) ?? null);
-  handle('overlay:choose', (e, choice: RegionChoice) => {
-    const s = activeRegionSession();
-    if (s?.owns(e.sender)) s.finish(choice);
-  });
+  handle('overlay:choose', (e, choice: RegionChoice) => overlayOf(e)?.choose(choice));
+  handle('overlay:select', (e, index) => overlayOf(e)?.select(num(index, -1)));
+
+  // Image viewer
+  handle('viewer:init', (e) => viewerInit(e.sender));
 
   // Device window
   handle('device:state', (e) => deviceWindowFor(e.sender)?.state() ?? null);

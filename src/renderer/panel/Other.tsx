@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import { api } from '../ui/api';
 import { useT } from '../ui/appStore';
-import { AppIcon, Icon } from '../ui/Icon';
-import { CloseButton } from './List';
+import { Icon } from '../ui/Icon';
 import { usePanel } from './store';
 
-/** A page's header: back to the list, and the desktop window's close button. */
+/** A page's header: back to the list (after the window's traffic lights). */
 function SubHeader() {
   const t = useT();
   const back = usePanel((s) => s.back);
@@ -15,8 +14,6 @@ function SubHeader() {
         <Icon name="back" size={15} />
         {t('back')}
       </button>
-      <span style={{ flex: 1 }} />
-      <CloseButton />
     </div>
   );
 }
@@ -27,39 +24,6 @@ function Page({ children }: { children: ReactNode }) {
       <SubHeader />
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 12, padding: '8px 18px 20px', color: 'var(--fg2)' }}>{children}</div>
     </div>
-  );
-}
-
-export function Busy() {
-  const t = useT();
-  return (
-    <div style={{ height: 140, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, color: 'var(--fg2)' }}>
-      <span style={{ opacity: 0.55, animation: 'pulse 1s ease-in-out infinite alternate' }}>
-        <AppIcon size={30} />
-      </span>
-      <span>{t('scanning')}</span>
-    </div>
-  );
-}
-
-export function Empty() {
-  const t = useT();
-  const empty = usePanel((s) => s.empty);
-  return (
-    <Page>
-      <div style={{ fontWeight: 600, color: 'var(--fg)' }}>{t('noCodes')}</div>
-      {empty && <div>{t(empty.key, empty.params)}</div>}
-      <div style={{ display: 'flex', gap: 6 }}>
-        <button className="pill primary" onClick={() => void api.invoke('scan:region')}>
-          <Icon name="region" size={14} />
-          {t('snapArea')}
-        </button>
-        <button className="pill" onClick={() => void api.invoke('scan:clipboard')}>
-          <Icon name="copy" size={14} />
-          {t('pasteImage')}
-        </button>
-      </div>
-    </Page>
   );
 }
 

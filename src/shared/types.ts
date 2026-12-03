@@ -59,11 +59,21 @@ export interface Message {
   params?: Record<string, string | number>;
 }
 
-export interface ResultsPayload {
-  source: ScanSource;
-  results: ScanResult[];
+/** A scanned code and where it is: on a display (overlay, DIPs) or in an image (viewer, image pixels). */
+export interface PlacedResult {
+  result: ScanResult;
+  displayIndex: number;
+  /** Corners of the code. */
+  points: { x: number; y: number }[];
+}
+
+/** What a scan found, shown next to the codes themselves (Snap Area / Full Screen overlay, image viewer). */
+export interface ResultsView {
+  items: PlacedResult[];
+  /** The code whose card is showing. */
+  selected: number;
   /** Set when nothing was found. */
-  empty?: Message;
+  note?: Message;
   /** Set when the single result was copied automatically. */
   autoCopied?: boolean;
 }
@@ -98,6 +108,18 @@ export interface OverlayInit {
   /** How far the menu bar and the Dock reach in from each edge of the display. */
   inset: { top: number; right: number; bottom: number; left: number };
   detections: Detection[] | null;
+  /** Set once the codes are shown (right away for Full Screen). */
+  results: ResultsView | null;
+}
+
+/** The image viewer (files, the clipboard): the picture and what was found in it. */
+export interface ViewerInit {
+  imageUrl: string;
+  /** The image's size in pixels; result points are in the same pixels. */
+  width: number;
+  height: number;
+  title: string;
+  results: ResultsView;
 }
 
 export type OpenTarget = { type: 'default' } | { type: 'browser'; id: string } | { type: 'device'; id: string };
@@ -135,6 +157,10 @@ export interface Settings {
   /** Devices URLs were last opened in, most recent first (the Open in menu lists them). */
   recentDevices: string[];
 }
+
+/** The Settings window's tabs, in sidebar order. */
+export const SETTINGS_TABS = ['general', 'appearance', 'shortcuts', 'codes', 'about'] as const;
+export type SettingsTab = (typeof SETTINGS_TABS)[number];
 
 export const KEEP_DAYS = [1, 7, 30, 90, 365, 0] as const;
 export type KeepDays = (typeof KEEP_DAYS)[number];

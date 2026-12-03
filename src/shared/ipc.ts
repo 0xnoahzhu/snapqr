@@ -1,6 +1,6 @@
 // Channels between SnapQR's pages and the main process. The preload script only lets these through.
 import type { ShortcutKind } from './shortcuts';
-import type { AppState, CodePage, CodeQuery, DeviceState, Message, OverlayInit, PermissionState, ResultsPayload, ScanResult, Settings, StatusPayload, Detection } from './types';
+import type { AppState, CodePage, CodeQuery, DeviceState, Message, OverlayInit, PermissionState, ResultsView, ScanResult, Settings, SettingsTab, StatusPayload, Detection, ViewerInit } from './types';
 
 export type RegionChoice =
   | { kind: 'rect'; displayIndex: number; rect: { x: number; y: number; w: number; h: number } }
@@ -22,7 +22,7 @@ export interface InvokeMap {
   'panel:resize': [[height: number], void];
   'panel:hide': [[], void];
   'settings:open': [[], void];
-  'settings:resize': [[height: number], void];
+  'update:check': [[], void];
   /** Sets a global shortcut ("" turns it off); ok is false when the keys are taken and the old one stays. */
   'shortcut:set': [[kind: ShortcutKind, accel: string], { ok: boolean }];
   /** Turns the global shortcuts off while the Settings window records new keys. */
@@ -53,6 +53,11 @@ export interface InvokeMap {
   'contact:add': [[text: string], void];
   'overlay:init': [[], OverlayInit | null];
   'overlay:choose': [[choice: RegionChoice], void];
+  /** Shows the card of another code found (Tab, or a click on its outline). */
+  'overlay:select': [[index: number], void];
+  'viewer:init': [[], ViewerInit | null];
+  /** Opens the SnapQR window on a saved code's details page. */
+  'code:show': [[id: string], void];
   'device:state': [[], DeviceState | null];
   'device:action': [[action: DeviceAction, arg?: unknown], Message | void];
   'device:passthrough': [[on: boolean], void];
@@ -63,14 +68,18 @@ export interface InvokeMap {
 /** Main → renderer events. */
 export interface EventMap {
   'app-state': AppState;
-  results: ResultsPayload;
   status: StatusPayload;
-  busy: boolean;
   'overlay:detections': Detection[];
+  'overlay:results': ResultsView;
+  /** Nothing found in what was picked; the overlay stays open to try again. */
+  'overlay:note': Message;
+  /** Opens a saved code's details page (Show in SnapQR on a result card). */
+  'panel:open-code': ScanResult;
   'device:state': DeviceState;
   'permission:state': PermissionState;
   /** The panel hid: next time it opens it starts over (the list, no search, no filter). */
   'panel:reset': null;
+  'settings:tab': SettingsTab;
   /** Saved codes changed (a scan, a removal, clearing, codes expiring). */
   'history:changed': null;
 }
@@ -80,9 +89,9 @@ export type EventChannel = keyof EventMap;
 
 export const INVOKE_CHANNELS: InvokeChannel[] = [
   'app:state', 'settings:set', 'scan:region', 'scan:screen', 'scan:clipboard', 'scan:pick-file', 'scan:file',
-  'panel:resize', 'panel:hide', 'settings:open', 'settings:resize', 'shortcut:set', 'shortcut:pause', 'open:menu', 'open:primary', 'open:external', 'open:search',
-  'open:screen-settings', 'copy', 'history:query', 'history:remove', 'history:restore', 'history:clear', 'link:app', 'contact:add', 'overlay:init', 'overlay:choose',
+  'panel:resize', 'panel:hide', 'settings:open', 'update:check', 'shortcut:set', 'shortcut:pause', 'open:menu', 'open:primary', 'open:external', 'open:search',
+  'open:screen-settings', 'copy', 'history:query', 'history:remove', 'history:restore', 'history:clear', 'link:app', 'contact:add', 'overlay:init', 'overlay:choose', 'overlay:select', 'viewer:init', 'code:show',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
   'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart',
 ];
-export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'overlay:detections', 'device:state', 'permission:state', 'panel:reset', 'history:changed'];
+export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'status', 'overlay:detections', 'overlay:results', 'overlay:note', 'panel:open-code', 'device:state', 'permission:state', 'panel:reset', 'history:changed', 'settings:tab'];

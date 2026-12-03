@@ -156,6 +156,10 @@ export function historyCount(): number {
   return getHistory().length;
 }
 
+export function findHistory(id: string): ScanResult | null {
+  return getHistory().find((h) => h.id === id) ?? null;
+}
+
 export function removeHistory(id: string): { item: ScanResult; index: number } | null {
   const list = getHistory();
   const index = list.findIndex((h) => h.id === id);

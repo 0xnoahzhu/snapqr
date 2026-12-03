@@ -32,13 +32,24 @@ export function dayLabel(t: Translate, lang: string, time: number): string {
 
 export const timeLabel = (lang: string, time: number) => new Date(time).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
 
-/** The panel closes itself in the menu bar; the desktop window has a close button. */
-export function CloseButton() {
+/** The window's top bar: room for the traffic lights, then the three ways to scan. */
+function ScanBar() {
   const t = useT();
+  const app = useApp((s) => s.app)!;
+  const tip = (label: string, keys: string) => (keys ? `${label}  ${keys}` : label);
   return (
-    <button className="icon-btn" aria-label={t('close')} title={t('close')} onClick={() => void api.invoke('panel:hide')}>
-      <Icon name="close" size={15} />
-    </button>
+    <div className="wbar">
+      <span style={{ flex: 1 }} />
+      <button className="icon-btn" aria-label={t('snapArea')} title={tip(t('snapArea'), app.shortcuts.region.label)} onClick={() => void api.invoke('scan:region')}>
+        <Icon name="region" size={17} />
+      </button>
+      <button className="icon-btn" aria-label={t('fullScreen')} title={tip(t('fullScreen'), app.shortcuts.screen.label)} onClick={() => void api.invoke('scan:screen')}>
+        <Icon name="screen" size={17} />
+      </button>
+      <button className="icon-btn" aria-label={t('openImage')} title={tip(t('openImage'), '⌘O')} onClick={() => void api.invoke('scan:pick-file')}>
+        <Icon name="image" size={17} />
+      </button>
+    </div>
   );
 }
 
@@ -336,12 +347,7 @@ export function ListView() {
   return (
     <div className="view">
       <div className="top">
-        <div className="brand">
-          <AppIcon size={22} />
-          <span>SnapQR</span>
-          <span style={{ flex: 1 }} />
-          <CloseButton />
-        </div>
+        <ScanBar />
         <Search />
         <UpdateBanner />
         <Chips />

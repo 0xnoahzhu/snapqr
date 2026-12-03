@@ -4,7 +4,7 @@ import { useAppSync, useT } from '../ui/appStore';
 import { Icon } from '../ui/Icon';
 import { DetailView } from './Detail';
 import { ListView } from './List';
-import { Busy, Empty, Status } from './Other';
+import { Status } from './Other';
 import './panel.css';
 import { usePanel } from './store';
 
@@ -34,8 +34,7 @@ export function App() {
   useEffect(() => {
     const p = usePanel.getState();
     const offs = [
-      api.on('results', p.showResults),
-      api.on('busy', p.setBusy),
+      api.on('panel:open-code', p.showCode),
       api.on('status', p.setStatus),
       // The panel hid: it opens next time on the list, with no search and no filter.
       api.on('panel:reset', p.reset),
@@ -145,8 +144,6 @@ export function App() {
     >
       {view === 'list' && <ListView />}
       {view === 'detail' && <DetailView />}
-      {view === 'busy' && <Busy />}
-      {view === 'empty' && <Empty />}
       {view === 'status' && <Status />}
       {toast && (
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: view === 'detail' ? 96 : 14, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>

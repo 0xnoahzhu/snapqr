@@ -6,7 +6,7 @@ import { useApp, useT } from '../ui/appStore';
 import { Icon } from '../ui/Icon';
 import { describe, fieldValue, type Described } from './describe';
 import { useAppName } from './links';
-import { CloseButton, dayLabel, timeLabel } from './List';
+import { dayLabel, timeLabel } from './List';
 import { usePanel } from './store';
 
 const MASK = '••••••••••••';
@@ -157,7 +157,6 @@ export function DetailView() {
         <button className="icon-btn" aria-label={t('older')} title={t('older')} disabled={index < 0 || index >= total - 1} style={{ opacity: index < 0 || index >= total - 1 ? 0.3 : 1 }} onClick={() => void step(1)}>
           <Icon name="caret" size={15} />
         </button>
-        <CloseButton />
       </div>
 
       <div className="dbody" key={r.id}>

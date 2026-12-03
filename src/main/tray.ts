@@ -18,12 +18,6 @@ function icon(name: string): NativeImage {
   return img;
 }
 
-/** The About panel comes to the front even though SnapQR, a menu bar app, usually isn't the active app. */
-function showAbout(): void {
-  if (process.platform === 'darwin') app.focus({ steal: true });
-  app.showAboutPanel();
-}
-
 /** Right click: every action. The shortcuts show next to Snap Area and Full Screen (they are global, not menu keys). */
 function contextMenu(): Menu {
   const keys = getSettings().shortcuts;
@@ -34,7 +28,7 @@ function contextMenu(): Menu {
     { label: t('scanCopiedImage'), click: () => void scanClipboard() },
     { label: t('openImage'), click: () => void pickImageFile() },
     { type: 'separator' },
-    { label: t('aboutMenu'), click: () => showAbout() },
+    { label: t('aboutMenu'), click: () => openSettings('about') },
     { label: t('settingsMenu'), accelerator: 'CommandOrControl+,', registerAccelerator: false, click: () => openSettings() },
     ...[updateMenuItem()].filter((i) => i !== null),
     { type: 'separator' },

@@ -1,22 +1,23 @@
-// The Settings window: its own titled window, opened from the menu bar icon's right-click menu.
-// It is independent of the panel: opening it leaves the panel alone, and the panel hiding leaves it open.
-import { app, BrowserWindow, nativeTheme } from 'electron';
+// The Settings window: its own titled window, opened from the menu bar icon's right-click menu. Tabs on the left
+// (General, Appearance, Shortcuts, Scanned codes, About), the chosen tab's settings on the right, as in macOS
+// System Settings. It is independent of the SnapQR window: either can be open without the other.
+import { app, BrowserWindow } from 'electron';
+import type { SettingsTab } from '../shared/types';
 import { showInDock } from './dock';
 import { devToolsAllowed } from './lockdown';
 import { pagePath, preloadPath } from './paths';
 import { registerUi, t } from './state';
 import { onSettingsChange } from './store';
 
-const WIDTH = 460;
+const WIDTH = 720;
+const HEIGHT = 560;
 
 let win: BrowserWindow | null = null;
-/** Shown once the page has reported its height, so the window doesn't open at the wrong size. */
-let sized = false;
 
-function create(): BrowserWindow {
+function create(tab: SettingsTab): BrowserWindow {
   const w = new BrowserWindow({
     width: WIDTH,
-    height: 520,
+    height: HEIGHT,
     useContentSize: true,
     show: false,
     resizable: false,
@@ -24,8 +25,11 @@ function create(): BrowserWindow {
     minimizable: true,
     fullscreenable: false,
     title: t('settings'),
-    // The page's own background, so the window doesn't flash white in dark mode.
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1f1f27' : '#f5f5f9',
+    // No title bar: the traffic lights sit at the top of the sidebar, which shows the macOS sidebar material.
+    titleBarStyle: 'hiddenInset',
+    trafficLightPosition: { x: 20, y: 20 },
+    vibrancy: 'sidebar',
+    backgroundColor: '#00000000',
     webPreferences: { preload: preloadPath, sandbox: true, contextIsolation: true, devTools: devToolsAllowed() },
   });
   registerUi(w.webContents);
@@ -38,11 +42,9 @@ function create(): BrowserWindow {
       w.close();
     }
   });
-  w.on('closed', () => {
-    win = null;
-    sized = false;
-  });
-  void w.loadFile(pagePath('settings'));
+  w.once('ready-to-show', () => bringForward(w));
+  w.on('closed', () => (win = null));
+  void w.loadFile(pagePath('settings'), { query: { tab } });
   return w;
 }
 
@@ -53,12 +55,14 @@ function bringForward(w: BrowserWindow): void {
   w.focus();
 }
 
-export function openSettings(): void {
+/** Opens Settings, or brings it forward; with a tab, switches to it (About from the menu bar icon's menu). */
+export function openSettings(tab?: SettingsTab): void {
   if (win && !win.isDestroyed()) {
-    if (sized) bringForward(win);
+    if (tab) win.webContents.send('settings:tab', tab);
+    bringForward(win);
     return;
   }
-  win = create();
+  win = create(tab ?? 'general');
   win.center();
 }
 
@@ -66,21 +70,9 @@ export function isSettingsWindow(wc: Electron.WebContents): boolean {
   return !!win && !win.isDestroyed() && win.webContents === wc;
 }
 
-/** Called by the Settings page whenever its content height changes. */
-export function resizeSettings(sender: Electron.WebContents, height: number): void {
-  if (!win || win.webContents !== sender) return;
-  win.setContentSize(WIDTH, Math.max(120, Math.ceil(height)));
-  if (!sized) {
-    sized = true;
-    win.center();
-    bringForward(win);
-  }
-}
-
 export function watchSettingsWindow(): void {
-  // The title follows the language.
+  // The title (shown in the Dock's window list and Mission Control) follows the language.
   onSettingsChange((next, prev) => {
     if (win && next.language !== prev.language) win.setTitle(t('settings'));
   });
-  nativeTheme.on('updated', () => win?.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1f1f27' : '#f5f5f9'));
 }
