@@ -1,0 +1,95 @@
+{
+  "name": "snapqr",
+  "productName": "SnapQR",
+  "version": "0.1.0",
+  "description": "Scan QR codes on your screen from the macOS menu bar.",
+  "license": "Apache-2.0",
+  "author": "Noah Zhu",
+  "main": "dist/main/index.js",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "dev": "node scripts/build.mjs --dev && electron .",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build.mjs --dev && node --test dist/test",
+    "icons": "node scripts/gen-icons.mjs",
+    "dist": "node scripts/build.mjs && electron-builder",
+    "dist:dir": "node scripts/build.mjs && electron-builder --dir"
+  },
+  "dependencies": {
+    "zxing-wasm": "^3.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "zustand": "^5.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "build": {
+    "appId": "com.noahzhu.snapqr",
+    "productName": "SnapQR",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/test/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "dist/main/decode-worker.js",
+      "dist/main/zxing_reader.wasm"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "minimumSystemVersion": "13.0",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    }
+  }
+}
