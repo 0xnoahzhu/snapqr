@@ -10,7 +10,7 @@ import { keepPanelOpen, panelWindow, sendToPanel, showPanel } from './panel';
 import { scanClipboard, scanFile } from './scan';
 import { systemLanguage, t } from './state';
 import { getSettings, updateSettings } from './store';
-import { checkForUpdates, downloadUpdate, installUpdate, updateState } from './update';
+import { promptForUpdates, updateState } from './update';
 
 export async function pickImageFile(): Promise<void> {
   const w = panelWindow();
@@ -29,30 +29,10 @@ export function setLaunchAtLogin(on: boolean): void {
   if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: on });
 }
 
-/** The update entry of the ⋯ and menu bar menus: what to do next with the current update state. */
+/** Check for Updates… in the ⋯ and menu bar menus; none in a build that does not update itself. */
 export function updateMenuItem(): MenuItemConstructorOptions | null {
-  const u = updateState();
-  switch (u.status) {
-    case 'off':
-      return null;
-    case 'checking':
-      return { label: t('checkingUpdates'), enabled: false };
-    case 'available':
-      return { label: t('downloadUpdate', { x: u.version }), click: () => downloadUpdate() };
-    case 'downloading':
-      return { label: t('updateDownloading', { x: u.version, p: u.percent }), enabled: false };
-    case 'ready':
-      return { label: t('restartToUpdate'), click: () => installUpdate() };
-    default:
-      // Settings shows how the check went.
-      return {
-        label: t('checkForUpdates'),
-        click: () => {
-          showSettings();
-          void checkForUpdates();
-        },
-      };
-  }
+  if (updateState().status === 'off') return null;
+  return { label: t('checkForUpdates'), click: () => void promptForUpdates() };
 }
 
 /** The ⋯ button in the panel. */
@@ -62,10 +42,6 @@ export function showMoreMenu(win: BrowserWindow, x: number, y: number): void {
   const template: MenuItemConstructorOptions[] = [
     { label: t('pasteImage'), accelerator: 'CommandOrControl+V', registerAccelerator: false, click: () => void scanClipboard() },
     { label: t('openImage'), accelerator: 'CommandOrControl+O', registerAccelerator: false, click: () => void pickImageFile() },
-    { type: 'separator' },
-    { label: t('showAs'), enabled: false },
-    { label: t('menuBarPanel'), type: 'radio', checked: s.mode === 'menubar', click: () => updateSettings({ mode: 'menubar' }) },
-    { label: t('desktopWindow'), type: 'radio', checked: s.mode === 'desktop', click: () => updateSettings({ mode: 'desktop' }) },
     { type: 'separator' },
     { label: t('autoCopy'), type: 'checkbox', checked: s.autoCopySingle, click: (i) => updateSettings({ autoCopySingle: i.checked }) },
     { label: t('launchAtLogin'), type: 'checkbox', checked: s.launchAtLogin, click: (i) => setLaunchAtLogin(i.checked) },

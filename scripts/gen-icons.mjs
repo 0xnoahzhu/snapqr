@@ -125,7 +125,7 @@ function save(rel, size, shapes, ss) {
 const B0 = 100 / 1024, BS = 824 / 1024;
 const appIcon = [rect(B0, B0, BS, BS, 185 / 1024, diagonal(B0, B0, BS, TEAL, BLUE)), ...glyph(B0, B0, BS, WHITE)];
 save('build/icon.png', 1024, appIcon, 3);
-save('resources/icon.png', 256, appIcon, 4);
+save('resources/icon.png', 256, appIcon, 4); // dialogs (main/update.ts)
 
 // Dark variant, kept for an Icon Composer (.icon) build: graphite tile, gradient mark.
 const darkTile = (_px, py) => [...mix([34, 37, 44], [18, 20, 24], clamp((py - B0) / BS)), 1];

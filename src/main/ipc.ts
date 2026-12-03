@@ -8,7 +8,7 @@ import { hidePanel, panelWindow, resizePanel } from './panel';
 import { activeRegionSession, openScreenSettings, scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
 import { appState, isUi } from './state';
 import { cleanSettings, clearHistory, getHistory, updateSettings } from './store';
-import { checkForUpdates, downloadUpdate, installUpdate } from './update';
+import { downloadUpdate, installUpdate } from './update';
 
 type Handler<C extends InvokeChannel> = (e: IpcMainInvokeEvent, ...args: InvokeMap[C][0]) => InvokeMap[C][1] | Promise<InvokeMap[C][1]>;
 
@@ -68,7 +68,6 @@ export function registerIpc(): void {
   handle('device:passthrough', (e, on) => void deviceWindowFor(e.sender)?.setPassthrough(!!on));
 
   // Updates (the panel's banner and Settings)
-  handle('update:check', async (e) => void (fromPanel(e) && (await checkForUpdates())));
   handle('update:download', (e) => void (fromPanel(e) && downloadUpdate()));
   handle('update:install', (e) => void (fromPanel(e) && installUpdate()));
 }

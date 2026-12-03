@@ -35,7 +35,6 @@ export interface InvokeMap {
   'device:state': [[], DeviceState | null];
   'device:action': [[action: DeviceAction, arg?: unknown], Message | void];
   'device:passthrough': [[on: boolean], void];
-  'update:check': [[], void];
   'update:download': [[], void];
   'update:install': [[], void];
 }
@@ -58,6 +57,6 @@ export const INVOKE_CHANNELS: InvokeChannel[] = [
   'app:state', 'settings:set', 'scan:region', 'scan:screen', 'scan:clipboard', 'scan:pick-file', 'scan:file',
   'panel:resize', 'panel:hide', 'panel:more-menu', 'open:menu', 'open:primary', 'open:external', 'open:search',
   'open:screen-settings', 'copy', 'history:get', 'history:clear', 'overlay:init', 'overlay:choose',
-  'device:state', 'device:action', 'device:passthrough', 'update:check', 'update:download', 'update:install',
+  'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
 ];
 export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'view', 'overlay:detections', 'device:state'];
