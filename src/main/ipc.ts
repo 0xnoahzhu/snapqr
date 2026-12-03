@@ -5,7 +5,8 @@ import { deviceWindowFor } from './device';
 import { pickImageFile, setLaunchAtLogin, showMoreMenu, showOpenMenu } from './menus';
 import { openExternalUri, openPrimary } from './open';
 import { hidePanel, panelWindow, resizePanel } from './panel';
-import { activeRegionSession, openScreenSettings, scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
+import { closePermissionHelper, dragAppIcon, isPermissionHelper, openPermissionHelper, openScreenSettings, permissionState, resizePermissionHelper, restartApp } from './permission';
+import { activeRegionSession, scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
 import { appState, isUi } from './state';
 import { cleanSettings, clearHistory, getHistory, updateSettings } from './store';
 import { resizeSettings } from './settingsWindow';
@@ -51,7 +52,6 @@ export function registerIpc(): void {
   handle('open:primary', (e, url) => (fromPanel(e) && str(url) ? openPrimary(url) : undefined));
   handle('open:external', async (e, uri) => void (fromPanel(e) && str(uri) && (await openExternalUri(uri))));
   handle('open:search', async (e, text) => void (fromPanel(e) && str(text) && (await shell.openExternal(`https://www.bing.com/search?q=${encodeURIComponent(text)}`))));
-  handle('open:screen-settings', (e) => void (fromPanel(e) && openScreenSettings()));
   handle('copy', async (_e, text) => void (str(text) && (await copyText(text))));
   handle('history:get', () => getHistory());
   handle('history:clear', (e) => void (fromPanel(e) && clearHistory()));
@@ -70,6 +70,15 @@ export function registerIpc(): void {
   handle('device:state', (e) => deviceWindowFor(e.sender)?.state() ?? null);
   handle('device:action', (e, action, arg) => deviceWindowFor(e.sender)?.action(action, arg));
   handle('device:passthrough', (e, on) => void deviceWindowFor(e.sender)?.setPassthrough(!!on));
+
+  // Screen Recording permission: the panel opens the guide window; both can restart SnapQR.
+  handle('permission:open', (e) => void (fromPanel(e) && openPermissionHelper()));
+  handle('permission:state', () => permissionState());
+  handle('permission:resize', (e, h) => void (Number.isFinite(h) && resizePermissionHelper(e.sender, h)));
+  handle('permission:drag', (e) => dragAppIcon(e.sender));
+  handle('permission:close', (e) => void (isPermissionHelper(e.sender) && closePermissionHelper()));
+  handle('permission:restart', (e) => void ((fromPanel(e) || isPermissionHelper(e.sender)) && restartApp()));
+  handle('open:screen-settings', (e) => void ((fromPanel(e) || isPermissionHelper(e.sender)) && openScreenSettings()));
 
   // Updates (the panel's banner)
   handle('update:download', (e) => void (fromPanel(e) && downloadUpdate()));

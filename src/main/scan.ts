@@ -1,4 +1,4 @@
-import { nativeImage, shell, type NativeImage } from 'electron';
+import { nativeImage, type NativeImage } from 'electron';
 import { randomUUID } from 'node:crypto';
 import { parseContent } from '../shared/parse';
 import type { Detection, Message, ResultsPayload, ScanResult, ScanSource, StatusPayload } from '../shared/types';
@@ -7,6 +7,7 @@ import { copyText, readClipboardImage } from './clipboard';
 import { bbox, decodeCrop, decodeImage, dedupe, type RawCode } from './decoder';
 import { RegionSession } from './overlay';
 import { hidePanel, panelWindow, sendToPanel, showPanel } from './panel';
+import { needsRestart } from './permission';
 import { addHistory, getSettings } from './store';
 import { flashTrayDone } from './tray';
 
@@ -24,11 +25,8 @@ function status(payload: StatusPayload): void {
   showPanel();
 }
 
-const PERMISSION_HELP: StatusPayload = { level: 'error', message: { key: 'needPermission' }, action: 'open-screen-settings' };
-
-export function openScreenSettings(): void {
-  void shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture');
-}
+const PERMISSION_HELP: StatusPayload = { level: 'error', message: { key: 'needPermission' }, action: 'grant-screen-access' };
+const RESTART_HELP: StatusPayload = { level: 'info', message: { key: 'permRestart' }, action: 'restart' };
 
 /** Small picture of the code as it appeared, so several results can be told apart. */
 function thumbnail(image: NativeImage, points: RawCode['points']): string | undefined {
@@ -83,6 +81,11 @@ async function captureWithoutPanel(): Promise<DisplayShot[] | null> {
   const access = screenAccess();
   if (access === 'denied' || access === 'restricted') {
     status(PERMISSION_HELP);
+    return null;
+  }
+  // macOS lets SnapQR see the screen only after a restart; until then a capture shows just the wallpaper.
+  if (needsRestart()) {
+    status(RESTART_HELP);
     return null;
   }
   if (panelWindow()?.isVisible()) {

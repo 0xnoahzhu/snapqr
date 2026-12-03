@@ -183,5 +183,14 @@
   "updateErrorDetail": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
   "whatsNew": "มีอะไรใหม่",
   "later": "ภายหลัง",
-  "ok": "ตกลง"
+  "ok": "ตกลง",
+  "grantAccess": "ให้สิทธิ์",
+  "permTitle": "เปิด SnapQR",
+  "permSwitchOn": "ค้นหา SnapQR ในรายการแล้วเปิดสวิตช์",
+  "permDragHint": "ไม่มีในรายการ? ลากไอคอนนี้เข้าไป",
+  "permWaiting": "กำลังรอสิทธิ์…",
+  "permAlreadyOn": "เปิดแล้วใช่ไหม?",
+  "permGranted": "เปิดการบันทึกหน้าจอแล้ว",
+  "permRestart": "macOS ต้องเริ่ม SnapQR ใหม่ก่อน จึงจะมองเห็นหน้าจอของคุณได้",
+  "restartSnapQR": "เริ่ม SnapQR ใหม่"
 }

@@ -183,5 +183,14 @@
   "updateErrorDetail": "Перевірте підключення до інтернету й повторіть спробу.",
   "whatsNew": "Що нового",
   "later": "Пізніше",
-  "ok": "OK"
+  "ok": "OK",
+  "grantAccess": "Надати доступ",
+  "permTitle": "Увімкніть SnapQR",
+  "permSwitchOn": "Знайдіть SnapQR у списку та ввімкніть його.",
+  "permDragHint": "Немає в списку? Перетягніть до нього цю піктограму.",
+  "permWaiting": "Очікування дозволу…",
+  "permAlreadyOn": "Уже ввімкнули?",
+  "permGranted": "Запис екрана ввімкнено",
+  "permRestart": "macOS має перезапустити SnapQR, щоб він міг бачити ваш екран.",
+  "restartSnapQR": "Перезапустити SnapQR"
 }

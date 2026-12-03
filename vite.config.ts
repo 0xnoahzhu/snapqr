@@ -1,4 +1,4 @@
-// Builds the renderer pages (panel, Snap Area overlay, device window, Settings) with React.
+// Builds the renderer pages (panel, Snap Area overlay, device window, Settings, permission guide) with React.
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
@@ -22,6 +22,7 @@ export default defineConfig(({ mode }) => ({
         overlay: dir('src/renderer/overlay/index.html'),
         device: dir('src/renderer/device/index.html'),
         settings: dir('src/renderer/settings/index.html'),
+        permission: dir('src/renderer/permission/index.html'),
       },
     },
   },

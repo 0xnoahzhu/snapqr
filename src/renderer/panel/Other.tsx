@@ -74,9 +74,14 @@ export function Status() {
           <Icon name="warn" size={22} />
         </span>
         <div style={{ color: 'var(--fg2)' }}>{t(status.message.key, status.message.params)}</div>
-        {status.action === 'open-screen-settings' && (
-          <button className="pill primary" onClick={() => void api.invoke('open:screen-settings')}>
-            {t('openSystemSettings')}
+        {status.action === 'grant-screen-access' && (
+          <button className="pill primary" onClick={() => void api.invoke('permission:open')}>
+            {t('grantAccess')}
+          </button>
+        )}
+        {status.action === 'restart' && (
+          <button className="pill primary" onClick={() => void api.invoke('permission:restart')}>
+            {t('restartSnapQR')}
           </button>
         )}
       </div>

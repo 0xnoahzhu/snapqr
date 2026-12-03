@@ -169,5 +169,14 @@
   "updateErrorDetail": "İnternet bağlantınızı kontrol edip tekrar deneyin.",
   "whatsNew": "Yenilikler",
   "later": "Daha Sonra",
-  "ok": "Tamam"
+  "ok": "Tamam",
+  "grantAccess": "Erişim ver",
+  "permTitle": "SnapQR’ı açın",
+  "permSwitchOn": "Listede SnapQR’ı bulun ve açın.",
+  "permDragHint": "Listede yok mu? Bu simgeyi listeye sürükleyin.",
+  "permWaiting": "İzin bekleniyor…",
+  "permAlreadyOn": "Zaten açtınız mı?",
+  "permGranted": "Ekran kaydı açık",
+  "permRestart": "SnapQR’ın ekranınızı görebilmesi için macOS’in onu yeniden başlatması gerekiyor.",
+  "restartSnapQR": "SnapQR’ı yeniden başlat"
 }

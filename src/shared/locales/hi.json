@@ -183,5 +183,14 @@
   "updateErrorDetail": "अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
   "whatsNew": "क्या नया है",
   "later": "बाद में",
-  "ok": "ठीक है"
+  "ok": "ठीक है",
+  "grantAccess": "एक्सेस दें",
+  "permTitle": "SnapQR चालू करें",
+  "permSwitchOn": "सूची में SnapQR ढूँढें और उसे चालू करें।",
+  "permDragHint": "सूची में नहीं है? यह आइकन उसमें ड्रैग करें।",
+  "permWaiting": "अनुमति की प्रतीक्षा…",
+  "permAlreadyOn": "पहले ही चालू कर दिया?",
+  "permGranted": "स्क्रीन रिकॉर्डिंग चालू है",
+  "permRestart": "आपकी स्क्रीन देखने के लिए macOS को SnapQR रीस्टार्ट करना होगा।",
+  "restartSnapQR": "SnapQR रीस्टार्ट करें"
 }

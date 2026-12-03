@@ -183,5 +183,14 @@
   "updateErrorDetail": "تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.",
   "whatsNew": "الجديد",
   "later": "لاحقًا",
-  "ok": "حسنًا"
+  "ok": "حسنًا",
+  "grantAccess": "منح الإذن",
+  "permTitle": "شغّل SnapQR",
+  "permSwitchOn": "ابحث عن SnapQR في القائمة وشغّله.",
+  "permDragHint": "ليس في القائمة؟ اسحب هذه الأيقونة إليها.",
+  "permWaiting": "في انتظار الإذن…",
+  "permAlreadyOn": "هل شغّلته بالفعل؟",
+  "permGranted": "تسجيل الشاشة مُفعّل",
+  "permRestart": "يحتاج macOS إلى إعادة تشغيل SnapQR حتى يتمكن من رؤية شاشتك.",
+  "restartSnapQR": "إعادة تشغيل SnapQR"
 }

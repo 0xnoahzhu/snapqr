@@ -183,5 +183,14 @@
   "updateErrorDetail": "Comprueba tu conexión a Internet e inténtalo de nuevo.",
   "whatsNew": "Novedades",
   "later": "Más tarde",
-  "ok": "Aceptar"
+  "ok": "Aceptar",
+  "grantAccess": "Dar acceso",
+  "permTitle": "Activa SnapQR",
+  "permSwitchOn": "Busca SnapQR en la lista y actívalo.",
+  "permDragHint": "¿No está en la lista? Arrastra este icono a ella.",
+  "permWaiting": "Esperando el permiso…",
+  "permAlreadyOn": "¿Ya lo activaste?",
+  "permGranted": "La grabación de pantalla está activada",
+  "permRestart": "macOS necesita que SnapQR se reinicie para que pueda ver tu pantalla.",
+  "restartSnapQR": "Reiniciar SnapQR"
 }

@@ -183,5 +183,14 @@
   "updateErrorDetail": "Periksa koneksi internet Anda, lalu coba lagi.",
   "whatsNew": "Yang Baru",
   "later": "Nanti",
-  "ok": "OK"
+  "ok": "OK",
+  "grantAccess": "Beri akses",
+  "permTitle": "Nyalakan SnapQR",
+  "permSwitchOn": "Cari SnapQR di daftar, lalu nyalakan.",
+  "permDragHint": "Tidak ada di daftar? Seret ikon ini ke dalamnya.",
+  "permWaiting": "Menunggu izin…",
+  "permAlreadyOn": "Sudah dinyalakan?",
+  "permGranted": "Perekaman layar sudah aktif",
+  "permRestart": "macOS perlu memulai ulang SnapQR agar dapat melihat layar Anda.",
+  "restartSnapQR": "Mulai ulang SnapQR"
 }

@@ -183,5 +183,14 @@
   "updateErrorDetail": "Controleer je internetverbinding en probeer het opnieuw.",
   "whatsNew": "Wat is er nieuw",
   "later": "Later",
-  "ok": "OK"
+  "ok": "OK",
+  "grantAccess": "Toegang geven",
+  "permTitle": "Zet SnapQR aan",
+  "permSwitchOn": "Zoek SnapQR in de lijst en zet het aan.",
+  "permDragHint": "Staat het er niet tussen? Sleep dit symbool naar de lijst.",
+  "permWaiting": "Wachten op toestemming…",
+  "permAlreadyOn": "Al aangezet?",
+  "permGranted": "Schermopname staat aan",
+  "permRestart": "macOS moet SnapQR herstarten voordat het je scherm kan zien.",
+  "restartSnapQR": "Herstart SnapQR"
 }

@@ -183,5 +183,14 @@
   "updateErrorDetail": "Check your internet connection and try again.",
   "whatsNew": "What's New",
   "later": "Later",
-  "ok": "OK"
+  "ok": "OK",
+  "grantAccess": "Grant Access",
+  "permTitle": "Turn on SnapQR",
+  "permSwitchOn": "Find SnapQR in the list and switch it on.",
+  "permDragHint": "Not in the list? Drag this icon into it.",
+  "permWaiting": "Waiting for permission…",
+  "permAlreadyOn": "Already switched on?",
+  "permGranted": "Screen Recording is on",
+  "permRestart": "macOS needs SnapQR to restart before it can see your screen.",
+  "restartSnapQR": "Restart SnapQR"
 }

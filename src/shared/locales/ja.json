@@ -183,5 +183,14 @@
   "updateErrorDetail": "インターネット接続を確認して、もう一度お試しください。",
   "whatsNew": "新機能",
   "later": "後で",
-  "ok": "OK"
+  "ok": "OK",
+  "grantAccess": "アクセスを許可",
+  "permTitle": "SnapQR をオンにする",
+  "permSwitchOn": "リストで SnapQR を探してオンにしてください。",
+  "permDragHint": "リストにない場合は、このアイコンをリストにドラッグしてください。",
+  "permWaiting": "許可を待っています…",
+  "permAlreadyOn": "もうオンにしましたか？",
+  "permGranted": "画面収録がオンになりました",
+  "permRestart": "画面を読み取るには、SnapQR を再起動する必要があります。",
+  "restartSnapQR": "SnapQR を再起動"
 }

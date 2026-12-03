@@ -1,0 +1,338 @@
+/* The Screen Recording permission guide: an opaque floating window with two looping demos. */
+/* More specific than theme.css's transparent html/body, which the build may load after this file. */
+html.light,
+html.dark {
+  background: var(--solid);
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+
+.guide header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  -webkit-app-region: drag;
+}
+.guide header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.guide header button {
+  -webkit-app-region: no-drag;
+}
+
+.guide p {
+  margin: 0;
+  color: var(--fg2);
+}
+.guide p.hint {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sep);
+  font-size: 12px;
+}
+
+.demo {
+  position: relative;
+  border-radius: 10px;
+  background: var(--card-solid);
+  box-shadow: inset 0 0 0 1px var(--sep);
+  overflow: hidden;
+}
+
+/* Switching SnapQR on */
+.switch-demo {
+  height: 58px;
+}
+.list-row {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 9px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--hover);
+  font-weight: 500;
+}
+.toggle {
+  position: relative;
+  margin-left: auto;
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--dash);
+  animation: toggle-on 3.6s infinite;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  animation: knob-on 3.6s infinite;
+}
+.pointer {
+  position: absolute;
+  left: 60px;
+  top: 52px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+  transform-origin: 2px 2px;
+  animation: pointer-to-switch 3.6s ease-in-out infinite;
+}
+@keyframes pointer-to-switch {
+  0%,
+  12% {
+    left: 60px;
+    top: 52px;
+    opacity: 0;
+    transform: scale(1);
+  }
+  18% {
+    opacity: 1;
+  }
+  45% {
+    left: calc(100% - 38px);
+    top: 25px;
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.82);
+  }
+  55%,
+  85% {
+    left: calc(100% - 38px);
+    top: 25px;
+    opacity: 1;
+    transform: scale(1);
+  }
+  95%,
+  100% {
+    left: calc(100% - 38px);
+    top: 25px;
+    opacity: 0;
+  }
+}
+@keyframes toggle-on {
+  0%,
+  51% {
+    background: var(--dash);
+  }
+  54%,
+  94% {
+    background: #34c759;
+  }
+  100% {
+    background: var(--dash);
+  }
+}
+@keyframes knob-on {
+  0%,
+  51% {
+    left: 2px;
+  }
+  54%,
+  94% {
+    left: 14px;
+  }
+  100% {
+    left: 2px;
+  }
+}
+
+/* Dragging SnapQR into the list */
+.drag-demo {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+}
+.drag-source {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  color: var(--fg2);
+  cursor: grab;
+  animation: invite 3.6s infinite;
+}
+.drag-source:hover {
+  background: var(--hover);
+}
+.drop-list {
+  flex: 1;
+  height: 50px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--dash);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+}
+.landed {
+  opacity: 0;
+  animation: land 3.6s infinite;
+}
+.ghost {
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  opacity: 0;
+  pointer-events: none;
+  animation: ghost-drag 3.6s ease-in-out infinite;
+}
+@keyframes ghost-drag {
+  0%,
+  15% {
+    left: 21px;
+    top: 15px;
+    opacity: 0;
+  }
+  22% {
+    left: 23px;
+    top: 16px;
+    opacity: 0.9;
+  }
+  60% {
+    left: calc(50% + 17px);
+    top: 23px;
+    opacity: 0.9;
+  }
+  66%,
+  100% {
+    left: calc(50% + 17px);
+    top: 23px;
+    opacity: 0;
+  }
+}
+@keyframes land {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  68%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes invite {
+  0%,
+  10%,
+  30%,
+  100% {
+    box-shadow: none;
+  }
+  18% {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+}
+
+/* Waiting, and the way out when macOS doesn't report the change */
+.guide footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--fg2);
+}
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--sep);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+  flex: none;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.link {
+  color: var(--accent);
+  font-size: inherit;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Granted */
+.granted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 2px 4px 2px;
+}
+.done {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--grad);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .toggle::after,
+  .pointer,
+  .ghost,
+  .landed,
+  .drag-source,
+  .spinner {
+    animation: none;
+  }
+  .pointer {
+    left: calc(100% - 38px);
+    top: 25px;
+  }
+  .landed {
+    opacity: 1;
+  }
+}

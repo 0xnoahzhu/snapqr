@@ -183,5 +183,14 @@
   "updateErrorDetail": "인터넷 연결을 확인한 후 다시 시도하세요.",
   "whatsNew": "새로운 기능",
   "later": "나중에",
-  "ok": "확인"
+  "ok": "확인",
+  "grantAccess": "접근 허용",
+  "permTitle": "SnapQR 켜기",
+  "permSwitchOn": "목록에서 SnapQR을 찾아 켜세요.",
+  "permDragHint": "목록에 없나요? 이 아이콘을 목록으로 드래그하세요.",
+  "permWaiting": "권한을 기다리는 중…",
+  "permAlreadyOn": "이미 켰나요?",
+  "permGranted": "화면 기록이 켜졌습니다",
+  "permRestart": "화면을 보려면 SnapQR을 다시 시작해야 합니다.",
+  "restartSnapQR": "SnapQR 다시 시작"
 }

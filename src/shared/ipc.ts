@@ -1,5 +1,5 @@
 // Channels between SnapQR's pages and the main process. The preload script only lets these through.
-import type { AppState, DeviceState, Message, OverlayInit, ResultsPayload, ScanResult, Settings, StatusPayload, Detection } from './types';
+import type { AppState, DeviceState, Message, OverlayInit, PermissionState, ResultsPayload, ScanResult, Settings, StatusPayload, Detection } from './types';
 
 export type RegionChoice =
   | { kind: 'rect'; displayIndex: number; rect: { x: number; y: number; w: number; h: number } }
@@ -28,6 +28,13 @@ export interface InvokeMap {
   'open:external': [[uri: string], void];
   'open:search': [[text: string], void];
   'open:screen-settings': [[], void];
+  /** Screen Recording permission: the guide window and restarting SnapQR once it is on. */
+  'permission:open': [[], void];
+  'permission:state': [[], PermissionState];
+  'permission:resize': [[height: number], void];
+  'permission:drag': [[], void];
+  'permission:close': [[], void];
+  'permission:restart': [[], void];
   copy: [[text: string], void];
   'history:get': [[], ScanResult[]];
   'history:clear': [[], void];
@@ -48,6 +55,7 @@ export interface EventMap {
   busy: boolean;
   'overlay:detections': Detection[];
   'device:state': DeviceState;
+  'permission:state': PermissionState;
 }
 
 export type InvokeChannel = keyof InvokeMap;
@@ -58,5 +66,6 @@ export const INVOKE_CHANNELS: InvokeChannel[] = [
   'panel:resize', 'panel:hide', 'panel:more-menu', 'settings:resize', 'open:menu', 'open:primary', 'open:external', 'open:search',
   'open:screen-settings', 'copy', 'history:get', 'history:clear', 'overlay:init', 'overlay:choose',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
+  'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart',
 ];
-export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'overlay:detections', 'device:state'];
+export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'overlay:detections', 'device:state', 'permission:state'];

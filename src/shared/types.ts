@@ -68,8 +68,14 @@ export interface ResultsPayload {
 export interface StatusPayload {
   level: 'info' | 'error';
   message: Message;
-  /** Optional action button: opening the macOS screen-recording settings. */
-  action?: 'open-screen-settings';
+  /** Optional action button: the Screen Recording permission guide, or restarting SnapQR after a new permission. */
+  action?: 'grant-screen-access' | 'restart';
+}
+
+/** What the Screen Recording permission guide shows. */
+export interface PermissionState {
+  /** macOS reports the permission as on; SnapQR still has to restart to use it. */
+  granted: boolean;
 }
 
 export interface Detection {

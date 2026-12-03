@@ -183,5 +183,14 @@
   "updateErrorDetail": "请检查网络连接后重试。",
   "whatsNew": "新功能",
   "later": "稍后",
-  "ok": "好"
+  "ok": "好",
+  "grantAccess": "授予权限",
+  "permTitle": "开启 SnapQR",
+  "permSwitchOn": "在列表中找到 SnapQR 并打开开关。",
+  "permDragHint": "列表里没有？把这个图标拖进去。",
+  "permWaiting": "正在等待权限…",
+  "permAlreadyOn": "已经打开了？",
+  "permGranted": "屏幕录制已开启",
+  "permRestart": "macOS 需要重新启动 SnapQR，它才能看到你的屏幕。",
+  "restartSnapQR": "重新启动 SnapQR"
 }

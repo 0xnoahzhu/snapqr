@@ -183,5 +183,14 @@
   "updateErrorDetail": "Hãy kiểm tra kết nối Internet rồi thử lại.",
   "whatsNew": "Có gì mới",
   "later": "Để sau",
-  "ok": "OK"
+  "ok": "OK",
+  "grantAccess": "Cấp quyền",
+  "permTitle": "Bật SnapQR",
+  "permSwitchOn": "Tìm SnapQR trong danh sách rồi bật lên.",
+  "permDragHint": "Không có trong danh sách? Kéo biểu tượng này vào.",
+  "permWaiting": "Đang chờ cấp quyền…",
+  "permAlreadyOn": "Đã bật rồi?",
+  "permGranted": "Đã bật ghi màn hình",
+  "permRestart": "macOS cần khởi động lại SnapQR thì ứng dụng mới thấy được màn hình của bạn.",
+  "restartSnapQR": "Khởi động lại SnapQR"
 }
