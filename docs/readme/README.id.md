@@ -37,13 +37,14 @@
 ## Fitur
 
 - **Pilih area** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): kode di layar disorot secara otomatis; klik salah satunya, pindai semuanya, atau seret untuk memilih area.
-- **Layar penuh** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): memindai semua layar sekaligus dan menampilkan setiap kode yang ditemukan.
-- **Gambar**: tempel gambar (<kbd>⌘</kbd><kbd>V</kbd>), buka file (<kbd>⌘</kbd><kbd>O</kbd>), atau letakkan gambar di panel atau ikon bar menu.
+- **Hasil tepat di samping kode**: setelah pemindaian, layar tetap dibekukan dan sebuah kartu muncul di samping kode untuk menyalin atau membukanya. Jika ada beberapa kode, masing-masing diberi nomor dan <kbd>Tab</kbd> memindahkan kartu ke kode berikutnya; <kbd>Esc</kbd> atau klik di tempat lain akan menutupnya.
+- **Layar penuh** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): memindai semua layar sekaligus dan menyorot setiap kode yang ditemukan tepat di tempatnya.
+- **Gambar**: tempel gambar (<kbd>⌘</kbd><kbd>V</kbd>), buka file (<kbd>⌘</kbd><kbd>O</kbd>), atau letakkan gambar di jendela SnapQR atau ikon bar menu. Gambar dibuka di penampil dengan kode-kodenya diberi garis tepi dan kartu yang sama di sampingnya.
 - **Memahami isinya**: tautan, Wi-Fi, email, telepon, SMS, lokasi, kontak, kode penyiapan 2FA, dan teks biasa, masing-masing dengan tindakan yang sesuai. Tautan diberi peringatan keamanan untuk HTTP tanpa enkripsi, alamat IP mentah, domain tiruan, dan penyingkat tautan.
 - **Buka tautan sesuai keinginan**: di browser default, browser lain yang terpasang, atau perangkat yang diemulasikan.
 - **Jendela perangkat**: 49 perangkat (semua perangkat di Chrome DevTools ditambah beberapa lagi, seperti iPhone dengan browser bawaan WeChat) digambar dengan bingkai asli, area aman, dan user agent. Putar, buka perangkat lipat, ambil tangkapan layar, dan seret bingkai untuk memindahkannya.
-- **Panel bar menu atau jendela desktop**: panel di bawah ikon bar menu, atau jendela yang selalu di atas dan bisa diletakkan di mana saja.
-- **Jendela pengaturan**: klik kanan ikon bar menu untuk Tentang, Pengaturan, Periksa Pembaruan, dan Keluar. Bahasa, tampilan, bilah alat pindai, dan pembaruan diatur di jendelanya sendiri.
+- **Jendela sendiri**: semua kode yang dipindai, bisa dicari berdasarkan teks dan tanggal, di jendela biasa yang bisa diletakkan di mana saja, dengan tombol Pilih area, Layar penuh, dan Buka gambar di bagian atas. Klik ikon bar menu untuk memunculkannya; “Tampilkan di SnapQR” di kartu hasil membuka kode tersebut di sana.
+- **Jendela pengaturan**: klik kanan ikon bar menu untuk Tentang, Pengaturan, Periksa Pembaruan, dan Keluar. Pengaturan memiliki tab Umum, Tampilan, Pintasan, Kode yang dipindai, dan Mengenai.
 - **Tampilan Liquid Glass**: tampilan terang dan gelap mengikuti sistem, dengan efek kaca yang transparansi dan blurnya bisa diatur, atau latar belakang pekat.
 - **20 bahasa**, mengikuti bahasa sistem secara default.
 - **Riwayat** pindaian terbaru.

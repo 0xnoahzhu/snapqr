@@ -37,13 +37,14 @@
 ## Funktionen
 
 - **Bereich wählen** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): Codes auf dem Bildschirm werden automatisch hervorgehoben; klicke auf einen, scanne alle oder ziehe, um einen Bereich auszuwählen.
-- **Ganzer Bildschirm** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scannt alle Displays auf einmal und listet jeden gefundenen Code auf.
-- **Bilder**: Füge ein Bild ein (<kbd>⌘</kbd><kbd>V</kbd>), öffne eine Datei (<kbd>⌘</kbd><kbd>O</kbd>) oder zieh eine auf das Panel oder das Menüleistensymbol.
+- **Ergebnisse direkt neben dem Code**: Nach einem Scan bleibt der Bildschirm eingefroren, und neben dem Code erscheint eine Karte, mit der du ihn kopieren oder öffnen kannst. Bei mehreren Codes ist jeder nummeriert, und <kbd>Tab</kbd> bewegt die Karte zum nächsten; <kbd>Esc</kbd> oder ein Klick an eine andere Stelle schließt sie.
+- **Ganzer Bildschirm** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scannt alle Displays auf einmal und hebt jeden gefundenen Code dort hervor, wo er ist.
+- **Bilder**: Füge ein Bild ein (<kbd>⌘</kbd><kbd>V</kbd>), öffne eine Datei (<kbd>⌘</kbd><kbd>O</kbd>) oder zieh eine auf das SnapQR-Fenster oder das Menüleistensymbol. Das Bild öffnet sich in einer Bildansicht, in der seine Codes umrandet sind und dieselbe Karte daneben erscheint.
 - **Versteht, was es liest**: Links, Wi-Fi, E-Mail, Telefon, SMS, Orte, Kontakte, 2FA-Einrichtungscodes und reiner Text, jeweils mit den passenden Aktionen. Bei Links warnt SnapQR vor unverschlüsseltem HTTP, nackten IP-Adressen, täuschend ähnlichen Domains und Linkverkürzern.
 - **Links öffnen, wie du willst**: im Standardbrowser, in jedem installierten Browser oder auf einem emulierten Gerät.
 - **Gerätefenster**: 49 Geräte (alle Geräte aus Chrome DevTools plus ein paar weitere, etwa ein iPhone mit dem In-App-Browser von WeChat), dargestellt mit echten Rahmen, Safe Areas und User-Agents. Drehen, Foldables aufklappen, Screenshots aufnehmen und den Rahmen zum Verschieben ziehen.
-- **Menüleisten-Panel oder Desktop-Fenster**: ein Panel unter dem Menüleistensymbol oder ein Fenster, das immer im Vordergrund bleibt und das du überall platzieren kannst.
-- **Einstellungsfenster**: Ein Rechtsklick auf das Menüleistensymbol zeigt Über, Einstellungen, Nach Updates suchen und Beenden. Sprache, Erscheinungsbild, Scan-Leiste und Updates stellst du in einem eigenen Fenster ein.
+- **Ein eigenes Fenster**: alle gescannten Codes, durchsuchbar nach Text und Datum, in einem normalen Fenster, das du überall platzieren kannst, mit den Schaltflächen „Bereich wählen“, „Ganzer Bildschirm“ und „Bild öffnen“ oben. Ein Klick auf das Menüleistensymbol holt es hervor; „In SnapQR zeigen“ auf einer Ergebniskarte öffnet den Code dort.
+- **Einstellungsfenster**: Ein Rechtsklick auf das Menüleistensymbol zeigt Über, Einstellungen, Nach Updates suchen und Beenden. Die Einstellungen haben die Tabs Allgemein, Erscheinungsbild, Kurzbefehle, Gescannte Codes und Info.
 - **Liquid-Glass-Look**: helles und dunkles Erscheinungsbild passend zum System, mit einem Glaseffekt, dessen Transparenz und Unschärfe du einstellen kannst, oder mit deckendem Hintergrund.
 - **20 Sprachen**, standardmäßig passend zur Systemsprache.
 - **Verlauf** der letzten Scans.

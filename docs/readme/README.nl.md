@@ -37,13 +37,14 @@
 ## Functies
 
 - **Gebied kiezen** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): codes op het scherm worden automatisch gemarkeerd; klik er één aan, scan ze allemaal of sleep om een gebied te selecteren.
-- **Volledig scherm** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scant alle beeldschermen tegelijk en toont elke gevonden code in een lijst.
-- **Afbeeldingen**: plak een afbeelding (<kbd>⌘</kbd><kbd>V</kbd>), open een bestand (<kbd>⌘</kbd><kbd>O</kbd>) of sleep er een naar het paneel of het menubalksymbool.
+- **Resultaten direct naast de code**: na een scan blijft het scherm bevroren en verschijnt naast de code een kaart om hem te kopiëren of te openen. Bij meerdere codes krijgt elke code een nummer en verplaatst <kbd>Tab</kbd> de kaart naar de volgende; <kbd>Esc</kbd> of een klik ergens anders sluit hem.
+- **Volledig scherm** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scant alle beeldschermen tegelijk en markeert elke gevonden code op de plek waar hij staat.
+- **Afbeeldingen**: plak een afbeelding (<kbd>⌘</kbd><kbd>V</kbd>), open een bestand (<kbd>⌘</kbd><kbd>O</kbd>) of sleep er een naar het SnapQR-venster of het menubalksymbool. De afbeelding opent in een viewer met de codes omlijnd en dezelfde kaart ernaast.
 - **Begrijpt wat het leest**: links, Wi-Fi, e-mail, telefoon, sms, locaties, contacten, 2FA-instelcodes en platte tekst, elk met de juiste acties. Bij links verschijnen veiligheidswaarschuwingen voor onversleuteld HTTP, kale IP-adressen, misleidend gelijkende domeinen en linkverkorters.
 - **Open links zoals jij wilt**: in de standaardbrowser, in elke geïnstalleerde browser of op een geëmuleerd apparaat.
 - **Apparaatvenster**: 49 apparaten (alle apparaten uit Chrome DevTools plus een paar extra, zoals een iPhone met de ingebouwde browser van WeChat) met echte frames, veilige zones en user agents. Draai ze, vouw vouwbare toestellen open, maak schermafbeeldingen en sleep het frame om het te verplaatsen.
-- **Menubalkpaneel of bureaubladvenster**: een paneel onder het menubalksymbool, of een venster dat altijd bovenaan blijft en dat je overal kunt neerzetten.
-- **Instellingenvenster**: klik met de rechtermuisknop op het menubalksymbool voor Over, Instellingen, Zoek naar updates en Stop. Taal, weergave, de scanbalk en updates stel je in een eigen venster in.
+- **Een eigen venster**: alle gescande codes, doorzoekbaar op tekst en datum, in een gewoon venster dat je overal kunt neerzetten, met bovenaan de knoppen Gebied kiezen, Volledig scherm en Afbeelding openen. Klik op het menubalksymbool om het tevoorschijn te halen; ‘Toon in SnapQR’ op een resultaatkaart opent die code daar.
+- **Instellingenvenster**: klik met de rechtermuisknop op het menubalksymbool voor Over, Instellingen, Zoek naar updates en Stop. Instellingen heeft de tabbladen Algemeen, Weergave, Toetscombinaties, Gescande codes en Info.
 - **Liquid Glass-uiterlijk**: lichte en donkere weergave die het systeem volgt, met een glaseffect waarvan je de transparantie en vervaging kunt instellen, of een ondoorzichtige achtergrond.
 - **20 talen**, standaard volgens de systeemtaal.
 - **Geschiedenis** van recente scans.

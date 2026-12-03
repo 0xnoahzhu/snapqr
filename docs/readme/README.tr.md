@@ -37,13 +37,14 @@
 ## Özellikler
 
 - **Alan seç** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): ekrandaki kodlar otomatik olarak vurgulanır; birine tıklayın, hepsini tarayın ya da sürükleyerek bir alan seçin.
-- **Tam ekran** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): tüm ekranları aynı anda tarar ve bulduğu her kodu listeler.
-- **Görseller**: bir görsel yapıştırın (<kbd>⌘</kbd><kbd>V</kbd>), bir dosya açın (<kbd>⌘</kbd><kbd>O</kbd>) ya da panelin veya menü çubuğu simgesinin üzerine bırakın.
+- **Sonuçlar kodun hemen yanında**: taramadan sonra ekran donmuş olarak kalır ve kodun yanında, onu kopyalamanızı ya da açmanızı sağlayan bir kart belirir. Birden fazla kod varsa her biri numaralandırılır ve <kbd>Tab</kbd> kartı bir sonrakine taşır; <kbd>Esc</kbd> ya da başka bir yere tıklamak kartı kapatır.
+- **Tam ekran** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): tüm ekranları aynı anda tarar ve bulduğu her kodu bulunduğu yerde vurgular.
+- **Görseller**: bir görsel yapıştırın (<kbd>⌘</kbd><kbd>V</kbd>), bir dosya açın (<kbd>⌘</kbd><kbd>O</kbd>) ya da SnapQR penceresinin veya menü çubuğu simgesinin üzerine bırakın. Görsel, kodları çerçevelenmiş ve yanında aynı kartla bir görüntüleyicide açılır.
 - **Okuduğunu anlar**: bağlantılar, Wi-Fi, e-posta, telefon, SMS, konumlar, kişiler, 2FA kurulum kodları ve düz metin; her biri uygun eylemlerle gelir. Bağlantılarda şifresiz HTTP, doğrudan IP adresleri, benzer görünen alan adları ve bağlantı kısaltıcılar için güvenlik uyarıları gösterilir.
 - **Bağlantıları istediğiniz gibi açın**: varsayılan tarayıcıda, yüklü herhangi bir tarayıcıda ya da öykünülen bir cihazda.
 - **Cihaz penceresi**: gerçek çerçeveleri, güvenli alanları ve user agent’larıyla çizilen 49 cihaz (Chrome DevTools’taki tüm cihazlar ve WeChat’in uygulama içi tarayıcısıyla bir iPhone gibi birkaç tane daha). Döndürün, katlanabilir cihazları açın, ekran görüntüsü alın ve çerçeveyi sürükleyerek taşıyın.
-- **Menü çubuğu paneli veya masaüstü penceresi**: menü çubuğu simgesinin altında açılan bir panel ya da istediğiniz yere koyabileceğiniz, her zaman üstte duran bir pencere.
-- **Ayarlar penceresi**: menü çubuğu simgesine sağ tıklayınca Hakkında, Ayarlar, Güncellemeleri denetle ve Çık görünür. Dil, görünüm, tarama araç çubuğu ve güncellemeler ayrı bir pencerede ayarlanır.
+- **Kendine ait bir pencere**: taranan tüm kodlar, metne ve tarihe göre aranabilir biçimde, istediğiniz yere koyabileceğiniz sıradan bir pencerede; üstte Alan seç, Tam ekran ve Görüntü aç düğmeleri bulunur. Pencereyi öne getirmek için menü çubuğu simgesine tıklayın; bir sonuç kartındaki “SnapQR'da göster” o kodu orada açar.
+- **Ayarlar penceresi**: menü çubuğu simgesine sağ tıklayınca Hakkında, Ayarlar, Güncellemeleri denetle ve Çık görünür. Ayarlar’da Genel, Görünüş, Kısayollar, Taranan kodlar ve Hakkında sekmeleri bulunur.
 - **Liquid Glass görünümü**: sisteme uyan açık ve koyu görünüm; saydamlığı ve bulanıklığı ayarlanabilen cam efekti ya da opak arka plan.
 - **20 dil**, varsayılan olarak sistem dilini izler.
 - **Geçmiş**: son taramalarınız.

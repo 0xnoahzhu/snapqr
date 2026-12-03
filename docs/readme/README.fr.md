@@ -37,13 +37,14 @@
 ## Fonctionnalités
 
 - **Sélectionner une zone** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>) : les codes à l’écran sont mis en évidence automatiquement ; cliquez sur l’un d’eux, scannez-les tous ou faites glisser pour sélectionner une zone.
-- **Plein écran** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>) : analyse tous les écrans à la fois et liste chaque code trouvé.
-- **Images** : collez une image (<kbd>⌘</kbd><kbd>V</kbd>), ouvrez un fichier (<kbd>⌘</kbd><kbd>O</kbd>) ou déposez-en un sur le panneau ou sur l’icône de la barre des menus.
+- **Résultats juste à côté du code** : après un scan, l’écran reste figé et une carte apparaît à côté du code pour le copier ou l’ouvrir. S’il y a plusieurs codes, chacun est numéroté et <kbd>Tab</kbd> déplace la carte vers le suivant ; <kbd>Esc</kbd> ou un clic ailleurs la ferme.
+- **Plein écran** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>) : analyse tous les écrans à la fois et met en évidence chaque code trouvé là où il se trouve.
+- **Images** : collez une image (<kbd>⌘</kbd><kbd>V</kbd>), ouvrez un fichier (<kbd>⌘</kbd><kbd>O</kbd>) ou déposez-en un sur la fenêtre SnapQR ou sur l’icône de la barre des menus. L’image s’ouvre dans une visionneuse où ses codes sont encadrés, avec la même carte à côté.
 - **Comprend ce qu’il lit** : liens, Wi-Fi, e-mail, téléphone, SMS, lieux, contacts, codes de configuration 2FA et texte brut, chacun avec les actions adaptées. Les liens sont accompagnés d’avertissements de sécurité en cas de HTTP non chiffré, d’adresse IP brute, de domaine imitant un autre ou de raccourcisseur de liens.
 - **Ouvrez les liens à votre façon** : dans le navigateur par défaut, dans n’importe quel navigateur installé ou dans un appareil émulé.
 - **Fenêtre d’appareil** : 49 appareils (tous ceux de Chrome DevTools, plus quelques autres, comme un iPhone avec le navigateur intégré de WeChat) dessinés avec leurs vrais cadres, zones sûres et user agents. Faites-les pivoter, dépliez les pliables, prenez des captures d’écran et faites glisser le cadre pour le déplacer.
-- **Panneau dans la barre des menus ou fenêtre de bureau** : un panneau sous l’icône de la barre des menus, ou une fenêtre toujours au premier plan que vous placez où vous voulez.
-- **Fenêtre des réglages** : faites un clic droit sur l’icône de la barre des menus pour À propos, Réglages, Rechercher des mises à jour et Quitter. La langue, l’apparence, la barre de scan et les mises à jour se règlent dans une fenêtre à part.
+- **Une fenêtre à part entière** : tous les codes scannés, avec recherche par texte et par date, dans une fenêtre ordinaire que vous placez où vous voulez, avec les boutons Sélectionner une zone, Plein écran et Ouvrir une image en haut. Cliquez sur l’icône de la barre des menus pour l’afficher ; « Afficher dans SnapQR » sur une carte de résultat y ouvre le code.
+- **Fenêtre des réglages** : faites un clic droit sur l’icône de la barre des menus pour À propos, Réglages, Rechercher des mises à jour et Quitter. Les réglages comportent les onglets Général, Mode d’apparence, Raccourcis, Codes scannés et Informations.
 - **Apparence Liquid Glass** : modes clair et sombre qui suivent le système, avec un effet de verre dont la transparence et le flou sont réglables, ou un fond opaque.
 - **20 langues**, la langue du système étant utilisée par défaut.
 - **Historique** des scans récents.

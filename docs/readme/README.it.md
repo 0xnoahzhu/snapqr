@@ -37,13 +37,14 @@
 ## Funzionalità
 
 - **Seleziona area** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): i codici sullo schermo vengono evidenziati automaticamente; fai clic su uno, scansionali tutti o trascina per selezionare un’area.
-- **Schermo intero** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scansiona tutti i display in una volta ed elenca ogni codice trovato.
-- **Immagini**: incolla un’immagine (<kbd>⌘</kbd><kbd>V</kbd>), apri un file (<kbd>⌘</kbd><kbd>O</kbd>) o trascinane uno sul pannello o sull’icona nella barra dei menu.
+- **Risultati proprio accanto al codice**: dopo una scansione lo schermo resta congelato e accanto al codice compare una scheda per copiarlo o aprirlo. Con più codici, ognuno è numerato e <kbd>Tab</kbd> sposta la scheda al successivo; <kbd>Esc</kbd> o un clic altrove la chiude.
+- **Schermo intero** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scansiona tutti i display in una volta ed evidenzia ogni codice trovato nel punto in cui si trova.
+- **Immagini**: incolla un’immagine (<kbd>⌘</kbd><kbd>V</kbd>), apri un file (<kbd>⌘</kbd><kbd>O</kbd>) o trascinane uno sulla finestra di SnapQR o sull’icona nella barra dei menu. L’immagine si apre in un visore con i codici contornati e la stessa scheda accanto.
 - **Capisce cosa legge**: link, Wi-Fi, email, telefono, SMS, posizioni, contatti, codici di configurazione 2FA e testo semplice, ognuno con le azioni giuste. Per i link mostra avvisi di sicurezza in caso di HTTP non cifrato, indirizzi IP diretti, domini sosia e accorciatori di link.
 - **Apri i link come preferisci**: nel browser predefinito, in qualsiasi browser installato o in un dispositivo emulato.
 - **Finestra dispositivo**: 49 dispositivi (tutti quelli di Chrome DevTools più qualcuno in più, come un iPhone con il browser integrato di WeChat) disegnati con cornici reali, aree sicure e user agent. Ruotali, apri i pieghevoli, cattura screenshot e trascina la cornice per spostarla.
-- **Pannello nella barra dei menu o finestra sulla scrivania**: un pannello sotto l’icona nella barra dei menu, oppure una finestra sempre in primo piano da posizionare dove vuoi.
-- **Finestra delle impostazioni**: fai clic destro sull’icona nella barra dei menu per Informazioni, Impostazioni, Verifica aggiornamenti ed Esci. Lingua, aspetto, barra di scansione e aggiornamenti si impostano in una finestra dedicata.
+- **Una finestra tutta sua**: tutti i codici scansionati, ricercabili per testo e data, in una normale finestra da posizionare dove vuoi, con i pulsanti Seleziona area, Schermo intero e Apri immagine in alto. Fai clic sull’icona nella barra dei menu per mostrarla; “Mostra in SnapQR” su una scheda dei risultati apre lì quel codice.
+- **Finestra delle impostazioni**: fai clic destro sull’icona nella barra dei menu per Informazioni, Impostazioni, Verifica aggiornamenti ed Esci. Le impostazioni hanno i pannelli Generali, Aspetto, Scorciatoie, Codici scansionati e Info.
 - **Aspetto Liquid Glass**: modalità chiara e scura che seguono il sistema, con un effetto vetro di cui puoi regolare trasparenza e sfocatura, oppure uno sfondo opaco.
 - **20 lingue**, con la lingua di sistema come impostazione predefinita.
 - **Cronologia** delle scansioni recenti.

@@ -37,13 +37,14 @@
 ## Tính năng
 
 - **Chọn vùng** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): mã trên màn hình được tự động làm nổi bật; nhấp vào một mã, quét tất cả, hoặc kéo để chọn một vùng.
-- **Toàn màn hình** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): quét mọi màn hình cùng lúc và liệt kê mọi mã tìm thấy.
-- **Hình ảnh**: dán ảnh (<kbd>⌘</kbd><kbd>V</kbd>), mở tệp (<kbd>⌘</kbd><kbd>O</kbd>), hoặc thả ảnh vào bảng hay biểu tượng trên thanh menu.
+- **Kết quả ngay cạnh mã**: sau khi quét, màn hình được đóng băng và một thẻ xuất hiện cạnh mã để bạn sao chép hoặc mở mã. Khi có nhiều mã, mỗi mã được đánh số và <kbd>Tab</kbd> chuyển thẻ sang mã tiếp theo; <kbd>Esc</kbd> hoặc nhấp ra chỗ khác sẽ đóng thẻ.
+- **Toàn màn hình** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): quét mọi màn hình cùng lúc và làm nổi bật mọi mã tìm thấy ngay tại vị trí của nó.
+- **Hình ảnh**: dán ảnh (<kbd>⌘</kbd><kbd>V</kbd>), mở tệp (<kbd>⌘</kbd><kbd>O</kbd>), hoặc thả ảnh vào cửa sổ SnapQR hay biểu tượng trên thanh menu. Ảnh được mở trong trình xem với các mã được viền lại và cùng loại thẻ đó bên cạnh.
 - **Hiểu nội dung đọc được**: liên kết, Wi-Fi, email, điện thoại, SMS, vị trí, danh bạ, mã thiết lập 2FA và văn bản thuần, mỗi loại đi kèm các thao tác phù hợp. Liên kết sẽ có cảnh báo an toàn khi dùng HTTP không mã hóa, địa chỉ IP trần, tên miền giả mạo và dịch vụ rút gọn liên kết.
 - **Mở liên kết theo cách của bạn**: trong trình duyệt mặc định, bất kỳ trình duyệt nào đã cài, hoặc trên thiết bị mô phỏng.
 - **Cửa sổ thiết bị**: 49 thiết bị (toàn bộ thiết bị của Chrome DevTools cùng vài thiết bị khác, như iPhone với trình duyệt trong ứng dụng WeChat) được vẽ với khung thật, vùng an toàn và user agent. Xoay, mở máy gập, chụp màn hình và kéo khung để di chuyển.
-- **Bảng trên thanh menu hoặc cửa sổ màn hình**: một bảng nằm dưới biểu tượng thanh menu, hoặc một cửa sổ luôn ở trên cùng mà bạn có thể đặt ở bất kỳ đâu.
-- **Cửa sổ cài đặt**: bấm chuột phải vào biểu tượng thanh menu để mở Giới thiệu, Cài đặt, Kiểm tra cập nhật và Thoát. Ngôn ngữ, giao diện, thanh công cụ quét và cập nhật được đặt trong một cửa sổ riêng.
+- **Cửa sổ riêng**: mọi mã đã quét, tìm kiếm được theo văn bản và ngày, trong một cửa sổ thông thường mà bạn có thể đặt ở bất kỳ đâu, với các nút Chọn vùng, Toàn màn hình và Mở ảnh ở trên cùng. Nhấp vào biểu tượng thanh menu để mở cửa sổ; “Hiện trong SnapQR” trên thẻ kết quả sẽ mở mã đó tại đây.
+- **Cửa sổ cài đặt**: bấm chuột phải vào biểu tượng thanh menu để mở Giới thiệu, Cài đặt, Kiểm tra cập nhật và Thoát. Cài đặt có các tab Chung, Giao diện, Phím tắt, Mã đã quét và Giới thiệu.
 - **Giao diện Liquid Glass**: giao diện sáng và tối theo hệ thống, với hiệu ứng kính có thể chỉnh độ trong suốt và độ mờ, hoặc nền đặc.
 - **20 ngôn ngữ**, mặc định theo ngôn ngữ hệ thống.
 - **Lịch sử** các lần quét gần đây.

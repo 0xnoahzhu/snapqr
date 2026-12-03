@@ -37,13 +37,14 @@
 ## Funkcje
 
 - **Zaznacz obszar** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): kody na ekranie są podświetlane automatycznie; kliknij jeden, zeskanuj wszystkie albo przeciągnij, aby zaznaczyć obszar.
-- **Cały ekran** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): skanuje wszystkie wyświetlacze naraz i pokazuje listę wszystkich znalezionych kodów.
-- **Obrazy**: wklej obraz (<kbd>⌘</kbd><kbd>V</kbd>), otwórz plik (<kbd>⌘</kbd><kbd>O</kbd>) lub upuść go na panel albo ikonę na pasku menu.
+- **Wyniki tuż obok kodu**: po skanowaniu ekran pozostaje zamrożony, a obok kodu pojawia się karta, z której można go skopiować lub otworzyć. Gdy kodów jest kilka, każdy ma numer, a <kbd>Tab</kbd> przenosi kartę do następnego; <kbd>Esc</kbd> lub kliknięcie w innym miejscu ją zamyka.
+- **Cały ekran** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): skanuje wszystkie wyświetlacze naraz i podświetla każdy znaleziony kod w miejscu, w którym się znajduje.
+- **Obrazy**: wklej obraz (<kbd>⌘</kbd><kbd>V</kbd>), otwórz plik (<kbd>⌘</kbd><kbd>O</kbd>) lub upuść go na okno SnapQR albo ikonę na pasku menu. Obraz otwiera się w przeglądarce obrazów z obrysowanymi kodami i tą samą kartą obok.
 - **Rozumie, co czyta**: linki, Wi-Fi, e-mail, telefon, SMS, lokalizacje, kontakty, kody konfiguracji 2FA i zwykły tekst — każdy z odpowiednimi akcjami. Przy linkach pojawiają się ostrzeżenia o nieszyfrowanym HTTP, gołych adresach IP, łudząco podobnych domenach i skracaczach linków.
 - **Otwieraj linki po swojemu**: w domyślnej przeglądarce, w dowolnej zainstalowanej przeglądarce lub na emulowanym urządzeniu.
 - **Okno urządzenia**: 49 urządzeń (wszystkie z Chrome DevTools i kilka dodatkowych, np. iPhone z wbudowaną przeglądarką WeChat) z prawdziwymi ramkami, bezpiecznymi obszarami i user agentami. Obracaj je, rozkładaj składane, rób zrzuty ekranu i przeciągaj ramkę, aby ją przesunąć.
-- **Panel na pasku menu lub okno na biurku**: panel pod ikoną na pasku menu albo okno zawsze na wierzchu, które możesz umieścić w dowolnym miejscu.
-- **Okno ustawień**: kliknij prawym przyciskiem ikonę na pasku menu, aby zobaczyć Informacje, Ustawienia, Sprawdź aktualizacje i Zakończ. Język, wygląd, pasek skanowania i aktualizacje ustawiasz w osobnym oknie.
+- **Własne okno**: wszystkie zeskanowane kody, z wyszukiwaniem po tekście i dacie, w zwykłym oknie, które możesz umieścić w dowolnym miejscu, z przyciskami Zaznacz obszar, Cały ekran i Otwórz obraz u góry. Kliknij ikonę na pasku menu, aby je wywołać; „Pokaż w SnapQR” na karcie wyniku otwiera tam ten kod.
+- **Okno ustawień**: kliknij prawym przyciskiem ikonę na pasku menu, aby zobaczyć Informacje, Ustawienia, Sprawdź aktualizacje i Zakończ. Ustawienia mają karty Ogólne, Wygląd, Skróty, Zeskanowane kody i Informacje.
 - **Wygląd Liquid Glass**: jasny i ciemny motyw zgodny z systemem, z efektem szkła o regulowanej przezroczystości i rozmyciu albo z pełnym tłem.
 - **20 języków**, domyślnie zgodnie z językiem systemu.
 - **Historia** ostatnich skanów.

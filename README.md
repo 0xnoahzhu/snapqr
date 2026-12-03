@@ -37,13 +37,14 @@
 ## Features
 
 - **Snap Area** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): codes on screen are highlighted automatically; click one, scan them all, or drag to select an area.
-- **Full Screen** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scans every display at once and lists every code it finds.
-- **Images**: paste an image (<kbd>⌘</kbd><kbd>V</kbd>), open a file (<kbd>⌘</kbd><kbd>O</kbd>), or drop one on the panel or the menu bar icon.
+- **Results right next to the code**: after a scan the screen stays frozen and a card appears beside the code, to copy it or open it. With several codes, each is numbered and <kbd>Tab</kbd> moves the card to the next one; <kbd>Esc</kbd> or a click elsewhere closes it.
+- **Full Screen** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): scans every display at once and highlights every code it finds where it is.
+- **Images**: paste an image (<kbd>⌘</kbd><kbd>V</kbd>), open a file (<kbd>⌘</kbd><kbd>O</kbd>), or drop one on the SnapQR window or the menu bar icon. The image opens in a viewer with its codes outlined and the same card beside them.
 - **Understands what it reads**: links, Wi-Fi, email, phone, SMS, locations, contacts, 2FA setup codes and plain text, each with the right actions. Links get safety warnings for plain HTTP, raw IP addresses, look-alike domains and link shorteners.
 - **Open links your way**: in the default browser, any installed browser, or an emulated device.
 - **Device window**: 49 devices (all of Chrome DevTools' devices plus a few extras, such as an iPhone with WeChat's in-app browser) drawn with real frames, safe areas and user agents. Rotate, unfold foldables, take screenshots, and drag the frame to move it.
-- **A window of its own**: every scanned code in an ordinary window you can place anywhere; click the menu bar icon to bring it up.
-- **Settings window**: right-click the menu bar icon for About, Settings, Check for Updates and Quit. Language, appearance, the scan toolbar and updates are set in a window of their own.
+- **A window of its own**: every scanned code, searchable by text and date, in an ordinary window you can place anywhere, with Snap Area, Full Screen and Open Image buttons at the top. Click the menu bar icon to bring it up; "Show in SnapQR" on a result card opens that code there.
+- **Settings window**: right-click the menu bar icon for About, Settings, Check for Updates and Quit. Settings has General, Appearance, Shortcuts, Scanned codes and About tabs.
 - **Liquid Glass look**: light and dark appearance following the system, with a glass effect whose transparency and blur you can adjust, or a solid background.
 - **20 languages**, following the system language by default.
 - **History** of recent scans.

@@ -37,13 +37,14 @@
 ## Funciones
 
 - **Seleccionar área** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd>): los códigos en pantalla se resaltan automáticamente; haz clic en uno, escanéalos todos o arrastra para seleccionar un área.
-- **Pantalla completa** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): escanea todas las pantallas a la vez y muestra cada código que encuentra.
-- **Imágenes**: pega una imagen (<kbd>⌘</kbd><kbd>V</kbd>), abre un archivo (<kbd>⌘</kbd><kbd>O</kbd>) o suelta uno en el panel o en el icono de la barra de menús.
+- **Resultados justo al lado del código**: tras un escaneo, la pantalla se queda congelada y aparece una tarjeta junto al código para copiarlo o abrirlo. Si hay varios códigos, cada uno lleva un número y <kbd>Tab</kbd> mueve la tarjeta al siguiente; <kbd>Esc</kbd> o un clic en otro sitio la cierra.
+- **Pantalla completa** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd>): escanea todas las pantallas a la vez y resalta cada código que encuentra en el lugar donde está.
+- **Imágenes**: pega una imagen (<kbd>⌘</kbd><kbd>V</kbd>), abre un archivo (<kbd>⌘</kbd><kbd>O</kbd>) o suelta uno en la ventana de SnapQR o en el icono de la barra de menús. La imagen se abre en un visor con sus códigos recuadrados y la misma tarjeta a su lado.
 - **Entiende lo que lee**: enlaces, Wi-Fi, correo, teléfono, SMS, ubicaciones, contactos, códigos de configuración de 2FA y texto sin formato, cada uno con las acciones adecuadas. Los enlaces muestran avisos de seguridad ante HTTP sin cifrar, direcciones IP directas, dominios que imitan a otros y acortadores de enlaces.
 - **Abre los enlaces a tu manera**: en el navegador predeterminado, en cualquier navegador instalado o en un dispositivo emulado.
 - **Ventana de dispositivo**: 49 dispositivos (todos los de Chrome DevTools y algunos más, como un iPhone con el navegador integrado de WeChat) dibujados con marcos reales, áreas seguras y user agents. Gíralos, despliega los plegables, haz capturas de pantalla y arrastra el marco para moverlo.
-- **Panel en la barra de menús o ventana de escritorio**: un panel bajo el icono de la barra de menús o una ventana siempre visible que puedes colocar donde quieras.
-- **Ventana de ajustes**: haz clic derecho en el icono de la barra de menús para Acerca de, Ajustes, Buscar actualizaciones y Salir. El idioma, el aspecto, la barra de escaneo y las actualizaciones se configuran en su propia ventana.
+- **Una ventana propia**: todos los códigos escaneados, con búsqueda por texto y fecha, en una ventana normal que puedes colocar donde quieras, con los botones Seleccionar área, Pantalla completa y Abrir imagen arriba. Haz clic en el icono de la barra de menús para mostrarla; “Mostrar en SnapQR” en una tarjeta de resultado abre ese código allí.
+- **Ventana de ajustes**: haz clic derecho en el icono de la barra de menús para Acerca de, Ajustes, Buscar actualizaciones y Salir. Ajustes tiene las pestañas General, Aspecto, Atajos, Códigos escaneados e Información.
 - **Aspecto Liquid Glass**: apariencia clara y oscura según el sistema, con un efecto de cristal cuya transparencia y desenfoque puedes ajustar, o un fondo sólido.
 - **20 idiomas**, siguiendo el idioma del sistema de forma predeterminada.
 - **Historial** de escaneos recientes.
