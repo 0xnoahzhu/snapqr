@@ -338,10 +338,13 @@ export function ListView() {
   return (
     <div className="view">
       <div className="top">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <Search />
+        <div className="brand">
+          <AppIcon size={22} />
+          <span>SnapQR</span>
+          <span style={{ flex: 1 }} />
           <CloseButton />
         </div>
+        <Search />
         <UpdateBanner />
         <Chips />
       </div>

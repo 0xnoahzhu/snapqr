@@ -15,6 +15,17 @@
   padding: 10px 10px 6px;
 }
 
+/* The app's name above the search, as on the menu bar icon. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 28px;
+  padding: 0 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .searchbox {
   position: relative;
   flex: 1;
@@ -339,4 +350,8 @@
 .desktop .top .card,
 .desktop .dhead button {
   -webkit-app-region: no-drag;
+}
+
+.top > .searchbox {
+  flex: none;
 }
