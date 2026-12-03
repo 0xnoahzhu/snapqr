@@ -191,5 +191,12 @@
   "permAlreadyOn": "Già attivato?",
   "permGranted": "La registrazione dello schermo è attiva",
   "permRestart": "macOS deve riavviare SnapQR prima che possa vedere lo schermo.",
-  "restartSnapQR": "Riavvia SnapQR"
+  "restartSnapQR": "Riavvia SnapQR",
+
+  "shortcuts": "Scorciatoie",
+  "shortcutRecord": "Premi la scorciatoia…",
+  "shortcutOff": "Disattivata",
+  "shortcutReset": "Ripristina",
+  "shortcutHint": "Fai clic su una scorciatoia, poi premi i nuovi tasti. Deve includere ⌘, ⌃ o ⌥. Esc annulla, Elimina disattiva la scorciatoia.",
+  "shortcutTaken": "{x} è già in uso. Prova altri tasti."
 }

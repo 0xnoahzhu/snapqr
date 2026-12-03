@@ -92,8 +92,8 @@ export function Home() {
       <Header />
       <UpdateBanner />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-        <Tile icon="region" title={t('snapArea')} keys={app.shortcuts.region} primary onClick={() => void api.invoke('scan:region')} />
-        <Tile icon="screen" title={t('fullScreen')} keys={app.shortcuts.screen} onClick={() => void api.invoke('scan:screen')} />
+        <Tile icon="region" title={t('snapArea')} keys={app.shortcuts.region.label} primary onClick={() => void api.invoke('scan:region')} />
+        <Tile icon="screen" title={t('fullScreen')} keys={app.shortcuts.screen.label} onClick={() => void api.invoke('scan:screen')} />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <button className="pill" onClick={() => void api.invoke('scan:clipboard')}>

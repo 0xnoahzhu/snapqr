@@ -1,4 +1,5 @@
 // Channels between SnapQR's pages and the main process. The preload script only lets these through.
+import type { ShortcutKind } from './shortcuts';
 import type { AppState, DeviceState, Message, OverlayInit, PermissionState, ResultsPayload, ScanResult, Settings, StatusPayload, Detection } from './types';
 
 export type RegionChoice =
@@ -21,6 +22,10 @@ export interface InvokeMap {
   'panel:resize': [[height: number], void];
   'panel:hide': [[], void];
   'settings:resize': [[height: number], void];
+  /** Sets a global shortcut ("" turns it off); ok is false when the keys are taken and the old one stays. */
+  'shortcut:set': [[kind: ShortcutKind, accel: string], { ok: boolean }];
+  /** Turns the global shortcuts off while the Settings window records new keys. */
+  'shortcut:pause': [[on: boolean], void];
   'open:menu': [[url: string, x: number, y: number], void];
   /** Resolves to the name of what opened it, for the toast. */
   'open:primary': [[url: string], string | undefined];
@@ -62,7 +67,7 @@ export type EventChannel = keyof EventMap;
 
 export const INVOKE_CHANNELS: InvokeChannel[] = [
   'app:state', 'settings:set', 'scan:region', 'scan:screen', 'scan:clipboard', 'scan:pick-file', 'scan:file',
-  'panel:resize', 'panel:hide', 'settings:resize', 'open:menu', 'open:primary', 'open:external', 'open:search',
+  'panel:resize', 'panel:hide', 'settings:resize', 'shortcut:set', 'shortcut:pause', 'open:menu', 'open:primary', 'open:external', 'open:search',
   'open:screen-settings', 'copy', 'history:get', 'history:clear', 'overlay:init', 'overlay:choose',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
   'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart',

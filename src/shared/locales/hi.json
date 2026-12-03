@@ -191,5 +191,12 @@
   "permAlreadyOn": "पहले ही चालू कर दिया?",
   "permGranted": "स्क्रीन रिकॉर्डिंग चालू है",
   "permRestart": "आपकी स्क्रीन देखने के लिए macOS को SnapQR रीस्टार्ट करना होगा।",
-  "restartSnapQR": "SnapQR रीस्टार्ट करें"
+  "restartSnapQR": "SnapQR रीस्टार्ट करें",
+
+  "shortcuts": "शॉर्टकट",
+  "shortcutRecord": "शॉर्टकट दबाएँ…",
+  "shortcutOff": "बंद",
+  "shortcutReset": "रीसेट करें",
+  "shortcutHint": "किसी शॉर्टकट पर क्लिक करें, फिर नई कुंजियाँ दबाएँ। ⌘, ⌃ या ⌥ ज़रूरी है। Esc रद्द करता है, Delete शॉर्टकट बंद करता है।",
+  "shortcutTaken": "{x} पहले से इस्तेमाल में है। दूसरी कुंजियाँ आज़माएँ।"
 }

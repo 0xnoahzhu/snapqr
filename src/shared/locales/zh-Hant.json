@@ -191,5 +191,12 @@
   "permAlreadyOn": "已經打開了？",
   "permGranted": "螢幕錄製已開啟",
   "permRestart": "macOS 需要重新啟動 SnapQR，它才能看到你的螢幕。",
-  "restartSnapQR": "重新啟動 SnapQR"
+  "restartSnapQR": "重新啟動 SnapQR",
+
+  "shortcuts": "快速鍵",
+  "shortcutRecord": "請按下快速鍵…",
+  "shortcutOff": "關",
+  "shortcutReset": "回復預設",
+  "shortcutHint": "按一下快速鍵後按下新的組合鍵，需包含 ⌘、⌃ 或 ⌥。按 Esc 取消，按 Delete 關閉該快速鍵。",
+  "shortcutTaken": "{x} 已被使用，請換一組按鍵。"
 }

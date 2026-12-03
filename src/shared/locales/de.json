@@ -191,5 +191,12 @@
   "permAlreadyOn": "Schon eingeschaltet?",
   "permGranted": "Bildschirmaufnahme ist eingeschaltet",
   "permRestart": "macOS muss SnapQR neu starten, damit es deinen Bildschirm sehen kann.",
-  "restartSnapQR": "SnapQR neu starten"
+  "restartSnapQR": "SnapQR neu starten",
+
+  "shortcuts": "Kurzbefehle",
+  "shortcutRecord": "Kurzbefehl drücken …",
+  "shortcutOff": "Aus",
+  "shortcutReset": "Zurücksetzen",
+  "shortcutHint": "Klicke auf einen Kurzbefehl und drücke die neuen Tasten. Er braucht ⌘, ⌃ oder ⌥. Esc bricht ab, Entfernen schaltet den Kurzbefehl aus.",
+  "shortcutTaken": "{x} wird bereits verwendet. Probiere andere Tasten."
 }

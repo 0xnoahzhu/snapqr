@@ -191,5 +191,12 @@
   "permAlreadyOn": "Já ativou?",
   "permGranted": "A gravação de tela está ativada",
   "permRestart": "O macOS precisa reiniciar o SnapQR para que ele possa ver sua tela.",
-  "restartSnapQR": "Reiniciar o SnapQR"
+  "restartSnapQR": "Reiniciar o SnapQR",
+
+  "shortcuts": "Atalhos",
+  "shortcutRecord": "Digite o atalho…",
+  "shortcutOff": "Desativado",
+  "shortcutReset": "Redefinir",
+  "shortcutHint": "Clique em um atalho e pressione as novas teclas. É preciso ⌘, ⌃ ou ⌥. Esc cancela, Delete desativa o atalho.",
+  "shortcutTaken": "{x} já está em uso. Tente outras teclas."
 }

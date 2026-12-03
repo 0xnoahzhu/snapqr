@@ -191,5 +191,12 @@
   "permAlreadyOn": "이미 켰나요?",
   "permGranted": "화면 기록이 켜졌습니다",
   "permRestart": "화면을 보려면 SnapQR을 다시 시작해야 합니다.",
-  "restartSnapQR": "SnapQR 다시 시작"
+  "restartSnapQR": "SnapQR 다시 시작",
+
+  "shortcuts": "단축키",
+  "shortcutRecord": "단축키 입력…",
+  "shortcutOff": "끔",
+  "shortcutReset": "재설정",
+  "shortcutHint": "단축키를 클릭한 다음 새 키를 누르세요. ⌘, ⌃ 또는 ⌥가 필요합니다. Esc는 취소, Delete는 단축키를 끕니다.",
+  "shortcutTaken": "{x}은(는) 이미 사용 중입니다. 다른 키를 사용해 보세요."
 }

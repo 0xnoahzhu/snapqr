@@ -1,7 +1,8 @@
 // The Settings window's page (main/settingsWindow.ts). Every change is saved at once; the main process sends the
 // result to every page, so the panel follows along.
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { LANGUAGES, languageName, type LangSetting } from '../../shared/i18n';
+import { DEFAULT_SHORTCUTS, shortcutFromKey, shortcutLabel, type ShortcutKind } from '../../shared/shortcuts';
 import { api } from '../ui/api';
 import { useApp, useAppSync, useT } from '../ui/appStore';
 
@@ -17,11 +18,12 @@ function Seg<T extends string>({ label, value, options, onChange }: { label: str
   );
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, children, foot }: { title: string; children: ReactNode; foot?: ReactNode }) {
   return (
     <section className="group">
       <h2>{title}</h2>
       <div className="rows">{children}</div>
+      {foot && <p className="foot">{foot}</p>}
     </section>
   );
 }
@@ -42,6 +44,70 @@ function Switch({ name, checked, onChange }: { name: string; checked: boolean; o
     <div className="set-row">
       <span className="name">{name}</span>
       <input type="checkbox" role="switch" className="switch" aria-label={name} checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    </div>
+  );
+}
+
+/**
+ * A global shortcut: click the field, then press the new keys. SnapQR's shortcuts are off while it records, so the
+ * keys reach the page. Keys another app has are refused and the old shortcut stays.
+ */
+function ShortcutRow({ kind, name }: { kind: ShortcutKind; name: string }) {
+  const t = useT();
+  const app = useApp((s) => s.app);
+  const [recording, setRecording] = useState(false);
+  /** Keys just refused because they are taken. */
+  const [refused, setRefused] = useState('');
+  if (!app) return null;
+  const accel = app.settings.shortcuts[kind];
+  const { label, taken } = app.shortcuts[kind];
+
+  const record = (on: boolean) => {
+    setRecording(on);
+    void api.invoke('shortcut:pause', on);
+  };
+  const change = async (keys: string) => {
+    const { ok } = await api.invoke('shortcut:set', kind, keys);
+    setRefused(ok ? '' : shortcutLabel(keys));
+  };
+  const onKeyDown = async (e: KeyboardEvent) => {
+    if (!recording) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const plain = !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey;
+    if (plain && e.key === 'Escape') return record(false);
+    if (plain && (e.key === 'Backspace' || e.key === 'Delete')) {
+      await change('');
+      return record(false);
+    }
+    const keys = shortcutFromKey(e);
+    if (!keys) return; // only modifiers so far, or no ⌘, ⌃ or ⌥
+    await change(keys);
+    record(false);
+  };
+
+  const error = refused || (taken && !recording ? label : '');
+  return (
+    <div className="set-row shortcut">
+      <span className="name">{name}</span>
+      {accel !== DEFAULT_SHORTCUTS[kind] && (
+        <button className="link-btn" onClick={() => void change(DEFAULT_SHORTCUTS[kind])}>
+          {t('shortcutReset')}
+        </button>
+      )}
+      <button
+        className={`key-field${recording ? ' recording' : ''}${error && !recording ? ' taken' : ''}`}
+        aria-label={name}
+        onClick={() => {
+          setRefused('');
+          record(!recording);
+        }}
+        onKeyDown={(e) => void onKeyDown(e)}
+        onBlur={() => recording && record(false)}
+      >
+        {recording ? t('shortcutRecord') : refused || label || t('shortcutOff')}
+      </button>
+      {error && !recording && <span className="error">{t('shortcutTaken', { x: error })}</span>}
     </div>
   );
 }
@@ -96,6 +162,11 @@ export function SettingsWindow() {
             options={[['top', t('edgeTop')], ['bottom', t('edgeBottom')], ['left', t('edgeLeft')], ['right', t('edgeRight')]]}
           />
         </Row>
+      </Group>
+
+      <Group title={t('shortcuts')} foot={t('shortcutHint')}>
+        <ShortcutRow kind="region" name={t('snapArea')} />
+        <ShortcutRow kind="screen" name={t('fullScreen')} />
       </Group>
 
       <Group title={t('appearance')}>

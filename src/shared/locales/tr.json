@@ -177,5 +177,12 @@
   "permAlreadyOn": "Zaten açtınız mı?",
   "permGranted": "Ekran kaydı açık",
   "permRestart": "SnapQR’ın ekranınızı görebilmesi için macOS’in onu yeniden başlatması gerekiyor.",
-  "restartSnapQR": "SnapQR’ı yeniden başlat"
+  "restartSnapQR": "SnapQR’ı yeniden başlat",
+
+  "shortcuts": "Kısayollar",
+  "shortcutRecord": "Kısayola basın…",
+  "shortcutOff": "Kapalı",
+  "shortcutReset": "Sıfırla",
+  "shortcutHint": "Bir kısayola tıklayıp yeni tuşlara basın. ⌘, ⌃ veya ⌥ gerekir. Esc iptal eder, Delete kısayolu kapatır.",
+  "shortcutTaken": "{x} zaten kullanılıyor. Başka tuşlar deneyin."
 }

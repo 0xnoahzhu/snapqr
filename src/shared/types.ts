@@ -1,5 +1,6 @@
 import type { Lang, LangSetting, StringKey } from './i18n';
 import type { DeviceView } from './shell';
+import type { ShortcutKind, Shortcuts } from './shortcuts';
 
 export type ContentKind = 'url' | 'link' | 'wifi' | 'email' | 'phone' | 'sms' | 'geo' | 'contact' | 'otp' | 'text';
 
@@ -128,6 +129,8 @@ export interface Settings {
   autoUpdate: boolean;
   /** Where the scan toolbar sits while picking a code. */
   scanToolbar: ToolbarEdge;
+  /** Global shortcuts as Electron accelerators; "" is off (main/shortcuts.ts). */
+  shortcuts: Shortcuts;
 }
 
 /** What the renderers need to draw: settings plus resolved values. */
@@ -139,7 +142,8 @@ export interface AppState {
   systemLang: Lang;
   dark: boolean;
   version: string;
-  shortcuts: { region: string; screen: string };
+  /** How each shortcut reads ("⌥⇧S", "" when off), and whether another app has its keys. */
+  shortcuts: Record<ShortcutKind, { label: string; taken: boolean }>;
   /** Label for the primary open button, e.g. "Chrome" or "iPhone 16 Pro". */
   openLabel: string;
   update: UpdateState;

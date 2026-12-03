@@ -191,5 +191,12 @@
   "permAlreadyOn": "هل شغّلته بالفعل؟",
   "permGranted": "تسجيل الشاشة مُفعّل",
   "permRestart": "يحتاج macOS إلى إعادة تشغيل SnapQR حتى يتمكن من رؤية شاشتك.",
-  "restartSnapQR": "إعادة تشغيل SnapQR"
+  "restartSnapQR": "إعادة تشغيل SnapQR",
+
+  "shortcuts": "الاختصارات",
+  "shortcutRecord": "اضغط الاختصار…",
+  "shortcutOff": "إيقاف",
+  "shortcutReset": "إعادة تعيين",
+  "shortcutHint": "انقر على اختصار ثم اضغط المفاتيح الجديدة. يلزم ⌘ أو ⌃ أو ⌥. يلغي Esc، ويوقف Delete الاختصار.",
+  "shortcutTaken": "المفاتيح {x} مستخدمة بالفعل. جرّب مفاتيح أخرى."
 }

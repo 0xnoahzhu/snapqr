@@ -191,5 +191,12 @@
   "permAlreadyOn": "Sudah dinyalakan?",
   "permGranted": "Perekaman layar sudah aktif",
   "permRestart": "macOS perlu memulai ulang SnapQR agar dapat melihat layar Anda.",
-  "restartSnapQR": "Mulai ulang SnapQR"
+  "restartSnapQR": "Mulai ulang SnapQR",
+
+  "shortcuts": "Pintasan",
+  "shortcutRecord": "Tekan pintasan…",
+  "shortcutOff": "Mati",
+  "shortcutReset": "Atur ulang",
+  "shortcutHint": "Klik pintasan, lalu tekan tombol baru. Harus ada ⌘, ⌃, atau ⌥. Esc membatalkan, Delete mematikan pintasan.",
+  "shortcutTaken": "{x} sudah dipakai. Coba tombol lain."
 }

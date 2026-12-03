@@ -1,5 +1,6 @@
 import { BrowserWindow, ipcMain, shell, type IpcMainInvokeEvent } from 'electron';
 import type { InvokeChannel, InvokeMap, RegionChoice } from '../shared/ipc';
+import { SHORTCUT_KINDS } from '../shared/shortcuts';
 import { copyText } from './clipboard';
 import { deviceWindowFor } from './device';
 import { pickImageFile, setLaunchAtLogin, showOpenMenu } from './menus';
@@ -10,6 +11,7 @@ import { activeRegionSession, scanClipboard, scanFile, scanRegion, scanScreen } 
 import { appState, isUi } from './state';
 import { cleanSettings, clearHistory, getHistory, updateSettings } from './store';
 import { resizeSettings } from './settingsWindow';
+import { pauseShortcuts, setShortcut } from './shortcuts';
 import { downloadUpdate, installUpdate } from './update';
 
 type Handler<C extends InvokeChannel> = (e: IpcMainInvokeEvent, ...args: InvokeMap[C][0]) => InvokeMap[C][1] | Promise<InvokeMap[C][1]>;
@@ -30,6 +32,8 @@ export function registerIpc(): void {
   handle('settings:set', (_e, patch) => {
     const clean = cleanSettings((patch ?? {}) as Record<string, unknown>);
     if (clean.launchAtLogin !== undefined) setLaunchAtLogin(clean.launchAtLogin);
+    // Shortcuts change through shortcut:set, which checks that the keys are free.
+    delete clean.shortcuts;
     updateSettings(clean);
   });
 
@@ -54,6 +58,8 @@ export function registerIpc(): void {
 
   // Settings window
   handle('settings:resize', (e, h) => void (Number.isFinite(h) && resizeSettings(e.sender, h)));
+  handle('shortcut:set', (_e, kind, accel) => (SHORTCUT_KINDS.includes(kind) && str(accel) ? setShortcut(kind, accel) : { ok: false }));
+  handle('shortcut:pause', (e, on) => pauseShortcuts(e.sender, on === true));
 
   // Snap Area overlay
   handle('overlay:init', (e) => activeRegionSession()?.init(e.sender) ?? null);

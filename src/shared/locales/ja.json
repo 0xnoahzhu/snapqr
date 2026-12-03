@@ -191,5 +191,12 @@
   "permAlreadyOn": "もうオンにしましたか？",
   "permGranted": "画面収録がオンになりました",
   "permRestart": "画面を読み取るには、SnapQR を再起動する必要があります。",
-  "restartSnapQR": "SnapQR を再起動"
+  "restartSnapQR": "SnapQR を再起動",
+
+  "shortcuts": "ショートカット",
+  "shortcutRecord": "キーを入力…",
+  "shortcutOff": "オフ",
+  "shortcutReset": "リセット",
+  "shortcutHint": "ショートカットをクリックして新しいキーを押します。⌘、⌃、⌥ のいずれかが必要です。Esc でキャンセル、Delete でオフになります。",
+  "shortcutTaken": "{x} はすでに使われています。別のキーを試してください。"
 }

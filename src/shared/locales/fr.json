@@ -191,5 +191,12 @@
   "permAlreadyOn": "Déjà activé ?",
   "permGranted": "L’enregistrement de l’écran est activé",
   "permRestart": "macOS doit redémarrer SnapQR pour qu’il puisse voir votre écran.",
-  "restartSnapQR": "Redémarrer SnapQR"
+  "restartSnapQR": "Redémarrer SnapQR",
+
+  "shortcuts": "Raccourcis",
+  "shortcutRecord": "Saisissez le raccourci…",
+  "shortcutOff": "Désactivé",
+  "shortcutReset": "Réinitialiser",
+  "shortcutHint": "Cliquez sur un raccourci, puis appuyez sur les nouvelles touches. Il faut ⌘, ⌃ ou ⌥. Échap annule, Supprimer désactive le raccourci.",
+  "shortcutTaken": "{x} est déjà utilisé. Essayez d’autres touches."
 }

@@ -191,5 +191,12 @@
   "permAlreadyOn": "เปิดแล้วใช่ไหม?",
   "permGranted": "เปิดการบันทึกหน้าจอแล้ว",
   "permRestart": "macOS ต้องเริ่ม SnapQR ใหม่ก่อน จึงจะมองเห็นหน้าจอของคุณได้",
-  "restartSnapQR": "เริ่ม SnapQR ใหม่"
+  "restartSnapQR": "เริ่ม SnapQR ใหม่",
+
+  "shortcuts": "ปุ่มลัด",
+  "shortcutRecord": "กดปุ่มลัด…",
+  "shortcutOff": "ปิด",
+  "shortcutReset": "รีเซ็ต",
+  "shortcutHint": "คลิกปุ่มลัด แล้วกดปุ่มใหม่ ต้องมี ⌘, ⌃ หรือ ⌥ กด Esc เพื่อยกเลิก กด Delete เพื่อปิดปุ่มลัด",
+  "shortcutTaken": "{x} ถูกใช้อยู่แล้ว ลองปุ่มอื่น"
 }

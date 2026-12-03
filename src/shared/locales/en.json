@@ -191,5 +191,12 @@
   "permAlreadyOn": "Already switched on?",
   "permGranted": "Screen Recording is on",
   "permRestart": "macOS needs SnapQR to restart before it can see your screen.",
-  "restartSnapQR": "Restart SnapQR"
+  "restartSnapQR": "Restart SnapQR",
+
+  "shortcuts": "Shortcuts",
+  "shortcutRecord": "Type shortcut…",
+  "shortcutOff": "Off",
+  "shortcutReset": "Reset",
+  "shortcutHint": "Click a shortcut, then press the new keys. It needs ⌘, ⌃ or ⌥. Esc cancels, Delete turns the shortcut off.",
+  "shortcutTaken": "{x} is already in use. Try other keys."
 }

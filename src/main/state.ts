@@ -2,7 +2,8 @@ import { app, nativeTheme, type WebContents } from 'electron';
 import { matchSystemLanguage, translator, type Lang, type Translate } from '../shared/i18n';
 import type { AppState } from '../shared/types';
 import { primaryLabel } from './open';
-import { SHORTCUTS, shortcutLabel } from './shortcuts';
+import { shortcutLabel } from '../shared/shortcuts';
+import { isShortcutTaken, onShortcutsTaken } from './shortcuts';
 import { getSettings, onSettingsChange } from './store';
 import { updateState } from './update';
 
@@ -21,13 +22,17 @@ export function t(...args: Parameters<Translate>): string {
 }
 
 export async function appState(): Promise<AppState> {
+  const keys = getSettings().shortcuts;
   return {
     settings: getSettings(),
     lang: currentLanguage(),
     systemLang: systemLanguage(),
     dark: nativeTheme.shouldUseDarkColors,
     version: app.getVersion(),
-    shortcuts: { region: shortcutLabel(SHORTCUTS.region), screen: shortcutLabel(SHORTCUTS.screen) },
+    shortcuts: {
+      region: { label: shortcutLabel(keys.region), taken: isShortcutTaken('region') },
+      screen: { label: shortcutLabel(keys.screen), taken: isShortcutTaken('screen') },
+    },
     openLabel: await primaryLabel(),
     update: updateState(),
   };
@@ -53,6 +58,7 @@ export function watchState(): void {
     if (s.appearance !== prev.appearance) nativeTheme.themeSource = s.appearance;
     void broadcastState();
   });
+  onShortcutsTaken(() => void broadcastState());
 }
 
 export function isUi(wc: WebContents): boolean {

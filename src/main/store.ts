@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { isLang } from '../shared/i18n';
 import { isDevice } from '../shared/devices';
 import { parseContent } from '../shared/parse';
+import { DEFAULT_SHORTCUTS, isShortcut, SHORTCUT_KINDS } from '../shared/shortcuts';
 import type { OpenTarget, ScanResult, Settings } from '../shared/types';
 
 const HISTORY_LIMIT = 200;
@@ -21,6 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   deviceHintSeen: false,
   autoUpdate: true,
   scanToolbar: 'top',
+  shortcuts: DEFAULT_SHORTCUTS,
 };
 
 function file(name: string): string {
@@ -74,6 +76,11 @@ export function cleanSettings(patch: Record<string, unknown>): Partial<Settings>
   if (typeof p.deviceHintSeen === 'boolean') out.deviceHintSeen = p.deviceHintSeen;
   if (typeof p.autoUpdate === 'boolean') out.autoUpdate = p.autoUpdate;
   if (p.scanToolbar === 'top' || p.scanToolbar === 'bottom' || p.scanToolbar === 'left' || p.scanToolbar === 'right') out.scanToolbar = p.scanToolbar;
+  if (p.shortcuts && typeof p.shortcuts === 'object') {
+    const keys = p.shortcuts as Record<string, unknown>;
+    out.shortcuts = { ...DEFAULT_SHORTCUTS };
+    for (const k of SHORTCUT_KINDS) if (isShortcut(keys[k])) out.shortcuts[k] = keys[k];
+  }
   return out;
 }
 

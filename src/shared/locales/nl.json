@@ -191,5 +191,12 @@
   "permAlreadyOn": "Al aangezet?",
   "permGranted": "Schermopname staat aan",
   "permRestart": "macOS moet SnapQR herstarten voordat het je scherm kan zien.",
-  "restartSnapQR": "Herstart SnapQR"
+  "restartSnapQR": "Herstart SnapQR",
+
+  "shortcuts": "Toetscombinaties",
+  "shortcutRecord": "Typ toetscombinatie…",
+  "shortcutOff": "Uit",
+  "shortcutReset": "Herstel",
+  "shortcutHint": "Klik op een toetscombinatie en druk op de nieuwe toetsen. Gebruik ⌘, ⌃ of ⌥. Esc annuleert, Delete zet de combinatie uit.",
+  "shortcutTaken": "{x} is al in gebruik. Probeer andere toetsen."
 }

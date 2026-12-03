@@ -191,5 +191,12 @@
   "permAlreadyOn": "Уже ввімкнули?",
   "permGranted": "Запис екрана ввімкнено",
   "permRestart": "macOS має перезапустити SnapQR, щоб він міг бачити ваш екран.",
-  "restartSnapQR": "Перезапустити SnapQR"
+  "restartSnapQR": "Перезапустити SnapQR",
+
+  "shortcuts": "Скорочення",
+  "shortcutRecord": "Натисніть скорочення…",
+  "shortcutOff": "Вимк.",
+  "shortcutReset": "Скинути",
+  "shortcutHint": "Клацніть скорочення, потім натисніть нові клавіші. Потрібна ⌘, ⌃ або ⌥. Esc — скасувати, Delete вимикає скорочення.",
+  "shortcutTaken": "{x} уже використовується. Спробуйте інші клавіші."
 }

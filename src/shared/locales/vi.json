@@ -191,5 +191,12 @@
   "permAlreadyOn": "Đã bật rồi?",
   "permGranted": "Đã bật ghi màn hình",
   "permRestart": "macOS cần khởi động lại SnapQR thì ứng dụng mới thấy được màn hình của bạn.",
-  "restartSnapQR": "Khởi động lại SnapQR"
+  "restartSnapQR": "Khởi động lại SnapQR",
+
+  "shortcuts": "Phím tắt",
+  "shortcutRecord": "Nhấn phím tắt…",
+  "shortcutOff": "Tắt",
+  "shortcutReset": "Đặt lại",
+  "shortcutHint": "Bấm vào một phím tắt rồi nhấn tổ hợp phím mới. Cần có ⌘, ⌃ hoặc ⌥. Esc để hủy, Delete để tắt phím tắt.",
+  "shortcutTaken": "{x} đã được sử dụng. Hãy thử phím khác."
 }

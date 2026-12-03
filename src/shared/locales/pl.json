@@ -191,5 +191,12 @@
   "permAlreadyOn": "Już włączone?",
   "permGranted": "Nagrywanie ekranu jest włączone",
   "permRestart": "macOS musi ponownie uruchomić SnapQR, aby mógł widzieć ekran.",
-  "restartSnapQR": "Uruchom ponownie SnapQR"
+  "restartSnapQR": "Uruchom ponownie SnapQR",
+
+  "shortcuts": "Skróty",
+  "shortcutRecord": "Naciśnij skrót…",
+  "shortcutOff": "Wył.",
+  "shortcutReset": "Resetuj",
+  "shortcutHint": "Kliknij skrót i naciśnij nowe klawisze. Wymagany jest ⌘, ⌃ lub ⌥. Esc anuluje, Delete wyłącza skrót.",
+  "shortcutTaken": "{x} jest już używany. Spróbuj innych klawiszy."
 }
