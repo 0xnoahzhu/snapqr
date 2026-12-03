@@ -41,8 +41,13 @@ function Fields({ r }: { r: ScanResult }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto', gap: '2px 10px', alignItems: 'center', fontSize: 12 }}>
       {r.parsed.fields.map((f, i) => (
-        <FieldRow key={i} label={t(`field.${f.key}`)} value={f.translate ? t(f.value as Parameters<typeof t>[0]) : f.secret && !revealed ? MASK : f.value}>
-          {f.secret && <SmallIcon icon="eye" label={t('show')} onClick={() => toggle(r.id)} />}
+        <FieldRow
+          key={i}
+          label={t(`field.${f.key}`)}
+          value={f.translate ? t(f.value as Parameters<typeof t>[0]) : f.secret && !revealed ? MASK : f.value}
+          // Show / hide belongs to the value, so it sits right after it; the copy buttons keep one column.
+          after={f.secret && <SmallIcon icon={revealed ? 'eyeOff' : 'eye'} label={revealed ? t('hide') : t('show')} onClick={() => toggle(r.id)} />}
+        >
           {!f.translate && <SmallIcon icon="copy" label={t('copy')} onClick={() => copy(f)} />}
         </FieldRow>
       ))}
@@ -50,14 +55,17 @@ function Fields({ r }: { r: ScanResult }) {
   );
 }
 
-function FieldRow({ label, value, children }: { label: string; value: string; children: ReactNode }) {
+function FieldRow({ label, value, after, children }: { label: string; value: string; after?: ReactNode; children: ReactNode }) {
   return (
     <>
       <span style={{ color: 'var(--fg2)', whiteSpace: 'nowrap' }}>{label}</span>
-      <span className="mono selectable" style={{ overflowWrap: 'anywhere' }}>
-        {breakable(value)}
+      <span style={{ display: 'flex', alignItems: 'center', gap: 2, minWidth: 0 }}>
+        <span className="mono selectable" style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+          {breakable(value)}
+        </span>
+        {after}
       </span>
-      <span style={{ display: 'flex' }}>{children}</span>
+      <span style={{ display: 'flex', width: 24 }}>{children}</span>
     </>
   );
 }
