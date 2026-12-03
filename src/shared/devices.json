@@ -603,6 +603,54 @@
    "touch": true
   },
   {
+   "id": "iphone-16-wechat",
+   "name": "iPhone 16 · WeChat",
+   "group": "iphone",
+   "w": 393,
+   "h": 852,
+   "dpr": 3,
+   "featured": true,
+   "src": "snapqr",
+   "cut": {
+    "shape": "pill",
+    "x": 134,
+    "y": 11,
+    "width": 125,
+    "height": 37,
+    "border-radius": 19
+   },
+   "insV": [
+    59,
+    0,
+    34,
+    0
+   ],
+   "insH": [
+    0,
+    59,
+    21,
+    59
+   ],
+   "inApp": "WeChat",
+   "shell": {
+    "fam": "iphone",
+    "metal": "#2f3033",
+    "bz": 10,
+    "cam": true
+   },
+   "uaLabel": "WeChat in-app",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1 MicroMessenger/8.0.61(0x18003d2e) NetType/WIFI Language/zh_CN",
+   "uaMeta": {
+    "platform": "iOS",
+    "platformVersion": "18.5",
+    "architecture": "",
+    "model": "iPhone",
+    "mobile": true
+   },
+   "mobile": true,
+   "touch": true
+  },
+  {
    "id": "iphone-16-plus",
    "name": "iPhone 16 Plus",
    "group": "iphone",

@@ -81,6 +81,9 @@ interface Spec {
   insL: number[];
 }
 
+/** Height of the imitated in-app browser title bar (e.g. WeChat), CSS px. */
+export const IN_APP_BAR = 44;
+
 function shellSpec(dev: Device, spanned: boolean): Spec {
   const st = dev.shell;
   const fam = st.fam;
@@ -281,7 +284,7 @@ export function deviceView(dev: Device, landscape: boolean, spannedWanted: boole
   const ins = land ? S.insL : S.ins; // [top, right, bottom, left] in the current orientation
   const vw = land ? S.sh : S.sw;
   const vh = land ? S.sw : S.sh;
-  const top = ins[0];
+  const top = ins[0] + (dev.inApp ? IN_APP_BAR : 0);
   const cssW = vw - ins[1] - ins[3];
   const cssH = vh - top - ins[2];
   // The page is a native view with one corner radius for all four corners. Use the largest radius any corner

@@ -41,7 +41,7 @@
 - **Görseller**: bir görsel yapıştırın (<kbd>⌘</kbd><kbd>V</kbd>), bir dosya açın (<kbd>⌘</kbd><kbd>O</kbd>) ya da panelin veya menü çubuğu simgesinin üzerine bırakın.
 - **Okuduğunu anlar**: bağlantılar, Wi-Fi, e-posta, telefon, SMS, konumlar, kişiler, 2FA kurulum kodları ve düz metin; her biri uygun eylemlerle gelir. Bağlantılarda şifresiz HTTP, doğrudan IP adresleri, benzer görünen alan adları ve bağlantı kısaltıcılar için güvenlik uyarıları gösterilir.
 - **Bağlantıları istediğiniz gibi açın**: varsayılan tarayıcıda, yüklü herhangi bir tarayıcıda ya da öykünülen bir cihazda.
-- **Cihaz penceresi**: gerçek çerçeveleri, güvenli alanları ve user agent’larıyla çizilen 48 cihaz (Chrome DevTools’taki tüm cihazlar ve birkaç tane daha). Döndürün, katlanabilir cihazları açın, ekran görüntüsü alın ve çerçeveyi sürükleyerek taşıyın.
+- **Cihaz penceresi**: gerçek çerçeveleri, güvenli alanları ve user agent’larıyla çizilen 49 cihaz (Chrome DevTools’taki tüm cihazlar ve birkaç tane daha). Döndürün, katlanabilir cihazları açın, ekran görüntüsü alın ve çerçeveyi sürükleyerek taşıyın.
 - **Menü çubuğu paneli veya masaüstü penceresi**: menü çubuğu simgesinin altında açılan bir panel ya da istediğiniz yere koyabileceğiniz, her zaman üstte duran bir pencere.
 - **Ayarlar penceresi**: menü çubuğu simgesine sağ tıklayınca Hakkında, Ayarlar, Güncellemeleri denetle ve Çık görünür. Dil, görünüm, tarama araç çubuğu ve güncellemeler ayrı bir pencerede ayarlanır.
 - **Liquid Glass görünümü**: sisteme uyan açık ve koyu görünüm; saydamlığı ve bulanıklığı ayarlanabilen cam efekti ya da opak arka plan.
