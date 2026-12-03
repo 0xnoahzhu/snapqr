@@ -144,5 +144,21 @@
   "now": "şimdi",
   "mins": "{n} dk",
   "hours": "{n} sa",
-  "days": "{n} g"
+  "days": "{n} g",
+  "updates": "Güncellemeler",
+  "versionX": "Sürüm {x}",
+  "checkForUpdates": "Güncellemeleri denetle…",
+  "checkNow": "Şimdi denetle",
+  "checkingUpdates": "Güncellemeler denetleniyor…",
+  "upToDate": "SnapQR güncel.",
+  "updateAvailable": "SnapQR {x} kullanılabilir",
+  "updateDownloading": "SnapQR {x} indiriliyor… %{p}",
+  "updateReady": "SnapQR {x} hazır",
+  "updateReadyHint": "SnapQR'dan çıkınca yüklenir ya da şimdi yeniden başlatın.",
+  "updateFailed": "Güncellenemedi. Bağlantınızı denetleyip yeniden deneyin.",
+  "updatesOff": "Güncellemeler yayımlanan uygulamayla gelir.",
+  "download": "İndir",
+  "downloadUpdate": "SnapQR {x} sürümünü indir",
+  "restartToUpdate": "Güncellemek için yeniden başlat",
+  "autoUpdate": "Güncellemeleri otomatik indir"
 }

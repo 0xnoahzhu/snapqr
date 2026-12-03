@@ -156,5 +156,21 @@
   "now": "الآن",
   "mins": "{n} د",
   "hours": "{n} س",
-  "days": "{n} ي"
+  "days": "{n} ي",
+  "updates": "التحديثات",
+  "versionX": "الإصدار {x}",
+  "checkForUpdates": "التحقق من وجود تحديثات…",
+  "checkNow": "تحقق الآن",
+  "checkingUpdates": "جارٍ التحقق من وجود تحديثات…",
+  "upToDate": "SnapQR محدَّث.",
+  "updateAvailable": "يتوفر SnapQR {x}",
+  "updateDownloading": "جارٍ تنزيل SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} جاهز",
+  "updateReadyHint": "يُثبَّت عند إنهاء SnapQR، أو أعد التشغيل الآن.",
+  "updateFailed": "تعذّر التحديث. تحقق من الاتصال وحاول مرة أخرى.",
+  "updatesOff": "تأتي التحديثات مع الإصدار المنشور من التطبيق.",
+  "download": "تنزيل",
+  "downloadUpdate": "تنزيل SnapQR {x}",
+  "restartToUpdate": "إعادة التشغيل للتحديث",
+  "autoUpdate": "تنزيل التحديثات تلقائيًا"
 }

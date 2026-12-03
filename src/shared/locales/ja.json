@@ -156,5 +156,21 @@
   "now": "たった今",
   "mins": "{n}分前",
   "hours": "{n}時間前",
-  "days": "{n}日前"
+  "days": "{n}日前",
+  "updates": "アップデート",
+  "versionX": "バージョン {x}",
+  "checkForUpdates": "アップデートを確認…",
+  "checkNow": "今すぐ確認",
+  "checkingUpdates": "アップデートを確認中…",
+  "upToDate": "SnapQR は最新です。",
+  "updateAvailable": "SnapQR {x} が利用できます",
+  "updateDownloading": "SnapQR {x} をダウンロード中… {p}%",
+  "updateReady": "SnapQR {x} の準備ができました",
+  "updateReadyHint": "SnapQR の終了時にインストールされます。今すぐ再起動することもできます。",
+  "updateFailed": "アップデートできませんでした。接続を確認して、もう一度お試しください。",
+  "updatesOff": "アップデートはリリース版でのみ利用できます。",
+  "download": "ダウンロード",
+  "downloadUpdate": "SnapQR {x} をダウンロード",
+  "restartToUpdate": "再起動してアップデート",
+  "autoUpdate": "アップデートを自動でダウンロード"
 }

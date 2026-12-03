@@ -156,5 +156,21 @@
   "now": "vừa xong",
   "mins": "{n} phút",
   "hours": "{n} giờ",
-  "days": "{n} ngày"
+  "days": "{n} ngày",
+  "updates": "Cập nhật",
+  "versionX": "Phiên bản {x}",
+  "checkForUpdates": "Kiểm tra cập nhật…",
+  "checkNow": "Kiểm tra ngay",
+  "checkingUpdates": "Đang kiểm tra cập nhật…",
+  "upToDate": "SnapQR đã là phiên bản mới nhất.",
+  "updateAvailable": "Đã có SnapQR {x}",
+  "updateDownloading": "Đang tải SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} đã sẵn sàng",
+  "updateReadyHint": "Sẽ được cài khi thoát SnapQR, hoặc khởi động lại ngay.",
+  "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối rồi thử lại.",
+  "updatesOff": "Bản cập nhật có trong ứng dụng đã phát hành.",
+  "download": "Tải về",
+  "downloadUpdate": "Tải về SnapQR {x}",
+  "restartToUpdate": "Khởi động lại để cập nhật",
+  "autoUpdate": "Tự động tải bản cập nhật"
 }

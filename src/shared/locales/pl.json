@@ -156,5 +156,21 @@
   "now": "teraz",
   "mins": "{n} min",
   "hours": "{n} godz.",
-  "days": "{n} d"
+  "days": "{n} d",
+  "updates": "Aktualizacje",
+  "versionX": "Wersja {x}",
+  "checkForUpdates": "Sprawdź aktualizacje…",
+  "checkNow": "Sprawdź teraz",
+  "checkingUpdates": "Sprawdzanie aktualizacji…",
+  "upToDate": "SnapQR jest aktualny.",
+  "updateAvailable": "Dostępny jest SnapQR {x}",
+  "updateDownloading": "Pobieranie SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} jest gotowy",
+  "updateReadyHint": "Zainstaluje się po zamknięciu SnapQR lub uruchom ponownie teraz.",
+  "updateFailed": "Nie udało się zaktualizować. Sprawdź połączenie i spróbuj ponownie.",
+  "updatesOff": "Aktualizacje są dostępne w wydanej wersji aplikacji.",
+  "download": "Pobierz",
+  "downloadUpdate": "Pobierz SnapQR {x}",
+  "restartToUpdate": "Uruchom ponownie, aby zaktualizować",
+  "autoUpdate": "Pobieraj aktualizacje automatycznie"
 }

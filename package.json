@@ -15,8 +15,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node scripts/build.mjs --dev && node --test dist/test",
     "icons": "node scripts/gen-icons.mjs",
-    "dist": "node scripts/build.mjs && electron-builder",
-    "dist:dir": "node scripts/build.mjs && electron-builder --dir"
+    "dist": "node scripts/build.mjs && electron-builder --mac --publish never",
+    "dist:dir": "node scripts/build.mjs && electron-builder --mac --dir --publish never"
   },
   "dependencies": {
     "zxing-wasm": "^3.1.8"
@@ -29,6 +29,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "electron": "^45.6.0",
     "electron-builder": "^26.18.0",
+    "electron-updater": "^6.8.11",
     "esbuild": "^0.28.2",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
@@ -57,9 +58,21 @@
       "dist/main/decode-worker.js",
       "dist/main/zxing_reader.wasm"
     ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "resetAdHocDarwinSignature": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "0xnoahzhu",
+      "repo": "snapqr"
+    },
     "mac": {
       "category": "public.app-category.utilities",
-      "identity": "-",
       "minimumSystemVersion": "13.0",
       "target": [
         {
@@ -68,11 +81,24 @@
             "arm64",
             "x64"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
         }
       ],
       "extendInfo": {
         "LSUIElement": true
-      }
+      },
+      "hardenedRuntime": true,
+      "notarize": true
+    },
+    "dmg": {
+      "title": "SnapQR ${version}",
+      "writeUpdateInfo": false
     },
     "win": {
       "target": [
@@ -90,6 +116,7 @@
         "deb"
       ],
       "category": "Utility"
-    }
+    },
+    "copyright": "Copyright © 2026 Noah Zhu"
   }
 }

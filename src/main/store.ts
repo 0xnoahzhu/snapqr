@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS: Settings = {
   launchAtLogin: false,
   lastOpenTarget: { type: 'default' },
   deviceHintSeen: false,
+  autoUpdate: true,
 };
 
 function file(name: string): string {
@@ -68,6 +69,7 @@ export function cleanSettings(patch: Record<string, unknown>): Partial<Settings>
   if (isPoint(p.panelPos)) out.panelPos = { x: Math.round(p.panelPos.x), y: Math.round(p.panelPos.y) };
   if (isPoint(p.devicePos)) out.devicePos = { x: Math.round(p.devicePos.x), y: Math.round(p.devicePos.y) };
   if (typeof p.deviceHintSeen === 'boolean') out.deviceHintSeen = p.deviceHintSeen;
+  if (typeof p.autoUpdate === 'boolean') out.autoUpdate = p.autoUpdate;
   return out;
 }
 

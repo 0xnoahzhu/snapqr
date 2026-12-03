@@ -9,6 +9,7 @@ import { registerShortcuts } from './shortcuts';
 import { watchState } from './state';
 import { getSettings } from './store';
 import { createTray } from './tray';
+import { startUpdates } from './update';
 
 protocol.registerSchemesAsPrivileged([{ scheme: CAPTURE_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
@@ -31,6 +32,7 @@ if (!app.requestSingleInstanceLock()) {
     // The desktop window is visible from the start; the menu bar panel waits for a click on the icon.
     if (getSettings().mode === 'desktop') showPanel();
     void listBrowsers(); // warm the cache so the open menu appears instantly
+    startUpdates();
   });
 
   // In development, surface renderer errors in the terminal.

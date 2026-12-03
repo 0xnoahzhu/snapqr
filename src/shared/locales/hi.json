@@ -156,5 +156,21 @@
   "now": "अभी",
   "mins": "{n} मि.",
   "hours": "{n} घं.",
-  "days": "{n} दि."
+  "days": "{n} दि.",
+  "updates": "अपडेट",
+  "versionX": "वर्शन {x}",
+  "checkForUpdates": "अपडेट देखें…",
+  "checkNow": "अभी देखें",
+  "checkingUpdates": "अपडेट देखे जा रहे हैं…",
+  "upToDate": "SnapQR अप-टू-डेट है।",
+  "updateAvailable": "SnapQR {x} उपलब्ध है",
+  "updateDownloading": "SnapQR {x} डाउनलोड हो रहा है… {p}%",
+  "updateReady": "SnapQR {x} तैयार है",
+  "updateReadyHint": "SnapQR बंद करने पर इंस्टॉल होगा, या अभी रीस्टार्ट करें।",
+  "updateFailed": "अपडेट नहीं हो सका। कनेक्शन जाँचें और फिर से कोशिश करें।",
+  "updatesOff": "अपडेट रिलीज़ किए गए ऐप में मिलते हैं।",
+  "download": "डाउनलोड करें",
+  "downloadUpdate": "SnapQR {x} डाउनलोड करें",
+  "restartToUpdate": "अपडेट के लिए रीस्टार्ट करें",
+  "autoUpdate": "अपडेट अपने-आप डाउनलोड करें"
 }

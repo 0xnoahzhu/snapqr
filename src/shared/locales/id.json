@@ -156,5 +156,21 @@
   "now": "baru saja",
   "mins": "{n} mnt",
   "hours": "{n} j",
-  "days": "{n} h"
+  "days": "{n} h",
+  "updates": "Pembaruan",
+  "versionX": "Versi {x}",
+  "checkForUpdates": "Periksa Pembaruan…",
+  "checkNow": "Periksa Sekarang",
+  "checkingUpdates": "Memeriksa pembaruan…",
+  "upToDate": "SnapQR sudah versi terbaru.",
+  "updateAvailable": "SnapQR {x} tersedia",
+  "updateDownloading": "Mengunduh SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} siap",
+  "updateReadyHint": "Terpasang saat SnapQR ditutup, atau mulai ulang sekarang.",
+  "updateFailed": "Gagal memperbarui. Periksa koneksi lalu coba lagi.",
+  "updatesOff": "Pembaruan tersedia di aplikasi versi rilis.",
+  "download": "Unduh",
+  "downloadUpdate": "Unduh SnapQR {x}",
+  "restartToUpdate": "Mulai Ulang untuk Memperbarui",
+  "autoUpdate": "Unduh pembaruan secara otomatis"
 }

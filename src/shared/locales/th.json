@@ -156,5 +156,21 @@
   "now": "เมื่อสักครู่",
   "mins": "{n} นาที",
   "hours": "{n} ชม.",
-  "days": "{n} วัน"
+  "days": "{n} วัน",
+  "updates": "อัปเดต",
+  "versionX": "เวอร์ชัน {x}",
+  "checkForUpdates": "ตรวจหาอัปเดต…",
+  "checkNow": "ตรวจหาตอนนี้",
+  "checkingUpdates": "กำลังตรวจหาอัปเดต…",
+  "upToDate": "SnapQR เป็นเวอร์ชันล่าสุดแล้ว",
+  "updateAvailable": "SnapQR {x} พร้อมให้ใช้งาน",
+  "updateDownloading": "กำลังดาวน์โหลด SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} พร้อมติดตั้ง",
+  "updateReadyHint": "จะติดตั้งเมื่อออกจาก SnapQR หรือเริ่มใหม่ตอนนี้",
+  "updateFailed": "อัปเดตไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+  "updatesOff": "อัปเดตมีให้ในแอปเวอร์ชันที่เผยแพร่",
+  "download": "ดาวน์โหลด",
+  "downloadUpdate": "ดาวน์โหลด SnapQR {x}",
+  "restartToUpdate": "เริ่มใหม่เพื่ออัปเดต",
+  "autoUpdate": "ดาวน์โหลดอัปเดตโดยอัตโนมัติ"
 }

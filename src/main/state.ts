@@ -4,6 +4,7 @@ import type { AppState } from '../shared/types';
 import { primaryLabel } from './open';
 import { SHORTCUTS, shortcutLabel } from './shortcuts';
 import { getSettings, onSettingsChange } from './store';
+import { updateState } from './update';
 
 export function systemLanguage(): Lang {
   return matchSystemLanguage(app.getPreferredSystemLanguages());
@@ -28,6 +29,7 @@ export async function appState(): Promise<AppState> {
     version: app.getVersion(),
     shortcuts: { region: shortcutLabel(SHORTCUTS.region), screen: shortcutLabel(SHORTCUTS.screen) },
     openLabel: await primaryLabel(),
+    update: updateState(),
   };
 }
 

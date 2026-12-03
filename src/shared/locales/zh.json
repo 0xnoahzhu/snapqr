@@ -156,5 +156,21 @@
   "now": "刚刚",
   "mins": "{n} 分钟前",
   "hours": "{n} 小时前",
-  "days": "{n} 天前"
+  "days": "{n} 天前",
+  "updates": "更新",
+  "versionX": "版本 {x}",
+  "checkForUpdates": "检查更新…",
+  "checkNow": "立即检查",
+  "checkingUpdates": "正在检查更新…",
+  "upToDate": "SnapQR 已是最新版本。",
+  "updateAvailable": "SnapQR {x} 现已可用",
+  "updateDownloading": "正在下载 SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} 已准备就绪",
+  "updateReadyHint": "退出 SnapQR 时自动安装，也可以现在重启。",
+  "updateFailed": "更新失败，请检查网络后重试。",
+  "updatesOff": "正式发布的版本才会自动更新。",
+  "download": "下载",
+  "downloadUpdate": "下载 SnapQR {x}",
+  "restartToUpdate": "重启以更新",
+  "autoUpdate": "自动下载更新"
 }

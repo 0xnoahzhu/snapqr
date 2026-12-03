@@ -1,5 +1,5 @@
 import { app, Menu, nativeImage, Tray, type NativeImage } from 'electron';
-import { pickImageFile, showSettings } from './menus';
+import { pickImageFile, showSettings, updateMenuItem } from './menus';
 import { setTrayBounds, togglePanel } from './panel';
 import { resourcePath } from './paths';
 import { scanFile, scanRegion, scanScreen } from './scan';
@@ -24,6 +24,7 @@ function contextMenu(): Menu {
     { label: t('openImage'), click: () => void pickImageFile() },
     { type: 'separator' },
     { label: t('settingsMenu'), click: () => showSettings() },
+    ...[updateMenuItem()].filter((i) => i !== null),
     { type: 'separator' },
     { label: t('quit'), click: () => app.quit() },
   ]);

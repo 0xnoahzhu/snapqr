@@ -4,6 +4,7 @@ import { useApp, useT } from '../ui/appStore';
 import { AppIcon, Icon, type IconName } from '../ui/Icon';
 import { badgeColors, shortText, timeAgo } from './format';
 import { usePanel } from './store';
+import { UpdateBanner } from './Update';
 
 /** In desktop-window mode the header is the handle that moves the window. */
 export const dragRegion = (desktop: boolean): CSSProperties => (desktop ? ({ WebkitAppRegion: 'drag' } as CSSProperties) : {});
@@ -97,6 +98,7 @@ export function Home() {
   return (
     <>
       <Header />
+      <UpdateBanner />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <Tile icon="region" title={t('snapArea')} keys={app.shortcuts.region} primary onClick={() => void api.invoke('scan:region')} />
         <Tile icon="screen" title={t('fullScreen')} keys={app.shortcuts.screen} onClick={() => void api.invoke('scan:screen')} />

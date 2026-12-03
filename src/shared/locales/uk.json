@@ -156,5 +156,21 @@
   "now": "зараз",
   "mins": "{n} хв",
   "hours": "{n} год",
-  "days": "{n} д"
+  "days": "{n} д",
+  "updates": "Оновлення",
+  "versionX": "Версія {x}",
+  "checkForUpdates": "Перевірити оновлення…",
+  "checkNow": "Перевірити",
+  "checkingUpdates": "Перевірка оновлень…",
+  "upToDate": "У вас остання версія SnapQR.",
+  "updateAvailable": "Доступний SnapQR {x}",
+  "updateDownloading": "Завантаження SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} готовий до встановлення",
+  "updateReadyHint": "Встановиться під час виходу зі SnapQR, або перезапустіть зараз.",
+  "updateFailed": "Не вдалося оновити. Перевірте з’єднання та спробуйте ще раз.",
+  "updatesOff": "Оновлення доступні у випущеній версії застосунку.",
+  "download": "Завантажити",
+  "downloadUpdate": "Завантажити SnapQR {x}",
+  "restartToUpdate": "Перезапустити й оновити",
+  "autoUpdate": "Завантажувати оновлення автоматично"
 }

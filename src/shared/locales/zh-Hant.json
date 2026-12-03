@@ -156,5 +156,21 @@
   "now": "剛剛",
   "mins": "{n} 分鐘前",
   "hours": "{n} 小時前",
-  "days": "{n} 天前"
+  "days": "{n} 天前",
+  "updates": "更新",
+  "versionX": "版本 {x}",
+  "checkForUpdates": "檢查更新…",
+  "checkNow": "立即檢查",
+  "checkingUpdates": "正在檢查更新…",
+  "upToDate": "SnapQR 已是最新版本。",
+  "updateAvailable": "SnapQR {x} 現已推出",
+  "updateDownloading": "正在下載 SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} 已準備就緒",
+  "updateReadyHint": "結束 SnapQR 時會自動安裝，也可以現在重新啟動。",
+  "updateFailed": "更新失敗，請檢查網路後再試一次。",
+  "updatesOff": "正式發布的版本才會自動更新。",
+  "download": "下載",
+  "downloadUpdate": "下載 SnapQR {x}",
+  "restartToUpdate": "重新啟動以更新",
+  "autoUpdate": "自動下載更新"
 }

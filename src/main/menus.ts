@@ -9,6 +9,7 @@ import { keepPanelOpen, panelWindow, sendToPanel, showPanel } from './panel';
 import { scanClipboard, scanFile } from './scan';
 import { systemLanguage, t } from './state';
 import { getSettings, updateSettings } from './store';
+import { checkForUpdates, downloadUpdate, installUpdate, updateState } from './update';
 
 export async function pickImageFile(): Promise<void> {
   const w = panelWindow();
@@ -25,6 +26,32 @@ export function showSettings(): void {
 export function setLaunchAtLogin(on: boolean): void {
   updateSettings({ launchAtLogin: on });
   if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: on });
+}
+
+/** The update entry of the ⋯ and menu bar menus: what to do next with the current update state. */
+export function updateMenuItem(): MenuItemConstructorOptions | null {
+  const u = updateState();
+  switch (u.status) {
+    case 'off':
+      return null;
+    case 'checking':
+      return { label: t('checkingUpdates'), enabled: false };
+    case 'available':
+      return { label: t('downloadUpdate', { x: u.version }), click: () => downloadUpdate() };
+    case 'downloading':
+      return { label: t('updateDownloading', { x: u.version, p: u.percent }), enabled: false };
+    case 'ready':
+      return { label: t('restartToUpdate'), click: () => installUpdate() };
+    default:
+      // Settings shows how the check went.
+      return {
+        label: t('checkForUpdates'),
+        click: () => {
+          showSettings();
+          void checkForUpdates();
+        },
+      };
+  }
 }
 
 /** The ⋯ button in the panel. */
@@ -52,6 +79,7 @@ export function showMoreMenu(win: BrowserWindow, x: number, y: number): void {
     { type: 'separator' },
     { label: t('settingsMenu'), accelerator: 'CommandOrControl+,', registerAccelerator: false, click: () => showSettings() },
     { label: t('about', { x: app.getVersion() }), click: () => app.showAboutPanel() },
+    ...[updateMenuItem()].filter((i) => i !== null),
     { label: t('quit'), accelerator: 'CommandOrControl+Q', registerAccelerator: false, click: () => app.quit() },
   ];
   void keepPanelOpen(() => new Promise<void>((done) => Menu.buildFromTemplate(template).popup({ window: win, x: Math.round(x), y: Math.round(y), callback: () => done() })));

@@ -156,5 +156,21 @@
   "now": "nu",
   "mins": "{n} min",
   "hours": "{n} u",
-  "days": "{n} d"
+  "days": "{n} d",
+  "updates": "Updates",
+  "versionX": "Versie {x}",
+  "checkForUpdates": "Zoek naar updates…",
+  "checkNow": "Nu zoeken",
+  "checkingUpdates": "Zoeken naar updates…",
+  "upToDate": "SnapQR is up-to-date.",
+  "updateAvailable": "SnapQR {x} is beschikbaar",
+  "updateDownloading": "SnapQR {x} downloaden… {p}%",
+  "updateReady": "SnapQR {x} is klaar",
+  "updateReadyHint": "Wordt geïnstalleerd als je SnapQR stopt, of herstart nu.",
+  "updateFailed": "Bijwerken mislukt. Controleer je verbinding en probeer het opnieuw.",
+  "updatesOff": "Updates komen met de uitgebrachte app.",
+  "download": "Download",
+  "downloadUpdate": "Download SnapQR {x}",
+  "restartToUpdate": "Herstart om bij te werken",
+  "autoUpdate": "Updates automatisch downloaden"
 }

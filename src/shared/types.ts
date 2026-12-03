@@ -113,6 +113,8 @@ export interface Settings {
   devicePos?: { x: number; y: number };
   /** The "drag the frame to move" hint was dismissed by moving the device window once. */
   deviceHintSeen: boolean;
+  /** Download new versions in the background (main/updater.ts). */
+  autoUpdate: boolean;
 }
 
 /** What the renderers need to draw: settings plus resolved values. */
@@ -127,7 +129,26 @@ export interface AppState {
   shortcuts: { region: string; screen: string };
   /** Label for the primary open button, e.g. "Chrome" or "iPhone 16 Pro". */
   openLabel: string;
+  update: UpdateState;
 }
+
+/**
+ * SnapQR updating itself from the project's GitHub Releases (main/updater.ts). It checks by itself;
+ * a new version downloads in the background with automatic updates on, or when the user asks, and
+ * installs when SnapQR quits, or at once with "Restart to Update". `off`: this build does not update
+ * itself (development, a build without update info).
+ */
+export type UpdateState =
+  | { status: 'off' }
+  /** Up to date as of `checkedAt`; null before the first check. */
+  | { status: 'idle'; checkedAt: number | null }
+  | { status: 'checking' }
+  /** A new version, not downloaded (automatic updates are off). */
+  | { status: 'available'; version: string }
+  | { status: 'downloading'; version: string; percent: number }
+  /** Downloaded: installs at the next quit, or now with a restart. */
+  | { status: 'ready'; version: string }
+  | { status: 'error'; message: string; checkedAt: number | null };
 
 /** Where everything sits in the device window, in window DIPs. Computed by the main process. */
 export interface DeviceLayout {

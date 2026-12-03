@@ -4,6 +4,7 @@ import { useApp, useT } from '../ui/appStore';
 import { AppIcon, Icon } from '../ui/Icon';
 import { dragRegion, HistoryRow, noDrag } from './Home';
 import { usePanel } from './store';
+import { UpdateSection } from './Update';
 
 export function SubHeader({ title, right }: { title: string; right?: ReactNode }) {
   const t = useT();
@@ -167,6 +168,9 @@ export function SettingsView() {
       )}
       <Section title={t('showAs')}>
         <Seg value={s.mode} onChange={(v) => set({ mode: v })} options={[['menubar', t('modeMenubarShort')], ['desktop', t('modeDesktopShort')]]} />
+      </Section>
+      <Section title={t('updates')}>
+        <UpdateSection />
       </Section>
     </div>
   );

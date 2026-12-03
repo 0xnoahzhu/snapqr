@@ -156,5 +156,21 @@
   "now": "сейчас",
   "mins": "{n} мин",
   "hours": "{n} ч",
-  "days": "{n} д"
+  "days": "{n} д",
+  "updates": "Обновления",
+  "versionX": "Версия {x}",
+  "checkForUpdates": "Проверить обновления…",
+  "checkNow": "Проверить",
+  "checkingUpdates": "Проверка обновлений…",
+  "upToDate": "У вас последняя версия SnapQR.",
+  "updateAvailable": "Доступен SnapQR {x}",
+  "updateDownloading": "Загрузка SnapQR {x}… {p}%",
+  "updateReady": "SnapQR {x} готов к установке",
+  "updateReadyHint": "Установится при выходе из SnapQR, или перезапустите сейчас.",
+  "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+  "updatesOff": "Обновления доступны в выпущенной версии приложения.",
+  "download": "Загрузить",
+  "downloadUpdate": "Загрузить SnapQR {x}",
+  "restartToUpdate": "Перезапустить и обновить",
+  "autoUpdate": "Загружать обновления автоматически"
 }

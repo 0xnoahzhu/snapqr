@@ -13,6 +13,8 @@ interface PanelStore {
   /** Ids of results whose secrets (Wi-Fi password, 2FA key) are shown. */
   revealed: Record<string, boolean>;
   toast: Message | null;
+  /** The update banner put away (status and version), until the update moves on. */
+  hiddenUpdate: string | null;
   go: (view: View) => void;
   showResults: (p: ResultsPayload) => void;
   showOne: (r: ScanResult) => void;
@@ -22,6 +24,7 @@ interface PanelStore {
   flash: (m: Message) => void;
   loadHistory: () => Promise<void>;
   clearHistory: () => Promise<void>;
+  hideUpdate: (key: string) => void;
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
@@ -34,6 +37,7 @@ export const usePanel = create<PanelStore>((set, get) => ({
   history: [],
   revealed: {},
   toast: null,
+  hiddenUpdate: null,
   go: (view) => {
     set({ view });
     if (view === 'home' || view === 'history') void get().loadHistory();
@@ -60,4 +64,5 @@ export const usePanel = create<PanelStore>((set, get) => ({
     await api.invoke('history:clear');
     set({ history: [] });
   },
+  hideUpdate: (hiddenUpdate) => set({ hiddenUpdate }),
 }));
