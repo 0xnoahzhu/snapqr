@@ -92,7 +92,7 @@ button.tool:hover {
   height: 1px;
   margin: 2px 0;
 }
-/* The label: on the side away from the edge, after a short hover. */
+/* The label: on the side away from the edge, after a second's hover. */
 .label {
   position: absolute;
   padding: 4px 9px;
@@ -109,7 +109,7 @@ button.tool:hover {
 }
 .tool:hover .label {
   opacity: 1;
-  transition-delay: 0.25s;
+  transition-delay: 1s;
 }
 .label.top {
   top: calc(100% + 10px);
