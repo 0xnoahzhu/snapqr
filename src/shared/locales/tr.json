@@ -160,5 +160,11 @@
   "download": "İndir",
   "downloadUpdate": "SnapQR {x} sürümünü indir",
   "restartToUpdate": "Güncellemek için yeniden başlat",
-  "autoUpdate": "Güncellemeleri otomatik indir"
+  "autoUpdate": "Güncellemeleri otomatik indir",
+  "scanAllN": "{n} kodun tümünü tara",
+  "scanToolbar": "Tarama araç çubuğu",
+  "edgeTop": "Üst",
+  "edgeBottom": "Alt",
+  "edgeLeft": "Sol",
+  "edgeRight": "Sağ"
 }

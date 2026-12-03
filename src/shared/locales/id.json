@@ -172,5 +172,11 @@
   "download": "Unduh",
   "downloadUpdate": "Unduh SnapQR {x}",
   "restartToUpdate": "Mulai Ulang untuk Memperbarui",
-  "autoUpdate": "Unduh pembaruan secara otomatis"
+  "autoUpdate": "Unduh pembaruan secara otomatis",
+  "scanAllN": "Pindai semua {n} kode",
+  "scanToolbar": "Bilah alat pindai",
+  "edgeTop": "Atas",
+  "edgeBottom": "Bawah",
+  "edgeLeft": "Kiri",
+  "edgeRight": "Kanan"
 }

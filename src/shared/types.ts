@@ -86,12 +86,17 @@ export interface OverlayInit {
   imageUrl: string;
   width: number;
   height: number;
+  /** How far the menu bar and the Dock reach in from each edge of the display. */
+  inset: { top: number; right: number; bottom: number; left: number };
   detections: Detection[] | null;
 }
 
 export type OpenTarget = { type: 'default' } | { type: 'browser'; id: string } | { type: 'device'; id: string };
 
 export type DisplayMode = 'menubar' | 'desktop';
+
+/** The screen edge whose middle the scan toolbar sits at. */
+export type ToolbarEdge = 'top' | 'bottom' | 'left' | 'right';
 export type Appearance = 'system' | 'light' | 'dark';
 export type WindowEffect = 'solid' | 'glass';
 
@@ -115,6 +120,8 @@ export interface Settings {
   deviceHintSeen: boolean;
   /** Download new versions in the background (main/updater.ts). */
   autoUpdate: boolean;
+  /** Where the scan toolbar sits while picking a code. */
+  scanToolbar: ToolbarEdge;
 }
 
 /** What the renderers need to draw: settings plus resolved values. */

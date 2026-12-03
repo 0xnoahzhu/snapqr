@@ -172,5 +172,11 @@
   "download": "Загрузить",
   "downloadUpdate": "Загрузить SnapQR {x}",
   "restartToUpdate": "Перезапустить и обновить",
-  "autoUpdate": "Загружать обновления автоматически"
+  "autoUpdate": "Загружать обновления автоматически",
+  "scanAllN": "Распознать все коды ({n})",
+  "scanToolbar": "Панель сканирования",
+  "edgeTop": "Сверху",
+  "edgeBottom": "Снизу",
+  "edgeLeft": "Слева",
+  "edgeRight": "Справа"
 }

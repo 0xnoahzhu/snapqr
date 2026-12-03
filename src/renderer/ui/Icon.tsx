@@ -3,6 +3,8 @@ import type { CSSProperties, JSX } from 'react';
 
 const PATHS = {
   region: <><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" /><path d="M9 12h6" /></>,
+  pointer: <><path d="M6 4l13 6.5-5.6 1.7-2.4 5.8L6 4z" /></>,
+  spinner: <><path d="M12 3a9 9 0 1 0 9 9" /></>,
   screen: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></>,
   history: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></>,
   more: <><circle cx="5" cy="12" r="1.2" /><circle cx="12" cy="12" r="1.2" /><circle cx="19" cy="12" r="1.2" /></>,

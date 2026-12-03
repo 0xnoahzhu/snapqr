@@ -172,5 +172,11 @@
   "download": "تنزيل",
   "downloadUpdate": "تنزيل SnapQR {x}",
   "restartToUpdate": "إعادة التشغيل للتحديث",
-  "autoUpdate": "تنزيل التحديثات تلقائيًا"
+  "autoUpdate": "تنزيل التحديثات تلقائيًا",
+  "scanAllN": "مسح كل الرموز ({n})",
+  "scanToolbar": "شريط أدوات المسح",
+  "edgeTop": "أعلى",
+  "edgeBottom": "أسفل",
+  "edgeLeft": "يسار",
+  "edgeRight": "يمين"
 }

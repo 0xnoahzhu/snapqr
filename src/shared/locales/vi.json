@@ -172,5 +172,11 @@
   "download": "Tải về",
   "downloadUpdate": "Tải về SnapQR {x}",
   "restartToUpdate": "Khởi động lại để cập nhật",
-  "autoUpdate": "Tự động tải bản cập nhật"
+  "autoUpdate": "Tự động tải bản cập nhật",
+  "scanAllN": "Quét cả {n} mã",
+  "scanToolbar": "Thanh công cụ quét",
+  "edgeTop": "Trên",
+  "edgeBottom": "Dưới",
+  "edgeLeft": "Trái",
+  "edgeRight": "Phải"
 }

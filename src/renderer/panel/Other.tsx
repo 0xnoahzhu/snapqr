@@ -169,6 +169,9 @@ export function SettingsView() {
       <Section title={t('showAs')}>
         <Seg value={s.mode} onChange={(v) => set({ mode: v })} options={[['menubar', t('modeMenubarShort')], ['desktop', t('modeDesktopShort')]]} />
       </Section>
+      <Section title={t('scanToolbar')}>
+        <Seg value={s.scanToolbar} onChange={(v) => set({ scanToolbar: v })} options={[['top', t('edgeTop')], ['bottom', t('edgeBottom')], ['left', t('edgeLeft')], ['right', t('edgeRight')]]} />
+      </Section>
       <Section title={t('updates')}>
         <UpdateSection />
       </Section>

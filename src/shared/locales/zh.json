@@ -172,5 +172,11 @@
   "download": "下载",
   "downloadUpdate": "下载 SnapQR {x}",
   "restartToUpdate": "重启以更新",
-  "autoUpdate": "自动下载更新"
+  "autoUpdate": "自动下载更新",
+  "scanAllN": "全部识别（{n} 个）",
+  "scanToolbar": "扫描工具栏",
+  "edgeTop": "顶部",
+  "edgeBottom": "底部",
+  "edgeLeft": "左侧",
+  "edgeRight": "右侧"
 }

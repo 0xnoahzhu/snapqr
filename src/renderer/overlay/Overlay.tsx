@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { RegionChoice } from '../../shared/ipc';
-import type { Box, Detection } from '../../shared/types';
+import type { Box, Detection, OverlayInit, ToolbarEdge } from '../../shared/types';
 import { api } from '../ui/api';
-import { useAppSync, useT } from '../ui/appStore';
+import { useApp, useAppSync, useT } from '../ui/appStore';
+import { Icon, type IconName } from '../ui/Icon';
 
 const SELECT = '#0a62e0';
 const FOUND = '#19c9a5';
@@ -107,12 +108,55 @@ function draw(ctx: CanvasRenderingContext2D, detections: Detection[] | null, hov
   }
 }
 
+/** Gap between the toolbar and the edge (below the menu bar, above the Dock). */
+const EDGE_GAP = 6;
+
+type Inset = OverlayInit['inset'];
+
+/** Where the toolbar goes: the middle of the chosen edge of the screen's usable area. */
+function toolbarStyle(edge: ToolbarEdge, inset: Inset): CSSProperties {
+  const midX = `calc(${inset.left}px + (100vw - ${inset.left + inset.right}px) / 2)`;
+  const midY = `calc(${inset.top}px + (100vh - ${inset.top + inset.bottom}px) / 2)`;
+  switch (edge) {
+    case 'top':
+      return { top: inset.top + EDGE_GAP, left: midX, transform: 'translateX(-50%)' };
+    case 'bottom':
+      return { bottom: inset.bottom + EDGE_GAP, left: midX, transform: 'translateX(-50%)' };
+    case 'left':
+      return { left: inset.left + EDGE_GAP, top: midY, transform: 'translateY(-50%)' };
+    case 'right':
+      return { right: inset.right + EDGE_GAP, top: midY, transform: 'translateY(-50%)' };
+  }
+}
+
+/** A toolbar item: an icon whose label shows on hover, on the side away from the edge. */
+function Tool({ icon, label, edge, onClick, primary, badge, spin }: { icon: IconName; label: string; edge: ToolbarEdge; onClick?: () => void; primary?: boolean; badge?: number; spin?: boolean }) {
+  const body = (
+    <>
+      <Icon name={icon} size={17} style={spin ? { animation: 'spin 0.9s linear infinite' } : undefined} />
+      {badge !== undefined && <span className="badge">{badge}</span>}
+      <span className={`label ${edge}`}>{label}</span>
+    </>
+  );
+  return onClick ? (
+    <button className={primary ? 'tool primary' : 'tool'} aria-label={label} onClick={onClick}>
+      {body}
+    </button>
+  ) : (
+    <span className="tool info" role="img" aria-label={label}>
+      {body}
+    </span>
+  );
+}
+
 export function Overlay() {
   useAppSync();
   const t = useT();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [image, setImage] = useState('');
   const [displayIndex, setDisplayIndex] = useState(0);
+  const [inset, setInset] = useState<Inset | null>(null);
+  const edge = useApp((s) => s.app?.settings.scanToolbar ?? 'top');
   const [detections, setDetections] = useState<Detection[] | null>(null);
   const [mouse, setMouse] = useState({ x: -1, y: -1 });
   const [sel, setSel] = useState<Box | null>(null);
@@ -125,6 +169,7 @@ export function Overlay() {
     void api.invoke('overlay:init').then((init) => {
       if (!init) return;
       setDisplayIndex(init.displayIndex);
+      setInset(init.inset);
       setImage(init.imageUrl);
       if (init.detections) setDetections(init.detections);
     });
@@ -197,17 +242,20 @@ export function Overlay() {
           <span className="act">{t('clickToScan')}</span>
         </div>
       )}
-      <div className="hint" onMouseDown={(e) => e.stopPropagation()} onMouseUp={(e) => e.stopPropagation()}>
-        <span>{hint}</span>
-        {n > 1 && (
-          <button className="all" onClick={() => choose({ kind: 'all' })}>
-            {t('scanAll')}
-          </button>
-        )}
-        <button className="cancel" onClick={() => choose({ kind: 'cancel' })}>
-          {t('cancel')}
-        </button>
-      </div>
+      {inset && (
+        <div className={edge === 'left' || edge === 'right' ? 'toolbar upright' : 'toolbar'} style={toolbarStyle(edge, inset)} onMouseDown={(e) => e.stopPropagation()} onMouseUp={(e) => e.stopPropagation()}>
+          {detections === null ? (
+            <Tool icon="spinner" label={hint} edge={edge} spin />
+          ) : (
+            <>
+              {n > 1 && <Tool icon="region" label={t('scanAllN', { n })} edge={edge} primary badge={n} onClick={() => choose({ kind: 'all' })} />}
+              <Tool icon="pointer" label={hint} edge={edge} />
+            </>
+          )}
+          <span className="sep" />
+          <Tool icon="close" label={`${t('cancel')} · Esc`} edge={edge} onClick={() => choose({ kind: 'cancel' })} />
+        </div>
+      )}
     </div>
   );
 }

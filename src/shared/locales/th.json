@@ -172,5 +172,11 @@
   "download": "ดาวน์โหลด",
   "downloadUpdate": "ดาวน์โหลด SnapQR {x}",
   "restartToUpdate": "เริ่มใหม่เพื่ออัปเดต",
-  "autoUpdate": "ดาวน์โหลดอัปเดตโดยอัตโนมัติ"
+  "autoUpdate": "ดาวน์โหลดอัปเดตโดยอัตโนมัติ",
+  "scanAllN": "สแกนทั้ง {n} โค้ด",
+  "scanToolbar": "แถบเครื่องมือสแกน",
+  "edgeTop": "บน",
+  "edgeBottom": "ล่าง",
+  "edgeLeft": "ซ้าย",
+  "edgeRight": "ขวา"
 }

@@ -86,11 +86,18 @@ export class RegionSession {
   init(sender: WebContents): OverlayInit | null {
     const o = this.find(sender);
     if (!o) return null;
+    const { bounds, workArea } = o.shot.display;
     return {
       displayIndex: o.shot.index,
       imageUrl: `${CAPTURE_SCHEME}://capture/${o.token}`,
       width: o.shot.display.bounds.width,
       height: o.shot.display.bounds.height,
+      inset: {
+        top: workArea.y - bounds.y,
+        left: workArea.x - bounds.x,
+        bottom: bounds.y + bounds.height - (workArea.y + workArea.height),
+        right: bounds.x + bounds.width - (workArea.x + workArea.width),
+      },
       detections: o.detections,
     };
   }

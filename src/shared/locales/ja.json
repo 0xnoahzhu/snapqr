@@ -172,5 +172,11 @@
   "download": "ダウンロード",
   "downloadUpdate": "SnapQR {x} をダウンロード",
   "restartToUpdate": "再起動してアップデート",
-  "autoUpdate": "アップデートを自動でダウンロード"
+  "autoUpdate": "アップデートを自動でダウンロード",
+  "scanAllN": "{n} 個すべて読み取る",
+  "scanToolbar": "スキャンツールバー",
+  "edgeTop": "上",
+  "edgeBottom": "下",
+  "edgeLeft": "左",
+  "edgeRight": "右"
 }

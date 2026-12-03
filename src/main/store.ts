@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lastOpenTarget: { type: 'default' },
   deviceHintSeen: false,
   autoUpdate: true,
+  scanToolbar: 'top',
 };
 
 function file(name: string): string {
@@ -70,6 +71,7 @@ export function cleanSettings(patch: Record<string, unknown>): Partial<Settings>
   if (isPoint(p.devicePos)) out.devicePos = { x: Math.round(p.devicePos.x), y: Math.round(p.devicePos.y) };
   if (typeof p.deviceHintSeen === 'boolean') out.deviceHintSeen = p.deviceHintSeen;
   if (typeof p.autoUpdate === 'boolean') out.autoUpdate = p.autoUpdate;
+  if (p.scanToolbar === 'top' || p.scanToolbar === 'bottom' || p.scanToolbar === 'left' || p.scanToolbar === 'right') out.scanToolbar = p.scanToolbar;
   return out;
 }
 

@@ -172,5 +172,11 @@
   "download": "Laden",
   "downloadUpdate": "SnapQR {x} laden",
   "restartToUpdate": "Neu starten zum Aktualisieren",
-  "autoUpdate": "Updates automatisch laden"
+  "autoUpdate": "Updates automatisch laden",
+  "scanAllN": "Alle {n} Codes scannen",
+  "scanToolbar": "Scan-Leiste",
+  "edgeTop": "Oben",
+  "edgeBottom": "Unten",
+  "edgeLeft": "Links",
+  "edgeRight": "Rechts"
 }

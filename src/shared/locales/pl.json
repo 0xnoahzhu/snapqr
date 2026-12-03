@@ -172,5 +172,11 @@
   "download": "Pobierz",
   "downloadUpdate": "Pobierz SnapQR {x}",
   "restartToUpdate": "Uruchom ponownie, aby zaktualizować",
-  "autoUpdate": "Pobieraj aktualizacje automatycznie"
+  "autoUpdate": "Pobieraj aktualizacje automatycznie",
+  "scanAllN": "Zeskanuj wszystkie kody ({n})",
+  "scanToolbar": "Pasek skanowania",
+  "edgeTop": "Góra",
+  "edgeBottom": "Dół",
+  "edgeLeft": "Lewo",
+  "edgeRight": "Prawo"
 }

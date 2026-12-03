@@ -172,5 +172,11 @@
   "download": "डाउनलोड करें",
   "downloadUpdate": "SnapQR {x} डाउनलोड करें",
   "restartToUpdate": "अपडेट के लिए रीस्टार्ट करें",
-  "autoUpdate": "अपडेट अपने-आप डाउनलोड करें"
+  "autoUpdate": "अपडेट अपने-आप डाउनलोड करें",
+  "scanAllN": "सभी {n} कोड स्कैन करें",
+  "scanToolbar": "स्कैन टूलबार",
+  "edgeTop": "ऊपर",
+  "edgeBottom": "नीचे",
+  "edgeLeft": "बाएँ",
+  "edgeRight": "दाएँ"
 }
