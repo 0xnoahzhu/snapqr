@@ -1,4 +1,4 @@
-// Builds the three renderer pages (panel, Snap Area overlay, device window) with React.
+// Builds the renderer pages (panel, Snap Area overlay, device window, Settings) with React.
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => ({
         panel: dir('src/renderer/panel/index.html'),
         overlay: dir('src/renderer/overlay/index.html'),
         device: dir('src/renderer/device/index.html'),
+        settings: dir('src/renderer/settings/index.html'),
       },
     },
   },

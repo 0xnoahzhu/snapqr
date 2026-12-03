@@ -117,6 +117,10 @@
   "allDevices": "كل الأجهزة ({n})…",
 
   "settings": "الإعدادات",
+
+  "general": "عام",
+
+  "theme": "السمة",
   "appearance": "المظهر",
   "appSystem": "مثل النظام",
   "appLight": "فاتح",

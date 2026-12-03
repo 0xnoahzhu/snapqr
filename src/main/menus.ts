@@ -1,14 +1,14 @@
 import { app, dialog, Menu, nativeImage, type BrowserWindow, type MenuItemConstructorOptions, type NativeImage } from 'electron';
 import { deviceIconMask } from '../shared/deviceIcon';
 import { DEVICE_GROUPS, DEVICES, getDevice, type Device, type DeviceGroup } from '../shared/devices';
-import { LANGUAGES, languageName, type StringKey } from '../shared/i18n';
+import type { StringKey } from '../shared/i18n';
 import type { OpenTarget } from '../shared/types';
 import { browserIcon, listBrowsers } from './browsers';
 import { openDevicePicker } from './device';
 import { openWith } from './open';
-import { keepPanelOpen, panelWindow, sendToPanel, showPanel } from './panel';
-import { scanClipboard, scanFile } from './scan';
-import { systemLanguage, t } from './state';
+import { keepPanelOpen, panelWindow } from './panel';
+import { scanFile } from './scan';
+import { t } from './state';
 import { getSettings, updateSettings } from './store';
 import { promptForUpdates, updateState } from './update';
 
@@ -17,11 +17,6 @@ export async function pickImageFile(): Promise<void> {
   const opts = { properties: ['openFile' as const], filters: [{ name: t('images'), extensions: ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'heic', 'tiff'] }] };
   const res = await keepPanelOpen(() => (w?.isVisible() ? dialog.showOpenDialog(w, opts) : dialog.showOpenDialog(opts)));
   if (!res.canceled && res.filePaths[0]) await scanFile(res.filePaths[0]);
-}
-
-export function showSettings(): void {
-  sendToPanel('view', 'settings');
-  showPanel();
 }
 
 export function setLaunchAtLogin(on: boolean): void {
@@ -35,28 +30,12 @@ export function updateMenuItem(): MenuItemConstructorOptions | null {
   return { label: t('checkForUpdates'), click: () => void promptForUpdates() };
 }
 
-/** The ⋯ button in the panel. */
+/** The ⋯ button in the panel. Scanning is on the panel itself and settings are in the Settings window. */
 export function showMoreMenu(win: BrowserWindow, x: number, y: number): void {
-  const s = getSettings();
-  const lang = s.language;
   const template: MenuItemConstructorOptions[] = [
-    { label: t('pasteImage'), accelerator: 'CommandOrControl+V', registerAccelerator: false, click: () => void scanClipboard() },
-    { label: t('openImage'), accelerator: 'CommandOrControl+O', registerAccelerator: false, click: () => void pickImageFile() },
-    { type: 'separator' },
-    { label: t('autoCopy'), type: 'checkbox', checked: s.autoCopySingle, click: (i) => updateSettings({ autoCopySingle: i.checked }) },
-    { label: t('launchAtLogin'), type: 'checkbox', checked: s.launchAtLogin, click: (i) => setLaunchAtLogin(i.checked) },
-    {
-      label: t('language'),
-      submenu: [
-        { label: t('langSystem', { x: languageName(systemLanguage()) }), type: 'radio', checked: lang === 'system', click: () => updateSettings({ language: 'system' }) },
-        { type: 'separator' },
-        ...LANGUAGES.map(([code, name]): MenuItemConstructorOptions => ({ label: name, type: 'radio', checked: lang === code, click: () => updateSettings({ language: code }) })),
-      ],
-    },
-    { type: 'separator' },
-    { label: t('settingsMenu'), accelerator: 'CommandOrControl+,', registerAccelerator: false, click: () => showSettings() },
     { label: t('about', { x: app.getVersion() }), click: () => app.showAboutPanel() },
     ...[updateMenuItem()].filter((i) => i !== null),
+    { type: 'separator' },
     { label: t('quit'), accelerator: 'CommandOrControl+Q', registerAccelerator: false, click: () => app.quit() },
   ];
   void keepPanelOpen(() => new Promise<void>((done) => Menu.buildFromTemplate(template).popup({ window: win, x: Math.round(x), y: Math.round(y), callback: () => done() })));

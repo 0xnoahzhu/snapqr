@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Drei Codes in einem Bild gefunden, mit Sicherheitswarnungen zu einem unverschlüsselten HTTP-Link, neben der Einstellungsansicht">
+<img src="../screenshots/panel-light.png" width="720" alt="Drei Codes in einem Bild gefunden, mit Sicherheitswarnungen zu einem unverschlüsselten HTTP-Link, neben dem Einstellungsfenster">
 </picture>
 </p>
 

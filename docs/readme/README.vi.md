@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Ba mã được tìm thấy trong một ảnh, kèm cảnh báo an toàn cho liên kết HTTP không mã hóa, bên cạnh màn hình cài đặt">
+<img src="../screenshots/panel-light.png" width="720" alt="Ba mã được tìm thấy trong một ảnh, kèm cảnh báo an toàn cho liên kết HTTP không mã hóa, bên cạnh cửa sổ cài đặt">
 </picture>
 </p>
 

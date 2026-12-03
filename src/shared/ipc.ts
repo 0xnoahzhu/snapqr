@@ -21,6 +21,7 @@ export interface InvokeMap {
   'panel:resize': [[height: number], void];
   'panel:hide': [[], void];
   'panel:more-menu': [[x: number, y: number], void];
+  'settings:resize': [[height: number], void];
   'open:menu': [[url: string, x: number, y: number], void];
   /** Resolves to the name of what opened it, for the toast. */
   'open:primary': [[url: string], string | undefined];
@@ -45,7 +46,6 @@ export interface EventMap {
   results: ResultsPayload;
   status: StatusPayload;
   busy: boolean;
-  view: 'home' | 'history' | 'settings';
   'overlay:detections': Detection[];
   'device:state': DeviceState;
 }
@@ -55,8 +55,8 @@ export type EventChannel = keyof EventMap;
 
 export const INVOKE_CHANNELS: InvokeChannel[] = [
   'app:state', 'settings:set', 'scan:region', 'scan:screen', 'scan:clipboard', 'scan:pick-file', 'scan:file',
-  'panel:resize', 'panel:hide', 'panel:more-menu', 'open:menu', 'open:primary', 'open:external', 'open:search',
+  'panel:resize', 'panel:hide', 'panel:more-menu', 'settings:resize', 'open:menu', 'open:primary', 'open:external', 'open:search',
   'open:screen-settings', 'copy', 'history:get', 'history:clear', 'overlay:init', 'overlay:choose',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
 ];
-export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'view', 'overlay:detections', 'device:state'];
+export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'results', 'status', 'busy', 'overlay:detections', 'device:state'];

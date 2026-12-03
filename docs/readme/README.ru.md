@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Три кода, найденные на одном изображении, с предупреждениями о незашифрованной HTTP-ссылке, рядом с экраном настроек">
+<img src="../screenshots/panel-light.png" width="720" alt="Три кода, найденные на одном изображении, с предупреждениями о незашифрованной HTTP-ссылке, рядом с окном настроек">
 </picture>
 </p>
 

@@ -107,6 +107,8 @@
   "noBrowsers": "Başka tarayıcı bulunamadı",
   "allDevices": "Tüm aygıtlar ({n})…",
   "settings": "Ayarlar",
+  "general": "Genel",
+  "theme": "Tema",
   "appearance": "Görünüm",
   "appSystem": "Sistemle aynı",
   "appLight": "Açık",

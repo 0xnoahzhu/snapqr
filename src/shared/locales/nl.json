@@ -117,6 +117,10 @@
   "allDevices": "Alle apparaten ({n})…",
 
   "settings": "Instellingen",
+
+  "general": "Algemeen",
+
+  "theme": "Thema",
   "appearance": "Weergave",
   "appSystem": "Zelfde als systeem",
   "appLight": "Licht",

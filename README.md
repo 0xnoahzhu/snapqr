@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/panel-dark.png">
-<img src="docs/screenshots/panel-light.png" width="720" alt="Three codes found in one image, with safety warnings on a plain HTTP link, next to the settings view">
+<img src="docs/screenshots/panel-light.png" width="720" alt="Three codes found in one image, with safety warnings on a plain HTTP link, next to the Settings window">
 </picture>
 </p>
 

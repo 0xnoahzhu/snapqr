@@ -117,6 +117,10 @@
   "allDevices": "Alle Geräte ({n}) …",
 
   "settings": "Einstellungen",
+
+  "general": "Allgemein",
+
+  "theme": "Design",
   "appearance": "Erscheinungsbild",
   "appSystem": "Wie System",
   "appLight": "Hell",

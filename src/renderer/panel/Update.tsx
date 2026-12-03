@@ -1,4 +1,4 @@
-// The update banner on the home view and the Updates section of Settings (main/updater.ts, main/update.ts).
+// The update banner on the home view (main/updater.ts, main/update.ts).
 import type { ReactNode } from 'react';
 import type { UpdateState } from '../../shared/types';
 import { api } from '../ui/api';
@@ -71,24 +71,6 @@ export function UpdateBanner() {
         <button className="icon-btn" style={{ width: 24, height: 24 }} aria-label={t('close')} title={t('close')} onClick={() => hide(key)}>
           <Icon name="close" size={12} />
         </button>
-      )}
-    </div>
-  );
-}
-
-/** Settings › Updates: the version, and automatic downloads. Checking is the menus' Check for Updates…. */
-export function UpdateSection() {
-  const t = useT();
-  const app = useApp((s) => s.app!);
-  const set = useApp((s) => s.setSettings);
-  return (
-    <div className="card" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10, padding: '10px 12px' }}>
-      <span style={{ fontSize: 12.5, fontWeight: 600 }}>{t('versionX', { x: app.version })}</span>
-      {app.update.status !== 'off' && (
-        <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, fontSize: 12 }}>
-          <span>{t('autoUpdate')}</span>
-          <input type="checkbox" className="switch" checked={app.settings.autoUpdate} onChange={(e) => set({ autoUpdate: e.target.checked })} />
-        </label>
       )}
     </div>
   );

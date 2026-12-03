@@ -6,6 +6,7 @@ import { installLockDown } from './lockdown';
 import { CAPTURE_SCHEME, registerCaptureProtocol } from './overlay';
 import { createPanel, showPanel } from './panel';
 import { registerShortcuts } from './shortcuts';
+import { watchSettingsWindow } from './settingsWindow';
 import { watchState } from './state';
 import { getSettings } from './store';
 import { createTray } from './tray';
@@ -24,6 +25,7 @@ if (!app.requestSingleInstanceLock()) {
     if (process.platform === 'darwin') app.dock?.hide();
     app.setAboutPanelOptions({ applicationName: 'SnapQR', applicationVersion: app.getVersion(), copyright: '© Noah Zhu' });
     watchState();
+    watchSettingsWindow();
     registerCaptureProtocol();
     registerIpc();
     createPanel();

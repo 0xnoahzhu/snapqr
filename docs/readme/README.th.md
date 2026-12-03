@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="พบโค้ดสามรายการในรูปภาพเดียว พร้อมคำเตือนด้านความปลอดภัยสำหรับลิงก์ HTTP ที่ไม่เข้ารหัส ข้างมุมมองการตั้งค่า">
+<img src="../screenshots/panel-light.png" width="720" alt="พบโค้ดสามรายการในรูปภาพเดียว พร้อมคำเตือนด้านความปลอดภัยสำหรับลิงก์ HTTP ที่ไม่เข้ารหัส ข้างหน้าต่างการตั้งค่า">
 </picture>
 </p>
 

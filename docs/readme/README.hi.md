@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="एक इमेज में मिले तीन कोड, सादे HTTP लिंक पर सुरक्षा चेतावनी के साथ, बगल में सेटिंग्स व्यू">
+<img src="../screenshots/panel-light.png" width="720" alt="एक इमेज में मिले तीन कोड, सादे HTTP लिंक पर सुरक्षा चेतावनी के साथ, बगल में सेटिंग्स विंडो">
 </picture>
 </p>
 

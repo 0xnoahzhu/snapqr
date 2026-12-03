@@ -8,6 +8,7 @@ import { hidePanel, panelWindow, resizePanel } from './panel';
 import { activeRegionSession, openScreenSettings, scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
 import { appState, isUi } from './state';
 import { cleanSettings, clearHistory, getHistory, updateSettings } from './store';
+import { resizeSettings } from './settingsWindow';
 import { downloadUpdate, installUpdate } from './update';
 
 type Handler<C extends InvokeChannel> = (e: IpcMainInvokeEvent, ...args: InvokeMap[C][0]) => InvokeMap[C][1] | Promise<InvokeMap[C][1]>;
@@ -55,6 +56,9 @@ export function registerIpc(): void {
   handle('history:get', () => getHistory());
   handle('history:clear', (e) => void (fromPanel(e) && clearHistory()));
 
+  // Settings window
+  handle('settings:resize', (e, h) => void (Number.isFinite(h) && resizeSettings(e.sender, h)));
+
   // Snap Area overlay
   handle('overlay:init', (e) => activeRegionSession()?.init(e.sender) ?? null);
   handle('overlay:choose', (e, choice: RegionChoice) => {
@@ -67,7 +71,7 @@ export function registerIpc(): void {
   handle('device:action', (e, action, arg) => deviceWindowFor(e.sender)?.action(action, arg));
   handle('device:passthrough', (e, on) => void deviceWindowFor(e.sender)?.setPassthrough(!!on));
 
-  // Updates (the panel's banner and Settings)
+  // Updates (the panel's banner)
   handle('update:download', (e) => void (fromPanel(e) && downloadUpdate()));
   handle('update:install', (e) => void (fromPanel(e) && installUpdate()));
 }

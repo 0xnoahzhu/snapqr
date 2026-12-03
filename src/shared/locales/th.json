@@ -117,6 +117,10 @@
   "allDevices": "อุปกรณ์ทั้งหมด ({n})…",
 
   "settings": "การตั้งค่า",
+
+  "general": "ทั่วไป",
+
+  "theme": "ธีม",
   "appearance": "ลักษณะที่ปรากฏ",
   "appSystem": "ตามระบบ",
   "appLight": "สว่าง",

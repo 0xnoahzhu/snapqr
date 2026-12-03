@@ -3,6 +3,7 @@ import { getDevice, isDevice, type Device } from '../shared/devices';
 import { deviceView } from '../shared/shell';
 import type { DeviceLayout, DeviceState, Message } from '../shared/types';
 import { copyImage, copyText } from './clipboard';
+import { showInDock } from './dock';
 import { devToolsAllowed } from './lockdown';
 import { openExternalUri } from './open';
 import { pagePath, preloadPath } from './paths';
@@ -367,14 +368,6 @@ class DeviceWindow {
 
 let current: DeviceWindow | null = null;
 
-function updateDock(): void {
-  // SnapQR lives in the menu bar; it shows a Dock icon only while the device window is open,
-  // so the window can be found with ⌘Tab.
-  if (process.platform !== 'darwin') return;
-  if (current) void app.dock?.show();
-  else app.dock?.hide();
-}
-
 function open(url: string, deviceId: string, picker: boolean): void {
   const id = isDevice(deviceId) ? deviceId : getDevice(deviceId).id;
   if (current && !current.win.isDestroyed()) {
@@ -384,9 +377,8 @@ function open(url: string, deviceId: string, picker: boolean): void {
     current = w;
     w.win.on('closed', () => {
       if (current === w) current = null;
-      updateDock();
     });
-    updateDock();
+    showInDock(w.win);
   }
   app.focus({ steal: true });
 }

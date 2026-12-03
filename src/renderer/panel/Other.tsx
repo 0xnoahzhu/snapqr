@@ -4,7 +4,6 @@ import { useApp, useT } from '../ui/appStore';
 import { AppIcon, Icon } from '../ui/Icon';
 import { dragRegion, HistoryRow, noDrag } from './Home';
 import { usePanel } from './store';
-import { UpdateSection } from './Update';
 
 export function SubHeader({ title, right }: { title: string; right?: ReactNode }) {
   const t = useT();
@@ -108,73 +107,5 @@ export function HistoryView() {
         {!history.length && <div style={{ padding: 24, textAlign: 'center', color: 'var(--fg2)' }}>{t('historyEmpty')}</div>}
       </div>
     </>
-  );
-}
-
-function Seg<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
-  return (
-    <div className="seg" role="radiogroup">
-      {options.map(([v, label]) => (
-        <button key={v} role="radio" aria-checked={v === value} className={v === value ? 'on' : ''} onClick={() => onChange(v)}>
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--fg2)' }}>{title}</span>
-      {children}
-    </div>
-  );
-}
-
-export function SettingsView() {
-  const t = useT();
-  const s = useApp((st) => st.app!.settings);
-  const set = useApp((st) => st.setSettings);
-  const levels = t('blurLevels').split('|');
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '2px 4px 6px' }}>
-      <Section title={t('appearance')}>
-        <Seg value={s.appearance} onChange={(v) => set({ appearance: v })} options={[['system', t('appSystem')], ['light', t('appLight')], ['dark', t('appDark')]]} />
-      </Section>
-      <Section title={t('effect')}>
-        <Seg value={s.effect} onChange={(v) => set({ effect: v })} options={[['solid', t('solid')], ['glass', t('glass')]]} />
-      </Section>
-      {s.effect === 'glass' && (
-        <>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-              <span>{t('transparency')}</span>
-              <span className="mono" style={{ color: 'var(--fg2)' }}>
-                {s.glassTransparency}%
-              </span>
-            </span>
-            <input type="range" min={0} max={100} step={5} value={s.glassTransparency} onChange={(e) => set({ glassTransparency: Number(e.target.value) })} />
-          </label>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-              <span>{t('blur')}</span>
-              <span style={{ color: 'var(--fg2)' }}>{levels[s.glassBlur] ?? ''}</span>
-            </span>
-            <input type="range" min={0} max={3} step={1} value={s.glassBlur} onChange={(e) => set({ glassBlur: Number(e.target.value) })} />
-            <span style={{ fontSize: 11, color: 'var(--fg3)' }}>{t('blurHint')}</span>
-          </label>
-        </>
-      )}
-      <Section title={t('showAs')}>
-        <Seg value={s.mode} onChange={(v) => set({ mode: v })} options={[['menubar', t('modeMenubarShort')], ['desktop', t('modeDesktopShort')]]} />
-      </Section>
-      <Section title={t('scanToolbar')}>
-        <Seg value={s.scanToolbar} onChange={(v) => set({ scanToolbar: v })} options={[['top', t('edgeTop')], ['bottom', t('edgeBottom')], ['left', t('edgeLeft')], ['right', t('edgeRight')]]} />
-      </Section>
-      <Section title={t('updates')}>
-        <UpdateSection />
-      </Section>
-    </div>
   );
 }

@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Tiga kode ditemukan dalam satu gambar, dengan peringatan keamanan pada tautan HTTP tanpa enkripsi, di samping tampilan pengaturan">
+<img src="../screenshots/panel-light.png" width="720" alt="Tiga kode ditemukan dalam satu gambar, dengan peringatan keamanan pada tautan HTTP tanpa enkripsi, di samping jendela pengaturan">
 </picture>
 </p>
 

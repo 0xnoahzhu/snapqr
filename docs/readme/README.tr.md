@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Tek bir görselde bulunan üç kod ve şifresiz HTTP bağlantısı için güvenlik uyarıları, yanında ayarlar görünümü">
+<img src="../screenshots/panel-light.png" width="720" alt="Tek bir görselde bulunan üç kod ve şifresiz HTTP bağlantısı için güvenlik uyarıları, yanında ayarlar penceresi">
 </picture>
 </p>
 

@@ -117,6 +117,10 @@
   "allDevices": "All devices ({n})…",
 
   "settings": "Settings",
+
+  "general": "General",
+
+  "theme": "Theme",
   "appearance": "Appearance",
   "appSystem": "Match system",
   "appLight": "Light",

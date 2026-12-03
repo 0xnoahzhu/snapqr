@@ -117,6 +117,10 @@
   "allDevices": "すべてのデバイス（{n}）…",
 
   "settings": "設定",
+
+  "general": "一般",
+
+  "theme": "テーマ",
   "appearance": "外観",
   "appSystem": "システムに合わせる",
   "appLight": "ライト",

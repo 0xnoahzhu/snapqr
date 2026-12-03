@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="이미지 하나에서 찾은 코드 세 개와 암호화되지 않은 HTTP 링크의 안전 경고, 옆에는 설정 화면">
+<img src="../screenshots/panel-light.png" width="720" alt="이미지 하나에서 찾은 코드 세 개와 암호화되지 않은 HTTP 링크의 안전 경고, 옆에는 설정 창">
 </picture>
 </p>
 

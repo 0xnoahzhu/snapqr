@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Drie codes gevonden in één afbeelding, met veiligheidswaarschuwingen bij een onversleutelde HTTP-link, naast de instellingenweergave">
+<img src="../screenshots/panel-light.png" width="720" alt="Drie codes gevonden in één afbeelding, met veiligheidswaarschuwingen bij een onversleutelde HTTP-link, naast het instellingenvenster">
 </picture>
 </p>
 

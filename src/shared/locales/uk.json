@@ -117,6 +117,10 @@
   "allDevices": "Усі пристрої ({n})…",
 
   "settings": "Параметри",
+
+  "general": "Загальні",
+
+  "theme": "Тема",
   "appearance": "Вигляд",
   "appSystem": "Як у системі",
   "appLight": "Світлий",

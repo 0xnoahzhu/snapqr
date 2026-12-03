@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="在一張圖片中找到三個條碼，未加密的 HTTP 連結附有安全警告，旁邊是設定畫面">
+<img src="../screenshots/panel-light.png" width="720" alt="在一張圖片中找到三個條碼，未加密的 HTTP 連結附有安全警告，旁邊是設定視窗">
 </picture>
 </p>
 

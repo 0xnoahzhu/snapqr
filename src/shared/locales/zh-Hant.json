@@ -117,6 +117,10 @@
   "allDevices": "全部裝置（{n}）…",
 
   "settings": "設定",
+
+  "general": "一般",
+
+  "theme": "主題",
   "appearance": "外觀",
   "appSystem": "跟隨系統",
   "appLight": "淺色",

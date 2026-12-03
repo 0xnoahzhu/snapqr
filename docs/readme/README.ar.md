@@ -53,7 +53,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="ثلاثة رموز عُثر عليها في صورة واحدة، مع تحذيرات أمان لرابط HTTP غير مشفّر، بجانب شاشة الإعدادات">
+<img src="../screenshots/panel-light.png" width="720" alt="ثلاثة رموز عُثر عليها في صورة واحدة، مع تحذيرات أمان لرابط HTTP غير مشفّر، بجانب نافذة الإعدادات">
 </picture>
 </p>
 

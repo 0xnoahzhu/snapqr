@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import type { Message, ResultsPayload, ScanResult, StatusPayload } from '../../shared/types';
 import { api } from '../ui/api';
 
-export type View = 'home' | 'busy' | 'results' | 'empty' | 'history' | 'settings' | 'status';
+export type View = 'home' | 'busy' | 'results' | 'empty' | 'history' | 'status';
 
 interface PanelStore {
   view: View;

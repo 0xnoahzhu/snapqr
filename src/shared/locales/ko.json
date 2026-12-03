@@ -117,6 +117,10 @@
   "allDevices": "모든 기기 ({n})…",
 
   "settings": "설정",
+
+  "general": "일반",
+
+  "theme": "테마",
   "appearance": "화면 모드",
   "appSystem": "시스템 설정 따르기",
   "appLight": "라이트",

@@ -117,6 +117,10 @@
   "allDevices": "Semua perangkat ({n})…",
 
   "settings": "Pengaturan",
+
+  "general": "Umum",
+
+  "theme": "Tema",
   "appearance": "Tampilan",
   "appSystem": "Ikuti sistem",
   "appLight": "Terang",
