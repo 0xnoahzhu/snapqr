@@ -117,9 +117,9 @@ export function SettingsWindow() {
             <label className="set-row stacked">
               <span className="name">
                 <span>{t('blur')}</span>
-                <span className="value">{levels[s.glassBlur] ?? ''}</span>
+                <span className="value">{levels[s.blurLevel] ?? ''}</span>
               </span>
-              <input type="range" min={0} max={3} step={1} value={s.glassBlur} onChange={(e) => set({ glassBlur: Number(e.target.value) })} />
+              <input type="range" min={0} max={4} step={1} value={s.blurLevel} onChange={(e) => set({ blurLevel: Number(e.target.value) })} />
               <span className="hint">{t('blurHint')}</span>
             </label>
           </>

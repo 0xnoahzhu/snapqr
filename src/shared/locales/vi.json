@@ -129,8 +129,8 @@
   "glass": "Kính",
   "transparency": "Độ trong suốt",
   "blur": "Làm mờ",
-  "blurLevels": "Nhẹ|Dịu|Vừa|Mạnh",
-  "blurHint": "Kính dùng vật liệu hệ thống của macOS nên làm mờ có 4 mức.",
+  "blurLevels": "Tắt|Nhẹ|Dịu|Vừa|Mạnh",
+  "blurHint": "Khi tắt, không làm mờ nên nội dung phía sau bảng hiện rõ. Các mức khác dùng vật liệu hệ thống của macOS.",
   "modeMenubarShort": "Thanh menu",
   "modeDesktopShort": "Cửa sổ màn hình",
 

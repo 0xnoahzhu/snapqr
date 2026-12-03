@@ -129,8 +129,8 @@
   "glass": "Szkło",
   "transparency": "Przezroczystość",
   "blur": "Rozmycie",
-  "blurLevels": "Subtelne|Delikatne|Średnie|Mocne",
-  "blurHint": "Szkło korzysta z materiałów systemowych macOS, więc rozmycie ma 4 poziomy.",
+  "blurLevels": "Wył.|Subtelne|Delikatne|Średnie|Mocne",
+  "blurHint": "Bez rozmycia to, co jest za panelem, widać wyraźnie. Pozostałe poziomy korzystają z materiałów systemowych macOS.",
   "modeMenubarShort": "Pasek menu",
   "modeDesktopShort": "Okno na biurku",
 

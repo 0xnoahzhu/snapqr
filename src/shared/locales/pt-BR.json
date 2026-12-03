@@ -129,8 +129,8 @@
   "glass": "Vidro",
   "transparency": "Transparência",
   "blur": "Desfoque",
-  "blurLevels": "Sutil|Suave|Médio|Forte",
-  "blurHint": "O vidro usa materiais do sistema macOS, por isso o desfoque tem 4 níveis.",
+  "blurLevels": "Não|Sutil|Suave|Médio|Forte",
+  "blurHint": "Sem desfoque, o que está atrás do painel aparece com nitidez. Os outros níveis usam materiais do sistema macOS.",
   "modeMenubarShort": "Barra de menus",
   "modeDesktopShort": "Janela na mesa",
 

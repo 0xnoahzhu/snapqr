@@ -129,8 +129,8 @@
   "glass": "ガラス",
   "transparency": "透明度",
   "blur": "ぼかし",
-  "blurLevels": "弱|やや弱|中|強",
-  "blurHint": "ガラスは macOS のシステムマテリアルを使うため、ぼかしは 4 段階です。",
+  "blurLevels": "オフ|弱|やや弱|中|強",
+  "blurHint": "オフにするとぼかさず、パネルの後ろがはっきり透けて見えます。ほかの段階は macOS のシステムマテリアルを使います。",
   "modeMenubarShort": "メニューバー",
   "modeDesktopShort": "デスクトップウインドウ",
 

@@ -112,8 +112,8 @@ export interface Settings {
   effect: WindowEffect;
   /** Glass transparency, 0 (opaque tint) to 100 (clear). */
   glassTransparency: number;
-  /** Glass blur level 0..3, mapped to macOS materials. */
-  glassBlur: number;
+  /** Glass blur level: 0 is off (the window is see-through, nothing is blurred), 1..4 are macOS materials. */
+  blurLevel: number;
   language: LangSetting;
   autoCopySingle: boolean;
   launchAtLogin: boolean;

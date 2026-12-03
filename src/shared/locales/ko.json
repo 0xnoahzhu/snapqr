@@ -129,8 +129,8 @@
   "glass": "유리",
   "transparency": "투명도",
   "blur": "흐림",
-  "blurLevels": "약하게|부드럽게|보통|강하게",
-  "blurHint": "유리 효과는 macOS 시스템 재질을 사용하므로 흐림은 4단계입니다.",
+  "blurLevels": "끔|약하게|부드럽게|보통|강하게",
+  "blurHint": "끄면 흐리게 하지 않아 패널 뒤가 선명하게 비쳐 보입니다. 다른 단계는 macOS 시스템 재질을 사용합니다.",
   "modeMenubarShort": "메뉴 막대",
   "modeDesktopShort": "데스크톱 창",
 

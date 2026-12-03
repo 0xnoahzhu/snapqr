@@ -33,6 +33,6 @@ test('every locale has every string with the same placeholders', () => {
     const dict = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Record<string, string>;
     assert.deepEqual(Object.keys(dict), Object.keys(en), f);
     for (const k of Object.keys(en)) assert.equal(holes(dict[k]), holes(en[k]), `${f} ${k}`);
-    assert.equal(dict.blurLevels.split('|').length, 4, `${f} blurLevels`);
+    assert.equal(dict.blurLevels.split('|').length, 5, `${f} blurLevels`);
   }
 });

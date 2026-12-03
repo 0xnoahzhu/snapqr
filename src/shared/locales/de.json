@@ -129,8 +129,8 @@
   "glass": "Glas",
   "transparency": "Transparenz",
   "blur": "Unschärfe",
-  "blurLevels": "Dezent|Weich|Mittel|Stark",
-  "blurHint": "Glas nutzt macOS-Systemmaterialien, daher gibt es 4 Unschärfestufen.",
+  "blurLevels": "Aus|Dezent|Weich|Mittel|Stark",
+  "blurHint": "Ohne Unschärfe bleibt gut sichtbar, was hinter dem Panel liegt. Die anderen Stufen nutzen macOS-Systemmaterialien.",
   "modeMenubarShort": "Menüleiste",
   "modeDesktopShort": "Desktop-Fenster",
 

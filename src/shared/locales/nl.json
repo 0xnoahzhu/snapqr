@@ -129,8 +129,8 @@
   "glass": "Glas",
   "transparency": "Transparantie",
   "blur": "Vervaging",
-  "blurLevels": "Subtiel|Zacht|Gemiddeld|Sterk",
-  "blurHint": "Glas gebruikt systeemmaterialen van macOS, dus vervaging heeft 4 niveaus.",
+  "blurLevels": "Uit|Subtiel|Zacht|Gemiddeld|Sterk",
+  "blurHint": "Zonder vervaging is goed te zien wat achter het paneel ligt. De andere niveaus gebruiken systeemmaterialen van macOS.",
   "modeMenubarShort": "Menubalk",
   "modeDesktopShort": "Bureaubladvenster",
 

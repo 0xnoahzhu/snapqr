@@ -129,8 +129,8 @@
   "glass": "Vetro",
   "transparency": "Trasparenza",
   "blur": "Sfocatura",
-  "blurLevels": "Leggera|Morbida|Media|Forte",
-  "blurHint": "Il vetro usa i materiali di sistema di macOS, quindi la sfocatura ha 4 livelli.",
+  "blurLevels": "No|Leggera|Morbida|Media|Forte",
+  "blurHint": "Senza sfocatura ciò che sta dietro al pannello si vede chiaramente. Gli altri livelli usano i materiali di sistema di macOS.",
   "modeMenubarShort": "Barra dei menu",
   "modeDesktopShort": "Finestra sulla scrivania",
 

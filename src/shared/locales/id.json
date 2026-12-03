@@ -129,8 +129,8 @@
   "glass": "Kaca",
   "transparency": "Transparansi",
   "blur": "Buram",
-  "blurLevels": "Tipis|Lembut|Sedang|Kuat",
-  "blurHint": "Kaca memakai material sistem macOS, jadi buram tersedia dalam 4 tingkat.",
+  "blurLevels": "Mati|Tipis|Lembut|Sedang|Kuat",
+  "blurHint": "Tanpa buram, isi di balik panel terlihat jelas. Tingkat lainnya memakai material sistem macOS.",
   "modeMenubarShort": "Bar menu",
   "modeDesktopShort": "Jendela desktop",
 

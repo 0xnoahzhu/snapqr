@@ -129,8 +129,8 @@
   "glass": "Cristal",
   "transparency": "Transparencia",
   "blur": "Desenfoque",
-  "blurLevels": "Sutil|Suave|Medio|Intenso",
-  "blurHint": "El cristal usa materiales del sistema macOS, por eso el desenfoque tiene 4 niveles.",
+  "blurLevels": "No|Sutil|Suave|Medio|Intenso",
+  "blurHint": "Sin desenfoque, lo que hay detrás del panel se ve con claridad. Los demás niveles usan materiales del sistema macOS.",
   "modeMenubarShort": "Barra de menús",
   "modeDesktopShort": "Ventana de escritorio",
 

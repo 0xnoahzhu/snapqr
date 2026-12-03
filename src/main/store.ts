@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS: Settings = {
   appearance: 'system',
   effect: 'glass',
   glassTransparency: 50,
-  glassBlur: 2,
+  blurLevel: 3,
   language: 'system',
   autoCopySingle: true,
   launchAtLogin: false,
@@ -62,7 +62,9 @@ export function cleanSettings(patch: Record<string, unknown>): Partial<Settings>
   if (p.appearance === 'system' || p.appearance === 'light' || p.appearance === 'dark') out.appearance = p.appearance;
   if (p.effect === 'solid' || p.effect === 'glass') out.effect = p.effect;
   if (typeof p.glassTransparency === 'number' && Number.isFinite(p.glassTransparency)) out.glassTransparency = Math.min(100, Math.max(0, Math.round(p.glassTransparency)));
-  if (typeof p.glassBlur === 'number' && Number.isFinite(p.glassBlur)) out.glassBlur = Math.min(3, Math.max(0, Math.round(p.glassBlur)));
+  if (typeof p.blurLevel === 'number' && Number.isFinite(p.blurLevel)) out.blurLevel = Math.min(4, Math.max(0, Math.round(p.blurLevel)));
+  // Before 0.1.7 the levels were 0..3, all of them blurred; level 0 (off) came later.
+  else if (typeof p.glassBlur === 'number' && Number.isFinite(p.glassBlur)) out.blurLevel = Math.min(4, Math.max(1, Math.round(p.glassBlur) + 1));
   if (p.language === 'system' || isLang(p.language)) out.language = p.language;
   if (typeof p.autoCopySingle === 'boolean') out.autoCopySingle = p.autoCopySingle;
   if (typeof p.launchAtLogin === 'boolean') out.launchAtLogin = p.launchAtLogin;

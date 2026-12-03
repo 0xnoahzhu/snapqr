@@ -129,8 +129,8 @@
   "glass": "Verre",
   "transparency": "Transparence",
   "blur": "Flou",
-  "blurLevels": "Subtil|Doux|Moyen|Fort",
-  "blurHint": "Le verre utilise les matériaux système de macOS, d’où 4 niveaux de flou.",
+  "blurLevels": "Non|Subtil|Doux|Moyen|Fort",
+  "blurHint": "Sans flou, ce qui se trouve derrière le panneau reste bien visible. Les autres niveaux utilisent les matériaux système de macOS.",
   "modeMenubarShort": "Barre des menus",
   "modeDesktopShort": "Fenêtre de bureau",
 

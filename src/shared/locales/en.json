@@ -129,8 +129,8 @@
   "glass": "Glass",
   "transparency": "Transparency",
   "blur": "Blur",
-  "blurLevels": "Subtle|Soft|Medium|Strong",
-  "blurHint": "Glass uses macOS system materials, so blur comes in 4 levels.",
+  "blurLevels": "Off|Subtle|Soft|Medium|Strong",
+  "blurHint": "Off blurs nothing, so what is behind the panel shows through clearly. The other levels use macOS system materials.",
   "modeMenubarShort": "Menu bar",
   "modeDesktopShort": "Desktop window",
 

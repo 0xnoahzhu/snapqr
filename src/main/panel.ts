@@ -8,7 +8,7 @@ import { getSettings, onSettingsChange, updateSettings } from './store';
 export const PANEL_WIDTH = 360;
 const MENUBAR_GAP = 6;
 
-/** Glass blur levels → macOS materials, from the lightest to the strongest frosting. */
+/** Glass blur levels 1..4 → macOS materials, from the lightest to the strongest frosting. Level 0 has none. */
 const MATERIALS = ['popover', 'menu', 'sidebar', 'under-window'] as const;
 
 let win: BrowserWindow | null = null;
@@ -23,7 +23,7 @@ let blurHiddenAt = 0;
 
 function applyEffect(w: BrowserWindow, s: Settings): void {
   if (process.platform !== 'darwin') return;
-  w.setVibrancy(s.effect === 'glass' ? MATERIALS[s.glassBlur] ?? 'menu' : null);
+  w.setVibrancy(s.effect === 'glass' && s.blurLevel > 0 ? MATERIALS[s.blurLevel - 1] ?? 'menu' : null);
 }
 
 function applyMode(w: BrowserWindow, s: Settings): void {
@@ -47,6 +47,8 @@ export function createPanel(): BrowserWindow {
     alwaysOnTop: true,
     roundedCorners: true,
     hasShadow: true,
+    // Transparent, so that with blur off what's behind the panel shows through (with blur on, the material fills it).
+    transparent: true,
     backgroundColor: '#00000000',
     visualEffectState: 'active',
     title: 'SnapQR',
@@ -71,7 +73,7 @@ export function createPanel(): BrowserWindow {
   win.on('closed', () => (win = null));
   onSettingsChange((next, prev) => {
     if (!win) return;
-    if (next.effect !== prev.effect || next.glassBlur !== prev.glassBlur) applyEffect(win, next);
+    if (next.effect !== prev.effect || next.blurLevel !== prev.blurLevel) applyEffect(win, next);
     if (next.mode !== prev.mode) {
       applyMode(win, next);
       if (win.isVisible()) place();

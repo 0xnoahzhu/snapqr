@@ -7,10 +7,14 @@ import { Busy, Empty, HistoryView, Status } from './Other';
 import { Results } from './Results';
 import { usePanel } from './store';
 
-/** Panel tint: Glass lets the macOS material show through; Solid is opaque. */
-function background(effect: 'glass' | 'solid', transparency: number): string {
+/**
+ * Panel tint. Solid is opaque. Glass lays a tint over the macOS material, and at 100% leaves the material alone;
+ * with blur off nothing is blurred, so a little tint always stays to keep the text readable.
+ */
+function background(effect: 'glass' | 'solid', transparency: number, blurLevel: number): string {
   if (effect === 'solid') return 'var(--solid)';
-  const alpha = Math.round((1 - (transparency / 100) * 0.85) * 100) / 100;
+  const t = transparency / 100;
+  const alpha = Math.round((blurLevel > 0 ? 1 - t : 1 - t * 0.8) * 100) / 100;
   return `rgba(var(--glass-rgb), ${alpha})`;
 }
 
@@ -107,7 +111,7 @@ export function App() {
   const style: CSSProperties = {
     // No edge or ring of our own on the outside: macOS rounds the window's corners and draws its border, and its
     // corner radius isn't known here, so a CSS edge would be cut off at the corners.
-    background: dropping ? `${DROP_TINT}, ${background(s.effect, s.glassTransparency)}` : background(s.effect, s.glassTransparency),
+    background: dropping ? `${DROP_TINT}, ${background(s.effect, s.glassTransparency, s.blurLevel)}` : background(s.effect, s.glassTransparency, s.blurLevel),
     minHeight: 60,
     padding: 10,
     display: 'flex',

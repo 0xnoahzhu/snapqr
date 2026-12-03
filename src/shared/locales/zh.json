@@ -129,8 +129,8 @@
   "glass": "玻璃",
   "transparency": "透明度",
   "blur": "模糊",
-  "blurLevels": "轻微|柔和|中等|强",
-  "blurHint": "玻璃效果用的是 macOS 系统材质，模糊分 4 档。",
+  "blurLevels": "关|轻微|柔和|中等|强",
+  "blurHint": "关闭时不做模糊，面板后面的内容清晰可见；其他档位使用 macOS 系统材质。",
   "modeMenubarShort": "菜单栏",
   "modeDesktopShort": "桌面窗口",
 
