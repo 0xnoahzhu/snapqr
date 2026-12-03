@@ -1,7 +1,7 @@
 {
   "name": "snapqr",
   "productName": "SnapQR",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scan QR codes on your screen from the macOS menu bar.",
   "license": "Apache-2.0",
   "author": "Noah Zhu",
