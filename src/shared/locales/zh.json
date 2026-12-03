@@ -82,7 +82,6 @@
   "cancel": "取消",
   "clickToScan": "点击识别这个二维码",
 
-  "showAs": "显示方式",
   "autoCopy": "单个结果自动复制",
   "launchAtLogin": "开机启动",
   "language": "语言",
@@ -111,8 +110,6 @@
   "blur": "模糊",
   "blurLevels": "关|轻微|柔和|中等|强",
   "blurHint": "关闭时面板后面的内容清晰可见，档位越高，磨砂越重。",
-  "modeMenubarShort": "菜单栏",
-  "modeDesktopShort": "桌面窗口",
 
   "devices": "设备",
   "rotate": "横竖屏",
@@ -194,8 +191,7 @@
   "prevMonth": "上个月",
   "nextMonth": "下个月",
   "noScansYet": "还没有识别记录",
-  "noScansHintMenubar": "识别过的二维码会显示在这里。右键点按菜单栏图标即可识别，也可以把图片拖到图标上。",
-  "noScansHintDesktop": "识别过的二维码会显示在这里。右键点按菜单栏图标即可识别，也可以把图片拖到这里。",
+  "noScansHint": "识别过的二维码会显示在这里。右键点按菜单栏图标即可识别，也可以把图片拖到这里。",
   "noMatch": "没有与“{x}”匹配的内容",
   "noCodesInDates": "这段日期内没有二维码",
   "showAllDates": "显示全部日期",

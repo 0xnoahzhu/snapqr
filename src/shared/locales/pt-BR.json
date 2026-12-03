@@ -82,7 +82,6 @@
   "cancel": "Cancelar",
   "clickToScan": "Clique para ler este código",
 
-  "showAs": "Mostrar como",
   "autoCopy": "Copiar automaticamente um resultado único",
   "launchAtLogin": "Abrir ao iniciar sessão",
   "language": "Idioma",
@@ -111,8 +110,6 @@
   "blur": "Desfoque",
   "blurLevels": "Não|Sutil|Suave|Médio|Forte",
   "blurHint": "Desativado mostra com clareza o que está atrás do painel. Cada nível o deixa mais fosco.",
-  "modeMenubarShort": "Barra de menus",
-  "modeDesktopShort": "Janela na mesa",
 
   "devices": "Dispositivos",
   "rotate": "Girar",
@@ -194,8 +191,7 @@
   "prevMonth": "Mês anterior",
   "nextMonth": "Próximo mês",
   "noScansYet": "Nenhuma leitura ainda",
-  "noScansHintMenubar": "Os códigos que você ler aparecem aqui. Clique com o botão direito no ícone da barra de menus para ler, ou solte uma imagem sobre ele.",
-  "noScansHintDesktop": "Os códigos que você ler aparecem aqui. Clique com o botão direito no ícone da barra de menus para ler, ou solte uma imagem aqui.",
+  "noScansHint": "Os códigos que você ler aparecem aqui. Clique com o botão direito no ícone da barra de menus para ler, ou solte uma imagem aqui.",
   "noMatch": "Nada corresponde a “{x}”",
   "noCodesInDates": "Nenhum código nessas datas",
   "showAllDates": "Mostrar todas as datas",

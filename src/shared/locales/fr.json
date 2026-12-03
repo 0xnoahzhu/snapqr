@@ -82,7 +82,6 @@
   "cancel": "Annuler",
   "clickToScan": "Cliquez pour scanner ce code",
 
-  "showAs": "Afficher comme",
   "autoCopy": "Copier automatiquement un résultat unique",
   "launchAtLogin": "Ouvrir à l’ouverture de session",
   "language": "Langue",
@@ -111,8 +110,6 @@
   "blur": "Flou",
   "blurLevels": "Non|Subtil|Doux|Moyen|Fort",
   "blurHint": "Désactivé laisse voir nettement ce qui est derrière le panneau. Chaque niveau le dépolit davantage.",
-  "modeMenubarShort": "Barre des menus",
-  "modeDesktopShort": "Fenêtre de bureau",
 
   "devices": "Appareils",
   "rotate": "Pivoter",
@@ -194,8 +191,7 @@
   "prevMonth": "Mois précédent",
   "nextMonth": "Mois suivant",
   "noScansYet": "Aucun scan pour l’instant",
-  "noScansHintMenubar": "Les codes scannés apparaissent ici. Cliquez avec le bouton droit sur l’icône de la barre des menus pour scanner, ou déposez-y une image.",
-  "noScansHintDesktop": "Les codes scannés apparaissent ici. Cliquez avec le bouton droit sur l’icône de la barre des menus pour scanner, ou déposez une image ici.",
+  "noScansHint": "Les codes scannés apparaissent ici. Cliquez avec le bouton droit sur l’icône de la barre des menus pour scanner, ou déposez une image ici.",
   "noMatch": "Aucun résultat pour « {x} »",
   "noCodesInDates": "Aucun code à ces dates",
   "showAllDates": "Afficher toutes les dates",

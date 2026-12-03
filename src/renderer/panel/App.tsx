@@ -135,7 +135,6 @@ export function App() {
   return (
     <div
       ref={root}
-      className={s.mode === 'desktop' ? 'desktop' : undefined}
       style={style}
       onDragOver={(e) => {
         e.preventDefault();

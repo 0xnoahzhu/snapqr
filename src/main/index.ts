@@ -8,7 +8,7 @@ import { createPanel, sendToPanel, showPanel } from './panel';
 import { registerShortcuts } from './shortcuts';
 import { watchSettingsWindow } from './settingsWindow';
 import { watchState } from './state';
-import { getSettings, onHistoryChange, onSettingsChange, pruneHistory } from './store';
+import { onHistoryChange, onSettingsChange, pruneHistory } from './store';
 import { createTray } from './tray';
 import { startUpdates } from './update';
 
@@ -21,7 +21,7 @@ if (!app.requestSingleInstanceLock()) {
   installLockDown();
 
   void app.whenReady().then(() => {
-    // A menu bar utility: no Dock icon unless the device window is open.
+    // A Dock icon only while one of SnapQR's windows is open (main/dock.ts).
     if (process.platform === 'darwin') app.dock?.hide();
     app.setAboutPanelOptions({ applicationName: 'SnapQR', applicationVersion: app.getVersion(), copyright: '© Noah Zhu' });
     watchState();
@@ -38,8 +38,8 @@ if (!app.requestSingleInstanceLock()) {
     onSettingsChange((next, prev) => {
       if (next.keepDays !== prev.keepDays) pruneHistory();
     });
-    // The desktop window is visible from the start; the menu bar panel waits for a click on the icon.
-    if (getSettings().mode === 'desktop') showPanel();
+    // The window opens at start; closing it leaves SnapQR in the menu bar.
+    showPanel();
     void listBrowsers(); // warm the cache so the open menu appears instantly
     startUpdates();
   });

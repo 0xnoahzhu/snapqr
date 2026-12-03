@@ -82,7 +82,6 @@
   "cancel": "Annuleer",
   "clickToScan": "Klik om deze code te scannen",
 
-  "showAs": "Weergeven als",
   "autoCopy": "Kopieer enkel resultaat automatisch",
   "launchAtLogin": "Open bij inloggen",
   "language": "Taal",
@@ -111,8 +110,6 @@
   "blur": "Vervaging",
   "blurLevels": "Uit|Subtiel|Zacht|Gemiddeld|Sterk",
   "blurHint": "Uit toont duidelijk wat achter het paneel ligt. Elk niveau maakt het matter.",
-  "modeMenubarShort": "Menubalk",
-  "modeDesktopShort": "Bureaubladvenster",
 
   "devices": "Apparaten",
   "rotate": "Draai",
@@ -194,8 +191,7 @@
   "prevMonth": "Vorige maand",
   "nextMonth": "Volgende maand",
   "noScansYet": "Nog geen scans",
-  "noScansHintMenubar": "Codes die je scant verschijnen hier. Klik met de rechtermuisknop op het menubalksymbool om te scannen, of sleep er een afbeelding op.",
-  "noScansHintDesktop": "Codes die je scant verschijnen hier. Klik met de rechtermuisknop op het menubalksymbool om te scannen, of sleep hier een afbeelding naartoe.",
+  "noScansHint": "Codes die je scant verschijnen hier. Klik met de rechtermuisknop op het menubalksymbool om te scannen, of sleep hier een afbeelding naartoe.",
   "noMatch": "Niets komt overeen met ‘{x}’",
   "noCodesInDates": "Geen codes in deze periode",
   "showAllDates": "Toon alle datums",

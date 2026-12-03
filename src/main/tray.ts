@@ -1,6 +1,6 @@
 import { app, Menu, nativeImage, Tray, type NativeImage } from 'electron';
 import { pickImageFile, updateMenuItem } from './menus';
-import { setTrayBounds, togglePanel } from './panel';
+import { togglePanel } from './panel';
 import { openSettings } from './settingsWindow';
 import { resourcePath } from './paths';
 import { scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
@@ -49,22 +49,17 @@ export function createTray(): void {
   tray = new Tray(idle);
   tray.setToolTip('SnapQR');
   tray.setIgnoreDoubleClickEvents(true);
-  // Left click shows or hides the panel (the scanned codes) in both display modes. Right click (or Control-click)
+  // Left click brings the SnapQR window (the scanned codes) to the front, or hides it. Right click (or Control-click)
   // has every action: scanning, About, Settings (the only way to the Settings window), Check for Updates and Quit.
-  tray.on('click', (e, bounds) => {
+  tray.on('click', (e) => {
     if (e.ctrlKey) return tray?.popUpContextMenu(contextMenu());
-    setTrayBounds(bounds);
     togglePanel();
   });
   tray.on('right-click', () => tray?.popUpContextMenu(contextMenu()));
   // Dropping an image onto the menu bar icon scans it.
   tray.on('drop-files', (_e, files) => {
-    if (files[0]) {
-      setTrayBounds(tray!.getBounds());
-      void scanFile(files[0]);
-    }
+    if (files[0]) void scanFile(files[0]);
   });
-  setTrayBounds(tray.getBounds());
 }
 
 /** Shows a check mark in the menu bar for a moment after a result was copied. */

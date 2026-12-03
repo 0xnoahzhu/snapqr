@@ -82,7 +82,6 @@
   "cancel": "Cancel",
   "clickToScan": "Click to scan this code",
 
-  "showAs": "Show as",
   "autoCopy": "Auto-copy a single result",
   "launchAtLogin": "Launch at login",
   "language": "Language",
@@ -111,8 +110,6 @@
   "blur": "Blur",
   "blurLevels": "Off|Subtle|Soft|Medium|Strong",
   "blurHint": "Off shows what is behind the panel clearly. Each level up frosts it more.",
-  "modeMenubarShort": "Menu bar",
-  "modeDesktopShort": "Desktop window",
 
   "devices": "Devices",
   "rotate": "Rotate",
@@ -194,8 +191,7 @@
   "prevMonth": "Previous month",
   "nextMonth": "Next month",
   "noScansYet": "No scans yet",
-  "noScansHintMenubar": "Codes you scan show up here. Right-click the menu bar icon to scan, or drop an image on it.",
-  "noScansHintDesktop": "Codes you scan show up here. Right-click the menu bar icon to scan, or drop an image here.",
+  "noScansHint": "Codes you scan show up here. Right-click the menu bar icon to scan, or drop an image here.",
   "noMatch": "Nothing matches “{x}”",
   "noCodesInDates": "No codes in these dates",
   "showAllDates": "Show all dates",

@@ -5,7 +5,7 @@ import type { StringKey } from '../shared/i18n';
 import type { OpenTarget } from '../shared/types';
 import { browserIcon, listBrowsers } from './browsers';
 import { openWith } from './open';
-import { keepPanelOpen, panelWindow } from './panel';
+import { panelWindow } from './panel';
 import { scanFile } from './scan';
 import { t } from './state';
 import { getSettings, updateSettings } from './store';
@@ -14,7 +14,7 @@ import { promptForUpdates, updateState } from './update';
 export async function pickImageFile(): Promise<void> {
   const w = panelWindow();
   const opts = { properties: ['openFile' as const], filters: [{ name: t('images'), extensions: ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'heic', 'tiff'] }] };
-  const res = await keepPanelOpen(() => (w?.isVisible() ? dialog.showOpenDialog(w, opts) : dialog.showOpenDialog(opts)));
+  const res = await (w?.isVisible() ? dialog.showOpenDialog(w, opts) : dialog.showOpenDialog(opts));
   if (!res.canceled && res.filePaths[0]) await scanFile(res.filePaths[0]);
 }
 
@@ -84,5 +84,5 @@ export async function showOpenMenu(win: BrowserWindow, url: string, x: number, y
     if (!list.length) continue;
     template.push({ label: plain(t(GROUP_LABEL[g])), sublabel: String(list.length), submenu: list.map(deviceItem) });
   }
-  void keepPanelOpen(() => new Promise<void>((done) => Menu.buildFromTemplate(template).popup({ window: win, x: Math.round(x), y: Math.round(y), callback: () => done() })));
+  Menu.buildFromTemplate(template).popup({ window: win, x: Math.round(x), y: Math.round(y) });
 }

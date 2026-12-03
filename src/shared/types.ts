@@ -102,15 +102,12 @@ export interface OverlayInit {
 
 export type OpenTarget = { type: 'default' } | { type: 'browser'; id: string } | { type: 'device'; id: string };
 
-export type DisplayMode = 'menubar' | 'desktop';
-
 /** The screen edge whose middle the scan toolbar sits at. */
 export type ToolbarEdge = 'top' | 'bottom' | 'left' | 'right';
 export type Appearance = 'system' | 'light' | 'dark';
 export type WindowEffect = 'solid' | 'glass';
 
 export interface Settings {
-  mode: DisplayMode;
   appearance: Appearance;
   effect: WindowEffect;
   /** Glass transparency, 0 (opaque tint) to 100 (clear). */
@@ -121,7 +118,7 @@ export interface Settings {
   autoCopySingle: boolean;
   launchAtLogin: boolean;
   lastOpenTarget: OpenTarget;
-  /** Desktop-window mode: top-left corner of the panel. */
+  /** Top-left corner of the SnapQR window, where the user left it. */
   panelPos?: { x: number; y: number };
   /** Top-left corner of the device window. */
   devicePos?: { x: number; y: number };

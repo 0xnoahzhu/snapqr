@@ -35,8 +35,6 @@ export const timeLabel = (lang: string, time: number) => new Date(time).toLocale
 /** The panel closes itself in the menu bar; the desktop window has a close button. */
 export function CloseButton() {
   const t = useT();
-  const desktop = useApp((s) => s.app?.settings.mode === 'desktop');
-  if (!desktop) return null;
   return (
     <button className="icon-btn" aria-label={t('close')} title={t('close')} onClick={() => void api.invoke('panel:hide')}>
       <Icon name="close" size={15} />
@@ -304,7 +302,7 @@ function FirstRun() {
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '0 30px 30px', textAlign: 'center' }}>
       <AppIcon size={44} />
       <span style={{ fontWeight: 600, fontSize: 14 }}>{t('noScansYet')}</span>
-      <span style={{ color: 'var(--fg2)', fontSize: 12.5 }}>{app.settings.mode === 'menubar' ? t('noScansHintMenubar') : t('noScansHintDesktop')}</span>
+      <span style={{ color: 'var(--fg2)', fontSize: 12.5 }}>{t('noScansHint')}</span>
       <button className="pill primary" onClick={() => void api.invoke('scan:region')}>
         <Icon name="region" size={14} />
         {t('snapArea')}

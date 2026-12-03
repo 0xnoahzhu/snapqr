@@ -340,15 +340,15 @@
   font-weight: 600;
 }
 
-/* The desktop window moves by its top bar. */
-.desktop .top,
-.desktop .dhead {
+/* The window moves by its top bar. */
+.top,
+.dhead {
   -webkit-app-region: drag;
 }
-.desktop .top button,
-.desktop .top input,
-.desktop .top .card,
-.desktop .dhead button {
+.top button,
+.top input,
+.top .card,
+.dhead button {
   -webkit-app-region: no-drag;
 }
 

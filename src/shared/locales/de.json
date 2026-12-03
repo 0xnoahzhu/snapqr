@@ -82,7 +82,6 @@
   "cancel": "Abbrechen",
   "clickToScan": "Klicken, um diesen Code zu scannen",
 
-  "showAs": "Anzeigen als",
   "autoCopy": "Einzelnes Ergebnis automatisch kopieren",
   "launchAtLogin": "Beim Anmelden öffnen",
   "language": "Sprache",
@@ -111,8 +110,6 @@
   "blur": "Unschärfe",
   "blurLevels": "Aus|Dezent|Weich|Mittel|Stark",
   "blurHint": "Aus zeigt klar, was hinter dem Fenster liegt. Jede Stufe macht es milchiger.",
-  "modeMenubarShort": "Menüleiste",
-  "modeDesktopShort": "Desktop-Fenster",
 
   "devices": "Geräte",
   "rotate": "Drehen",
@@ -194,8 +191,7 @@
   "prevMonth": "Vorheriger Monat",
   "nextMonth": "Nächster Monat",
   "noScansYet": "Noch keine Scans",
-  "noScansHintMenubar": "Gescannte Codes erscheinen hier. Klicke mit der rechten Maustaste auf das Menüleistensymbol, um zu scannen, oder zieh ein Bild darauf.",
-  "noScansHintDesktop": "Gescannte Codes erscheinen hier. Klicke mit der rechten Maustaste auf das Menüleistensymbol, um zu scannen, oder zieh ein Bild hierher.",
+  "noScansHint": "Gescannte Codes erscheinen hier. Klicke mit der rechten Maustaste auf das Menüleistensymbol, um zu scannen, oder zieh ein Bild hierher.",
   "noMatch": "Keine Treffer für „{x}“",
   "noCodesInDates": "Keine Codes in diesem Zeitraum",
   "showAllDates": "Gesamten Zeitraum anzeigen",

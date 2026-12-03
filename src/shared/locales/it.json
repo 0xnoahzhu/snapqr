@@ -82,7 +82,6 @@
   "cancel": "Annulla",
   "clickToScan": "Fai clic per scansionare questo codice",
 
-  "showAs": "Mostra come",
   "autoCopy": "Copia automaticamente un risultato singolo",
   "launchAtLogin": "Apri al login",
   "language": "Lingua",
@@ -111,8 +110,6 @@
   "blur": "Sfocatura",
   "blurLevels": "No|Leggera|Morbida|Media|Forte",
   "blurHint": "Disattivata mostra chiaramente cosa c’è dietro il pannello. Ogni livello lo rende più smerigliato.",
-  "modeMenubarShort": "Barra dei menu",
-  "modeDesktopShort": "Finestra sulla scrivania",
 
   "devices": "Dispositivi",
   "rotate": "Ruota",
@@ -194,8 +191,7 @@
   "prevMonth": "Mese precedente",
   "nextMonth": "Mese successivo",
   "noScansYet": "Ancora nessuna scansione",
-  "noScansHintMenubar": "I codici che scansioni appaiono qui. Fai clic con il tasto destro sull’icona nella barra dei menu per scansionare, oppure trascinaci sopra un’immagine.",
-  "noScansHintDesktop": "I codici che scansioni appaiono qui. Fai clic con il tasto destro sull’icona nella barra dei menu per scansionare, oppure trascina qui un’immagine.",
+  "noScansHint": "I codici che scansioni appaiono qui. Fai clic con il tasto destro sull’icona nella barra dei menu per scansionare, oppure trascina qui un’immagine.",
   "noMatch": "Nessun risultato per “{x}”",
   "noCodesInDates": "Nessun codice in queste date",
   "showAllDates": "Mostra tutte le date",

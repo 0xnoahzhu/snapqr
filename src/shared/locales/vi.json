@@ -82,7 +82,6 @@
   "cancel": "Hủy",
   "clickToScan": "Bấm để quét mã này",
 
-  "showAs": "Hiển thị dạng",
   "autoCopy": "Tự sao chép khi chỉ có một kết quả",
   "launchAtLogin": "Mở khi đăng nhập",
   "language": "Ngôn ngữ",
@@ -111,8 +110,6 @@
   "blur": "Làm mờ",
   "blurLevels": "Tắt|Nhẹ|Dịu|Vừa|Mạnh",
   "blurHint": "Tắt cho thấy rõ những gì phía sau bảng. Mỗi mức cao hơn làm mờ nhiều hơn.",
-  "modeMenubarShort": "Thanh menu",
-  "modeDesktopShort": "Cửa sổ màn hình",
 
   "devices": "Thiết bị",
   "rotate": "Xoay",
@@ -194,8 +191,7 @@
   "prevMonth": "Tháng trước",
   "nextMonth": "Tháng sau",
   "noScansYet": "Chưa có lần quét nào",
-  "noScansHintMenubar": "Các mã bạn quét sẽ hiện ở đây. Bấm chuột phải vào biểu tượng trên thanh menu để quét, hoặc thả ảnh vào biểu tượng.",
-  "noScansHintDesktop": "Các mã bạn quét sẽ hiện ở đây. Bấm chuột phải vào biểu tượng trên thanh menu để quét, hoặc thả ảnh vào đây.",
+  "noScansHint": "Các mã bạn quét sẽ hiện ở đây. Bấm chuột phải vào biểu tượng trên thanh menu để quét, hoặc thả ảnh vào đây.",
   "noMatch": "Không có kết quả cho “{x}”",
   "noCodesInDates": "Không có mã nào trong những ngày này",
   "showAllDates": "Hiện tất cả ngày",

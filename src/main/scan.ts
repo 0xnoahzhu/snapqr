@@ -6,7 +6,7 @@ import { captureDisplays, screenAccess, type DisplayShot } from './capture';
 import { copyText, readClipboardImage } from './clipboard';
 import { bbox, decodeCrop, decodeImage, dedupe, type RawCode } from './decoder';
 import { RegionSession } from './overlay';
-import { hidePanel, panelWindow, sendToPanel, showPanel } from './panel';
+import { hidePanelForCapture, sendToPanel, showPanel } from './panel';
 import { needsRestart } from './permission';
 import { addHistory, getSettings } from './store';
 import { flashTrayDone } from './tray';
@@ -77,6 +77,15 @@ function deliver(source: ScanSource, results: ScanResult[], empty: Message): voi
 }
 
 /** Hides the panel so it is not in the screenshot, then captures every display. */
+/** The window was open before the capture moved it out of the way. */
+let hiddenForCapture = false;
+
+/** After a capture that found nothing to show (cancelled, too small): the window comes back if it was open. */
+function restorePanel(): void {
+  if (hiddenForCapture) showPanel();
+  hiddenForCapture = false;
+}
+
 async function captureWithoutPanel(): Promise<DisplayShot[] | null> {
   const access = screenAccess();
   if (access === 'denied' || access === 'restricted') {
@@ -88,10 +97,8 @@ async function captureWithoutPanel(): Promise<DisplayShot[] | null> {
     status(RESTART_HELP);
     return null;
   }
-  if (panelWindow()?.isVisible()) {
-    hidePanel();
-    await delay(160);
-  }
+  hiddenForCapture = hidePanelForCapture();
+  if (hiddenForCapture) await delay(160);
   let shots: DisplayShot[];
   try {
     shots = await captureDisplays();
@@ -165,13 +172,13 @@ export function scanRegion(): Promise<void> {
     const choice = await current.result;
     session = null;
 
-    if (choice.kind === 'cancel') return;
+    if (choice.kind === 'cancel') return restorePanel();
     if (choice.kind === 'all') {
       const all = await Promise.all(shots.map(async (s) => (await detected.get(s.index)!).map((code) => ({ code, image: s.image }))));
       return deliver('screen', toResults(all.flat(), 'screen'), { key: 'noCodesScreen' });
     }
     const shot = shots.find((s) => s.index === choice.displayIndex);
-    if (!shot) return;
+    if (!shot) return restorePanel();
     if (choice.kind === 'pick') {
       const code = (await detected.get(shot.index)!)[choice.index];
       return deliver('region', code ? toResults([{ code, image: shot.image }], 'region') : [], { key: 'noCodesRegion' });
@@ -181,7 +188,7 @@ export function scanRegion(): Promise<void> {
     const y = Math.max(0, Math.round(choice.rect.y * shot.scale));
     const width = Math.min(size.width - x, Math.round(choice.rect.w * shot.scale));
     const height = Math.min(size.height - y, Math.round(choice.rect.h * shot.scale));
-    if (width < 4 || height < 4) return;
+    if (width < 4 || height < 4) return restorePanel();
     sendToPanel('busy', true);
     showPanel();
     const crop = shot.image.crop({ x, y, width, height });

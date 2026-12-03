@@ -82,7 +82,6 @@
   "cancel": "Batal",
   "clickToScan": "Klik untuk memindai kode ini",
 
-  "showAs": "Tampilkan sebagai",
   "autoCopy": "Salin otomatis jika hanya satu hasil",
   "launchAtLogin": "Buka saat masuk",
   "language": "Bahasa",
@@ -111,8 +110,6 @@
   "blur": "Buram",
   "blurLevels": "Mati|Tipis|Lembut|Sedang|Kuat",
   "blurHint": "Mati memperlihatkan dengan jelas apa yang ada di balik panel. Tiap tingkat membuatnya makin buram.",
-  "modeMenubarShort": "Bar menu",
-  "modeDesktopShort": "Jendela desktop",
 
   "devices": "Perangkat",
   "rotate": "Putar",
@@ -194,8 +191,7 @@
   "prevMonth": "Bulan sebelumnya",
   "nextMonth": "Bulan berikutnya",
   "noScansYet": "Belum ada pindaian",
-  "noScansHintMenubar": "Kode yang Anda pindai muncul di sini. Klik kanan ikon bar menu untuk memindai, atau letakkan gambar di atasnya.",
-  "noScansHintDesktop": "Kode yang Anda pindai muncul di sini. Klik kanan ikon bar menu untuk memindai, atau letakkan gambar di sini.",
+  "noScansHint": "Kode yang Anda pindai muncul di sini. Klik kanan ikon bar menu untuk memindai, atau letakkan gambar di sini.",
   "noMatch": "Tidak ada yang cocok dengan “{x}”",
   "noCodesInDates": "Tidak ada kode di tanggal ini",
   "showAllDates": "Tampilkan semua tanggal",

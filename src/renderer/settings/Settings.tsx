@@ -152,9 +152,6 @@ export function SettingsWindow() {
         </Row>
         <Switch name={t('launchAtLogin')} checked={s.launchAtLogin} onChange={(on) => set({ launchAtLogin: on })} />
         <Switch name={t('autoCopy')} checked={s.autoCopySingle} onChange={(on) => set({ autoCopySingle: on })} />
-        <Row name={t('showAs')}>
-          <Seg label={t('showAs')} value={s.mode} onChange={(v) => set({ mode: v })} options={[['menubar', t('modeMenubarShort')], ['desktop', t('modeDesktopShort')]]} />
-        </Row>
         <Row name={t('scanToolbar')}>
           <Seg
             label={t('scanToolbar')}

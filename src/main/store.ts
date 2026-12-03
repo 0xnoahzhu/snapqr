@@ -12,7 +12,6 @@ const HISTORY_LIMIT = 10000;
 const DAY = 86_400_000;
 
 export const DEFAULT_SETTINGS: Settings = {
-  mode: 'menubar',
   appearance: 'system',
   effect: 'glass',
   glassTransparency: 50,
@@ -64,7 +63,6 @@ function isTarget(t: unknown): t is OpenTarget {
 export function cleanSettings(patch: Record<string, unknown>): Partial<Settings> {
   const out: Partial<Settings> = {};
   const p = patch;
-  if (p.mode === 'menubar' || p.mode === 'desktop') out.mode = p.mode;
   if (p.appearance === 'system' || p.appearance === 'light' || p.appearance === 'dark') out.appearance = p.appearance;
   if (p.effect === 'solid' || p.effect === 'glass') out.effect = p.effect;
   if (typeof p.glassTransparency === 'number' && Number.isFinite(p.glassTransparency)) out.glassTransparency = Math.min(100, Math.max(0, Math.round(p.glassTransparency)));
