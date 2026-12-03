@@ -58,9 +58,8 @@ export function Grip({ color = 'currentColor' }: { color?: string }) {
   );
 }
 
-/** The SnapQR app icon ("Snap Frame": viewfinder corners around a QR code, crossed by a scan line). */
+/** The SnapQR app icon ("Q Finder" on the teal-to-blue tile). */
 export function AppIcon({ size = 20 }: { size?: number }) {
-  const corners = ['M20 36V27a7 7 0 0 1 7-7h9', 'M64 20h9a7 7 0 0 1 7 7v9', 'M80 64v9a7 7 0 0 1-7 7h-9', 'M36 80h-9a7 7 0 0 1-7-7v-9'];
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" style={{ display: 'block', flex: 'none', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.25))' }}>
       <defs>
@@ -68,26 +67,11 @@ export function AppIcon({ size = 20 }: { size?: number }) {
           <stop offset="0" stopColor="#19c9a5" />
           <stop offset="1" stopColor="#0a62e0" />
         </linearGradient>
-        <linearGradient id="snapqr-glow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0.4" />
-        </linearGradient>
       </defs>
       <rect width="100" height="100" rx="22.5" fill="url(#snapqr-tile)" />
-      {corners.map((d) => (
-        <path key={d} d={d} fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
-      ))}
-      {[[34.5, 34.5], [54.5, 34.5], [34.5, 54.5]].map(([x, y]) => (
-        <g key={`${x}-${y}`} fill="#fff">
-          <rect x={x} y={y} width="11" height="11" rx="3.08" fill="none" stroke="#fff" strokeWidth="3" />
-          <rect x={x + 3.26} y={y + 3.26} width="4.48" height="4.48" rx="1.12" />
-        </g>
-      ))}
-      {[[54, 54], [62, 54], [58, 62], [54, 62]].map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width="5" height="5" rx="1.2" fill="#fff" />
-      ))}
-      <rect x="12" y="38" width="76" height="11" fill="url(#snapqr-glow)" />
-      <rect x="12" y="48" width="76" height="3.5" rx="1.75" fill="#fff" />
+      <rect x="20.5" y="20.5" width="51" height="51" rx="15" fill="none" stroke="#fff" strokeWidth="9" />
+      <rect x="35.5" y="35.5" width="21" height="21" rx="6" fill="#fff" />
+      <rect x="60" y="60" width="24" height="24" rx="7.5" fill="#fff" stroke="url(#snapqr-tile)" strokeWidth="5" paintOrder="stroke" />
     </svg>
   );
 }

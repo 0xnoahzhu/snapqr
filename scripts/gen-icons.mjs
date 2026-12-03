@@ -55,53 +55,22 @@ const segment = (x1, y1, x2, y2, r, color) => ({
   color,
 });
 
-/** Within half-width w of a rounded corner bracket: an arc of radius R centred on (ax, ay) that bends
- * towards (sx, sy), with straight arms of length L running back from both of its ends. */
-const bracket = (ax, ay, sx, sy, R, L, w, color) => ({
-  test: (px, py) => {
-    const dx = px - ax, dy = py - ay;
-    if (dx * sx >= 0 && dy * sy >= 0 && Math.abs(Math.hypot(dx, dy) - R) <= w) return true;
-    const ex = ax + sx * R, ey = ay + sy * R; // the bracket's outer edges
-    const along = (v, from, dir) => (v - from) * -dir >= 0 && (v - from) * -dir <= L;
-    return (Math.abs(px - ex) <= w && along(py, ay, sy)) || (Math.abs(py - ey) <= w && along(px, ax, sx)) ||
-      (px - ex) ** 2 + (py - (ay - sy * L)) ** 2 <= w * w || (px - (ax - sx * L)) ** 2 + (py - ey) ** 2 <= w * w;
-  },
-  color,
-});
-const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-
 /**
- * The SnapQR mark ("Snap Frame"): a viewfinder's four corners around a small QR code, crossed by a scan line.
- * ink (and scan, which defaults to it) is a colour [r, g, b, a] or a function of the point that returns one.
+ * The SnapQR mark ("Q Finder"): a QR finder pattern whose bottom-right module is the tail of a Q.
  * Coordinates are on a 0..100 grid mapped onto the box (gx, gy, gs).
  */
-function glyph(gx, gy, gs, ink, scan = ink) {
+function glyph(gx, gy, gs, color, gap = 2.5) {
   const u = (v) => (v / 100) * gs;
   const box = (x, y, w, h, r) => [gx + u(x), gy + u(y), u(w), u(h), u(r)];
-  const shapes = CORNERS.map(([sx, sy]) => bracket(gx + u(50 + sx * 23), gy + u(50 + sy * 23), sx, sy, u(7), u(9), u(3), ink));
-  // Three finder patterns: a 3-wide ring around a solid centre.
-  for (const [x, y] of [[34.5, 34.5], [54.5, 34.5], [34.5, 54.5]]) {
-    const outer = box(x - 1.5, y - 1.5, 14, 14, 4.58);
-    const inner = box(x + 1.5, y + 1.5, 8, 8, 1.58);
-    shapes.push({ test: (px, py) => inRound(px, py, ...outer) && !inRound(px, py, ...inner), color: ink });
-    shapes.push(rect(...box(x + 3.26, y + 3.26, 4.48, 4.48, 1.12), ink));
-  }
-  for (const [x, y] of [[54, 54], [62, 54], [58, 62], [54, 62]]) shapes.push(rect(...box(x, y, 5, 5, 1.2), ink));
-  // The scan line, with a glow fading in above it.
-  const [gy0, gh] = [gy + u(38), u(11)];
-  const paint = (px, py) => (typeof scan === 'function' ? scan(px, py) : scan);
-  shapes.push(rect(...box(12, 38, 76, 11, 0), (px, py) => [...paint(px, py).slice(0, 3), 0.4 * clamp((py - gy0) / gh)]));
-  shapes.push(rect(...box(12, 48, 76, 3.5, 1.75), scan));
-  return shapes;
-}
-
-/** The menu bar version, drawn on Apple's 24-point template grid: corners, four modules and the scan line. */
-function templateGlyph(color) {
-  const g = (v) => v / 24;
-  const shapes = CORNERS.map(([sx, sy]) => bracket(g(12 + sx * 6.5), g(12 + sy * 6.5), sx, sy, g(2.5), g(2.5), g(1), color));
-  for (const [x, y] of [[7, 7], [13, 7], [7, 13], [13.5, 13.5]]) shapes.push(rect(g(x), g(y), g(4), g(4), g(1), color));
-  shapes.push(rect(g(2), g(11.2), g(20), g(1.6), g(0.8), color));
-  return shapes;
+  const tail = box(60, 60, 24, 24, 7.5);
+  const cut = box(60 - gap, 60 - gap, 24 + 2 * gap, 24 + 2 * gap, 7.5 + gap);
+  const outer = box(16, 16, 60, 60, 19.5);
+  const inner = box(25, 25, 42, 42, 10.5);
+  return [
+    { test: (px, py) => inRound(px, py, ...outer) && !inRound(px, py, ...inner) && !inRound(px, py, ...cut), color },
+    rect(...box(35.5, 35.5, 21, 21, 6), color),
+    rect(...tail, color),
+  ];
 }
 
 function render(size, shapes, ss = 4) {
@@ -163,8 +132,8 @@ const darkTile = (_px, py) => [...mix([34, 37, 44], [18, 20, 24], clamp((py - B0
 const darkIcon = [rect(B0, B0, BS, BS, 185 / 1024, darkTile), ...glyph(B0, B0, BS, diagonal(B0 + BS * 0.16, B0 + BS * 0.16, BS * 0.68, [47, 224, 181], [61, 139, 255]))];
 save('build/icon-dark.png', 1024, darkIcon, 3);
 
-// macOS menu bar template icons (black + alpha; the system tints them).
-const tpl = templateGlyph(BLACK);
+// macOS menu bar template icons (black + alpha; the system tints them). Slightly heavier gap so it reads at 16px.
+const tpl = glyph(-0.04, -0.04, 1.08, BLACK, 5);
 save('resources/trayTemplate.png', 16, tpl, 8);
 save('resources/trayTemplate@2x.png', 32, tpl, 8);
 // Shown for a moment after a result was copied.
