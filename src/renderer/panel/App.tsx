@@ -14,6 +14,9 @@ function background(effect: 'glass' | 'solid', transparency: number): string {
   return `rgba(var(--glass-rgb), ${alpha})`;
 }
 
+/** Laid over the panel while a file is dragged over it. */
+const DROP_TINT = 'linear-gradient(color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent) 14%, transparent))';
+
 export function App() {
   const app = useAppSync();
   const t = useT();
@@ -62,6 +65,37 @@ export function App() {
     return () => removeEventListener('keydown', onKey);
   }, []);
 
+  // When the window becomes active, Chromium can hand focus to the first control as if it had been tabbed to, which
+  // draws a focus ring on the History button. Nothing looks focused until the user moves focus with Tab; a control
+  // focused by a click or by the window opening is let go again (text fields keep their focus).
+  useEffect(() => {
+    let keyboard = false;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') keyboard = true;
+    };
+    const onPointer = () => (keyboard = false);
+    // After the event, so a click still lands on the control first.
+    const letGo = () =>
+      setTimeout(() => {
+        const el = document.activeElement;
+        if (!keyboard && el instanceof HTMLElement && el !== document.body && el.tagName !== 'INPUT') el.blur();
+      });
+    const onWindowFocus = () => {
+      keyboard = false;
+      letGo();
+    };
+    addEventListener('keydown', onKey, true);
+    addEventListener('pointerdown', onPointer, true);
+    addEventListener('focus', onWindowFocus);
+    document.addEventListener('focusin', letGo);
+    return () => {
+      removeEventListener('keydown', onKey, true);
+      removeEventListener('pointerdown', onPointer, true);
+      removeEventListener('focus', onWindowFocus);
+      document.removeEventListener('focusin', letGo);
+    };
+  }, []);
+
   if (!app) return <div ref={root} />;
   const s = app.settings;
 
@@ -73,8 +107,9 @@ export function App() {
   };
 
   const style: CSSProperties = {
-    background: background(s.effect, s.glassTransparency),
-    boxShadow: dropping ? 'inset 0 0 0 2px var(--accent)' : 'var(--edge)',
+    // No edge or ring of our own on the outside: macOS rounds the window's corners and draws its border, and its
+    // corner radius isn't known here, so a CSS edge would be cut off at the corners.
+    background: dropping ? `${DROP_TINT}, ${background(s.effect, s.glassTransparency)}` : background(s.effect, s.glassTransparency),
     minHeight: 60,
     padding: 10,
     display: 'flex',
