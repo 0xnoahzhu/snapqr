@@ -69,7 +69,3 @@
 
 - macOS 13 of nieuwer, Apple silicon of Intel.
 - Toestemming voor schermopname. Toegang geven voegt SnapQR toe aan de lijst in Systeeminstellingen, en een kleine gids ernaast laat zien waar je het inschakelt.
-
-## Licentie
-
-[Apache License 2.0](../../LICENSE)

@@ -3,7 +3,7 @@
   "productName": "SnapQR",
   "version": "0.1.5",
   "description": "Scan QR codes on your screen from the macOS menu bar.",
-  "license": "Apache-2.0",
+  "license": "UNLICENSED",
   "author": "Noah Zhu",
   "main": "dist/main/index.js",
   "private": true,

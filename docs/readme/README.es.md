@@ -69,7 +69,3 @@
 
 - macOS 13 o posterior, Apple silicon o Intel.
 - Permiso de Grabación de pantalla. Dar acceso añade SnapQR a la lista de Ajustes del Sistema, y una pequeña guía a su lado muestra dónde activarlo.
-
-## Licencia
-
-[Apache License 2.0](../../LICENSE)

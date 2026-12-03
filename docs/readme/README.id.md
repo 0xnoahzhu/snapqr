@@ -69,7 +69,3 @@
 
 - macOS 13 atau lebih baru, Apple silicon atau Intel.
 - Izin Perekaman Layar. Beri akses menambahkan SnapQR ke daftar di Pengaturan Sistem, dan panduan kecil di sebelahnya menunjukkan tempat untuk menyalakannya.
-
-## Lisensi
-
-[Apache License 2.0](../../LICENSE)

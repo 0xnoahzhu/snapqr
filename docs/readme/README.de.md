@@ -69,7 +69,3 @@
 
 - macOS 13 oder neuer, Apple silicon oder Intel.
 - Berechtigung „Bildschirmaufnahme“. „Zugriff erlauben“ fügt SnapQR der Liste in den Systemeinstellungen hinzu, und eine kleine Anleitung daneben zeigt, wo du es einschaltest.
-
-## Lizenz
-
-[Apache License 2.0](../../LICENSE)

@@ -69,7 +69,3 @@
 
 - macOS 13 o versioni successive, Apple silicon o Intel.
 - Autorizzazione Registrazione schermo. Consenti l’accesso aggiunge SnapQR all’elenco in Impostazioni di Sistema e una piccola guida accanto mostra dove attivarlo.
-
-## Licenza
-
-[Apache License 2.0](../../LICENSE)

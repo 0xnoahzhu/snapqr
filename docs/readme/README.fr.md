@@ -69,7 +69,3 @@
 
 - macOS 13 ou version ultérieure, Apple silicon ou Intel.
 - Autorisation Enregistrement de l’écran. Autoriser l’accès ajoute SnapQR à la liste des Réglages Système, et un petit guide à côté montre où l’activer.
-
-## Licence
-
-[Apache License 2.0](../../LICENSE)

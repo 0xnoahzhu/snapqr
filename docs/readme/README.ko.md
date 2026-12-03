@@ -69,7 +69,3 @@
 
 - macOS 13 이상, Apple silicon 또는 Intel.
 - 화면 기록 권한. '접근 허용'을 누르면 SnapQR이 시스템 설정 목록에 추가되고, 옆에 뜨는 작은 안내 창이 어디서 켜는지 보여 줍니다.
-
-## 라이선스
-
-[Apache License 2.0](../../LICENSE)

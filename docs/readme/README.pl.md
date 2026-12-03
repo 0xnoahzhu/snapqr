@@ -69,7 +69,3 @@
 
 - macOS 13 lub nowszy, Apple silicon lub Intel.
 - Uprawnienie Nagrywanie ekranu. Przycisk Udziel dostępu dodaje SnapQR do listy w Ustawieniach systemowych, a mały przewodnik obok pokazuje, gdzie je włączyć.
-
-## Licencja
-
-[Apache License 2.0](../../LICENSE)

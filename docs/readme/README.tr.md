@@ -69,7 +69,3 @@
 
 - macOS 13 veya üzeri, Apple silicon ya da Intel.
 - Ekran Kaydı izni. Erişim ver, SnapQR’ı Sistem Ayarları’ndaki listeye ekler; yanındaki küçük rehber onu nerede açacağınızı gösterir.
-
-## Lisans
-
-[Apache License 2.0](../../LICENSE)

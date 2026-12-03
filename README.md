@@ -69,7 +69,3 @@
 
 - macOS 13 or later, Apple silicon or Intel.
 - Screen Recording permission. Grant Access adds SnapQR to the list in System Settings, and a small guide next to it shows where to switch it on.
-
-## License
-
-[Apache License 2.0](LICENSE)

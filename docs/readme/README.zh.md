@@ -69,7 +69,3 @@
 
 - macOS 13 或更高版本，Apple silicon 或 Intel。
 - “屏幕录制”权限。点按“授予权限”会把 SnapQR 加入系统设置中的列表，旁边的小引导窗口会告诉你在哪里打开它。
-
-## 许可证
-
-[Apache License 2.0](../../LICENSE)

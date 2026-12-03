@@ -69,7 +69,3 @@
 
 - macOS 13 trở lên, Apple silicon hoặc Intel.
 - Quyền Ghi màn hình. Cấp quyền sẽ thêm SnapQR vào danh sách trong Cài đặt hệ thống, và một hướng dẫn nhỏ bên cạnh chỉ chỗ để bật nó.
-
-## Giấy phép
-
-[Apache License 2.0](../../LICENSE)
