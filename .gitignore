@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # SnapQR build output
 release/
+
+# macOS
+.DS_Store
