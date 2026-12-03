@@ -154,7 +154,6 @@ export type UpdateState =
 export interface DeviceLayout {
   view: DeviceView;
   device: { x: number; y: number };
-  chip: { x: number; y: number };
   toolbar: { x: number; y: number };
   picker: { x: number; y: number; maxH: number };
   hint: { x: number; y: number };

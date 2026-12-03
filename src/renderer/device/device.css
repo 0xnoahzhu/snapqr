@@ -9,17 +9,6 @@ body,
   color: var(--fg);
   box-shadow: var(--pop-shadow), var(--edge);
 }
-.chip {
-  position: absolute;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  white-space: nowrap;
-}
 .toolbar {
   position: absolute;
   width: 40px;

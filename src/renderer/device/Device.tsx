@@ -69,7 +69,8 @@ export function DeviceUi() {
   useAppSync();
   const t = useT();
   const [state, setState] = useState<DeviceState | null>(null);
-  const [toast, setToast] = useState<Message | null>(null);
+  /** The button whose action just finished, shown with a check for a moment, and what it did. */
+  const [done, setDone] = useState<{ action: DeviceAction; message: Message } | null>(null);
   const pass = useRef(false);
 
   useEffect(() => {
@@ -92,16 +93,28 @@ export function DeviceUi() {
   const run = async (action: DeviceAction) => {
     const m = await act(action);
     if (m) {
-      setToast(m);
-      setTimeout(() => setToast((cur) => (cur === m ? null : cur)), 1500);
+      const next = { action, message: m };
+      setDone(next);
+      setTimeout(() => setDone((cur) => (cur === next ? null : cur)), 1500);
     }
   };
-  const tool = (icon: IconName, label: string, action: DeviceAction, enabled = true) => (
-    <button className="tb" aria-label={label} title={label} disabled={!enabled} onClick={() => void run(action)} style={noDrag}>
-      <Icon name={icon} size={16} />
-    </button>
-  );
+  const tool = (icon: IconName, label: string, action: DeviceAction, enabled = true) => {
+    const ok = done?.action === action;
+    return (
+      <button className="tb" aria-label={label} title={ok ? t(done.message.key, done.message.params) : label} disabled={!enabled} onClick={() => void run(action)} style={noDrag}>
+        {ok ? (
+          <span style={{ color: 'var(--ok)', display: 'flex' }}>
+            <Icon name="check" size={16} />
+          </span>
+        ) : (
+          <Icon name={icon} size={16} />
+        )}
+      </button>
+    );
+  };
   const orient = state.spanned ? ` · ${t('unfolded')}` : state.landscape ? ` · ${t('landscape')}` : '';
+  /** The device button's tooltip: which device this is, its viewport and how it is turned. */
+  const current = `${dev.name} · ${v.spec}${orient}`;
 
   return (
     <div
@@ -150,32 +163,12 @@ export function DeviceUi() {
         ))}
       </div>
 
-      {/* Device chip; a toast takes its place for a moment (the page covers the screen area). */}
-      {toast ? (
-        <span className="toast" style={{ position: 'absolute', left: L.chip.x, top: L.chip.y }}>
-          <span style={{ color: '#5ff0c8', display: 'flex' }}>
-            <Icon name="check" size={14} />
-          </span>
-          {t(toast.key, toast.params)}
-        </span>
-      ) : (
-      <button className="chip floating" title={v.spec} style={{ left: L.chip.x, top: L.chip.y, ...noDrag }} onClick={() => void act('picker')}>
-        <Icon name="devices" size={14} />
-        <b>{dev.name}</b>
-        <span style={{ color: 'var(--fg2)' }}>
-          {v.viewport}
-          {orient}
-        </span>
-        <Icon name="caret" size={12} />
-      </button>
-      )}
-
       {/* Toolbar */}
       <div className="toolbar floating" style={{ left: L.toolbar.x, top: L.toolbar.y }}>
         <div title={t('dragToMove')} style={{ width: 32, height: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--fg3)', ...drag }}>
           <Grip />
         </div>
-        <button className="tb" aria-label={t('devices')} title={t('devices')} onClick={() => void act('picker')} style={noDrag}>
+        <button className="tb" aria-label={`${t('devices')}: ${current}`} title={current} onClick={() => void act('picker')} style={noDrag}>
           <Icon name="devices" size={16} />
         </button>
         {tool('rotate', t('rotate'), 'rotate', v.canRotate)}
@@ -199,6 +192,11 @@ export function DeviceUi() {
       )}
 
       {state.pickerOpen && <Picker state={state} />}
+
+      {/* What the last action did, for screen readers: the check on its button says it to everyone else. */}
+      <span role="status" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>
+        {done ? t(done.message.key, done.message.params) : ''}
+      </span>
     </div>
   );
 }

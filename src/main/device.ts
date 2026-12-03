@@ -9,9 +9,8 @@ import { pagePath, preloadPath } from './paths';
 import { registerUi } from './state';
 import { getSettings, updateSettings } from './store';
 
-// Window layout (DIP). The window is transparent: only the shell, chip, toolbar and popovers are visible.
+// Window layout (DIP). The window is transparent: only the shell, toolbar and popovers are visible.
 const PAD = 26; // room for the shell's shadow
-const CHIP_H = 28; // device chip on top of the frame
 const TB_W = 40; // toolbar width
 const TB_H = 336; // toolbar height
 const GAP = 12;
@@ -138,15 +137,14 @@ class DeviceWindow {
     const hint = !getSettings().deviceHintSeen;
     const area = screen.getDisplayNearestPoint(this.win.isVisible() ? this.win.getBounds() : screen.getCursorScreenPoint()).workArea;
     const maxW = area.width - 2 * PAD - TB_W - (hint ? HINT_W : 0) - 40;
-    const maxH = area.height - 2 * PAD - CHIP_H - 20;
+    const maxH = area.height - 2 * PAD - 20;
     const view = deviceView(dev, this.landscape, this.spanned, maxW, maxH);
     const f = view.frame;
     // Popovers open leftwards from the toolbar, so a narrow device gets extra room on its left.
     const dx = Math.round(PAD + Math.max(0, PICKER_W + GAP / 2 - (f.x + f.w)));
-    // The chip sits on the frame's top edge, lined up with its left side; the toolbar sits on its right edge, lined
-    // up with its top. Rotating or unfolding changes the frame, and they follow.
-    const dy = Math.round(PAD + CHIP_H - f.y);
-    const chip = { x: Math.round(dx + f.x), y: PAD };
+    // The toolbar sits on the frame's right edge, lined up with its top. Rotating or unfolding changes the frame,
+    // and it follows.
+    const dy = Math.round(PAD - f.y);
     const toolbar = { x: Math.round(dx + f.x + f.w), y: Math.round(dy + f.y) };
     const width = Math.ceil(Math.max(dx + view.w, toolbar.x + TB_W + (hint ? 8 + HINT_W : 0)) + PAD);
     const height = Math.ceil(Math.max(dy + view.h, toolbar.y + TB_H) + PAD);
@@ -154,7 +152,6 @@ class DeviceWindow {
     return {
       view,
       device: { x: dx, y: dy },
-      chip,
       toolbar,
       picker: { x: toolbar.x - GAP / 2 - PICKER_W, y: pickerY, maxH: Math.min(520, height - pickerY - PAD) },
       hint: { x: toolbar.x + TB_W + 8, y: toolbar.y },
