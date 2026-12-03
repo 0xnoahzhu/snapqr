@@ -36,12 +36,13 @@ function Row({ name, children }: { name: string; children: ReactNode }) {
   );
 }
 
+/** Only the switch itself toggles: a click elsewhere on the row does nothing, so the row can't be flipped by accident. */
 function Switch({ name, checked, onChange }: { name: string; checked: boolean; onChange: (on: boolean) => void }) {
   return (
-    <label className="set-row">
+    <div className="set-row">
       <span className="name">{name}</span>
-      <input type="checkbox" className="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-    </label>
+      <input type="checkbox" role="switch" className="switch" aria-label={name} checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    </div>
   );
 }
 
