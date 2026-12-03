@@ -4,7 +4,7 @@ import { deviceView } from '../shared/shell';
 import type { DeviceLayout, DeviceState, Message } from '../shared/types';
 import { copyImage, copyText } from './clipboard';
 import { showInDock } from './dock';
-import { devToolsAllowed } from './lockdown';
+import { allowPageZoom, devToolsAllowed } from './lockdown';
 import { openExternalUri } from './open';
 import { pagePath, preloadPath } from './paths';
 import { registerUi } from './state';
@@ -97,6 +97,7 @@ class DeviceWindow {
     registerUi(this.ui.webContents);
 
     const pageWc = this.page.webContents;
+    allowPageZoom(pageWc);
     // Links that open new windows stay in the device, like they would on a phone.
     pageWc.setWindowOpenHandler(({ url: target }) => {
       if (/^https?:/i.test(target)) void pageWc.loadURL(target);
@@ -239,11 +240,25 @@ class DeviceWindow {
     const dev = getDevice(this.deviceId);
     const wc = this.page.webContents;
     if (!dev.mobile || wc.isDestroyed()) return;
+    const url = wc.getURL();
     try {
       await wc.setVisualZoomLevelLimits(0.1, 5);
       const width: number = await wc.executeJavaScript(FIT_WIDTH_JS, true);
       const scale = width > 0 ? Math.max(0.1, this.layoutCache.view.page.cssW / width) : 1;
-      if (scale < 0.99 && wc.debugger.isAttached()) await wc.debugger.sendCommand('Emulation.setPageScaleFactor', { pageScaleFactor: scale });
+      if (scale >= 0.99 || !wc.debugger.isAttached()) return;
+      const apply = async () => {
+        await wc.setVisualZoomLevelLimits(0.1, 5);
+        await wc.debugger.sendCommand('Emulation.setPageScaleFactor', { pageScaleFactor: scale });
+      };
+      await apply();
+      // After a reload (or going back), Chromium restores the page's earlier view a moment after the load finishes,
+      // and that can put the zoom back at 1. Look again for a short while and fit it again if so.
+      for (const wait of [200, 500, 1200]) {
+        await new Promise((r) => setTimeout(r, wait));
+        if (wc.isDestroyed() || wc.getURL() !== url) return;
+        const now: number = await wc.executeJavaScript('visualViewport.scale');
+        if (Math.abs(now - 1) < 0.01) await apply();
+      }
     } catch {
       // The page went away or navigated meanwhile; the next load fits it again.
     }
