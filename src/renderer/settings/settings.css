@@ -62,9 +62,6 @@ body,
   text-align: start;
   font-size: 13px;
 }
-.tab:hover {
-  background: var(--hover);
-}
 .tab.on {
   background: var(--sel);
   font-weight: 600;
