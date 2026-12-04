@@ -11,7 +11,7 @@
 # moves the tag forward to the fixed commit, and this workflow replaces the draft the failed run
 # left. A version that has been published is never replaced; release the fix as a new version.
 #
-# Repository secrets (Settings › Secrets and variables › Actions), see README › Releasing:
+# Repository secrets (Settings › Secrets and variables › Actions):
 #   MAC_CERT_P12_BASE64   Developer ID Application certificate + private key, .p12, base64
 #   MAC_CERT_PASSWORD     the .p12's password
 #   APPLE_API_KEY_P8      App Store Connect API key (.p8 file contents), for notarization
