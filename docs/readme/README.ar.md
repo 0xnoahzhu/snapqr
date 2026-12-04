@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="لوحة SnapQR بجانب صفحة مفتوحة في نافذة جهاز iPhone 16 Pro">
+<img src="../screenshots/overview-light.png" width="720" alt="ملصق مفتوح في عارض الصور في SnapQR، مع ترقيم رمزيه وبطاقة نتيجة بجانب الأول، بجوار نافذة SnapQR">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="ثلاثة رموز عُثر عليها في صورة واحدة، مع تحذيرات أمان لرابط HTTP غير مشفّر، بجانب نافذة الإعدادات">
+<img src="../screenshots/panel-light.png" width="720" alt="صفحة رمز Wi-Fi في نافذة SnapQR، بجوار نافذة الإعدادات">
 </picture>
 </p>
 

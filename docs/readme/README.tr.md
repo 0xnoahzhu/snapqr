@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="iPhone 16 Pro cihaz penceresinde açılmış bir sayfanın yanında SnapQR paneli">
+<img src="../screenshots/overview-light.png" width="720" alt="SnapQR görüntü görüntüleyicisinde açılmış bir afiş: iki kod numaralandırılmış, ilkinin yanında sonuç kartı var; yanında SnapQR penceresi">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Tek bir görselde bulunan üç kod ve şifresiz HTTP bağlantısı için güvenlik uyarıları, yanında ayarlar penceresi">
+<img src="../screenshots/panel-light.png" width="720" alt="SnapQR penceresinde bir Wi-Fi kodunun sayfası ve yanında Ayarlar penceresi">
 </picture>
 </p>
 

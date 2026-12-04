@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="SnapQR 面板，旁邊是在 iPhone 16 Pro 裝置視窗中開啟的頁面">
+<img src="../screenshots/overview-light.png" width="720" alt="在 SnapQR 圖片檢視器中開啟的海報，兩個碼都有編號，第一個碼旁邊是結果卡片，旁邊是 SnapQR 視窗">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="在一張圖片中找到三個條碼，未加密的 HTTP 連結附有安全警告，旁邊是設定視窗">
+<img src="../screenshots/panel-light.png" width="720" alt="SnapQR 視窗中一個 Wi-Fi 碼的頁面，旁邊是設定視窗">
 </picture>
 </p>
 

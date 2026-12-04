@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="SnapQR のパネルと、iPhone 16 Pro のデバイスウインドウで開いたページ">
+<img src="../screenshots/overview-light.png" width="720" alt="SnapQR の画像ビューアで開いたポスター。2 つのコードに番号が付き、1 つ目の横に結果カードが表示されている。隣は SnapQR ウインドウ">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="1 枚の画像から見つかった 3 つのコード。暗号化されていない HTTP リンクには安全上の警告。隣は設定ウインドウ">
+<img src="../screenshots/panel-light.png" width="720" alt="SnapQR ウインドウに表示した Wi-Fi コードのページと、設定ウインドウ">
 </picture>
 </p>
 

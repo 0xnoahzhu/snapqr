@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="Das SnapQR-Panel neben einer Seite, die im Gerätefenster des iPhone 16 Pro geöffnet ist">
+<img src="../screenshots/overview-light.png" width="720" alt="Ein Plakat in der Bildansicht von SnapQR, seine zwei Codes nummeriert und eine Ergebniskarte neben dem ersten, daneben das SnapQR-Fenster">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Drei Codes in einem Bild gefunden, mit Sicherheitswarnungen zu einem unverschlüsselten HTTP-Link, neben dem Einstellungsfenster">
+<img src="../screenshots/panel-light.png" width="720" alt="Die Seite eines WLAN-Codes im SnapQR-Fenster, neben dem Einstellungsfenster">
 </picture>
 </p>
 

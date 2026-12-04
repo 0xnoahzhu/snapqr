@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="Bảng SnapQR bên cạnh một trang được mở trong cửa sổ thiết bị iPhone 16 Pro">
+<img src="../screenshots/overview-light.png" width="720" alt="Một tấm áp phích mở trong trình xem ảnh của SnapQR, hai mã được đánh số và thẻ kết quả nằm cạnh mã đầu tiên, bên cạnh cửa sổ SnapQR">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Ba mã được tìm thấy trong một ảnh, kèm cảnh báo an toàn cho liên kết HTTP không mã hóa, bên cạnh cửa sổ cài đặt">
+<img src="../screenshots/panel-light.png" width="720" alt="Trang của một mã Wi-Fi trong cửa sổ SnapQR, bên cạnh cửa sổ Cài đặt">
 </picture>
 </p>
 

@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="แผง SnapQR ข้างหน้าเพจที่เปิดในหน้าต่างอุปกรณ์ iPhone 16 Pro">
+<img src="../screenshots/overview-light.png" width="720" alt="โปสเตอร์ที่เปิดในหน้าต่างดูรูปภาพของ SnapQR มีหมายเลขกำกับโค้ดทั้งสอง และการ์ดผลลัพธ์อยู่ข้างโค้ดแรก ข้างหน้าต่าง SnapQR">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="พบโค้ดสามรายการในรูปภาพเดียว พร้อมคำเตือนด้านความปลอดภัยสำหรับลิงก์ HTTP ที่ไม่เข้ารหัส ข้างหน้าต่างการตั้งค่า">
+<img src="../screenshots/panel-light.png" width="720" alt="หน้าของโค้ด Wi-Fi ในหน้าต่าง SnapQR ข้างหน้าต่างการตั้งค่า">
 </picture>
 </p>
 

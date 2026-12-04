@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="Het SnapQR-paneel naast een pagina die geopend is in het apparaatvenster van de iPhone 16 Pro">
+<img src="../screenshots/overview-light.png" width="720" alt="Een poster geopend in de afbeeldingsviewer van SnapQR, met de twee codes genummerd en een resultaatkaart naast de eerste, naast het SnapQR-venster">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Drie codes gevonden in één afbeelding, met veiligheidswaarschuwingen bij een onversleutelde HTTP-link, naast het instellingenvenster">
+<img src="../screenshots/panel-light.png" width="720" alt="De pagina van een wifi-code in het SnapQR-venster, naast het instellingenvenster">
 </picture>
 </p>
 

@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="Panel SnapQR di samping halaman yang dibuka di jendela perangkat iPhone 16 Pro">
+<img src="../screenshots/overview-light.png" width="720" alt="Poster yang dibuka di penampil gambar SnapQR, dua kodenya bernomor dan kartu hasil di samping kode pertama, di sebelah jendela SnapQR">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Tiga kode ditemukan dalam satu gambar, dengan peringatan keamanan pada tautan HTTP tanpa enkripsi, di samping jendela pengaturan">
+<img src="../screenshots/panel-light.png" width="720" alt="Halaman kode Wi-Fi di jendela SnapQR, di sebelah jendela Pengaturan">
 </picture>
 </p>
 

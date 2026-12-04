@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="Панель SnapQR поруч зі сторінкою, відкритою у вікні пристрою iPhone 16 Pro">
+<img src="../screenshots/overview-light.png" width="720" alt="Плакат у вікні перегляду зображень SnapQR: обидва коди пронумеровано, біля першого — картка результату; поруч вікно SnapQR">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="Три коди, знайдені на одному зображенні, з попередженнями про незашифроване HTTP-посилання, поруч із вікном параметрів">
+<img src="../screenshots/panel-light.png" width="720" alt="Сторінка коду Wi-Fi у вікні SnapQR поруч із вікном налаштувань">
 </picture>
 </p>
 

@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="iPhone 16 Pro डिवाइस विंडो में खुले पेज के बगल में SnapQR पैनल">
+<img src="../screenshots/overview-light.png" width="720" alt="SnapQR के चित्र व्यूअर में खुला एक पोस्टर, जिसके दोनों कोड पर नंबर हैं और पहले कोड के पास परिणाम कार्ड है, बगल में SnapQR विंडो">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="एक इमेज में मिले तीन कोड, सादे HTTP लिंक पर सुरक्षा चेतावनी के साथ, बगल में सेटिंग्स विंडो">
+<img src="../screenshots/panel-light.png" width="720" alt="SnapQR विंडो में एक Wi-Fi कोड का पेज, बगल में सेटिंग्स विंडो">
 </picture>
 </p>
 

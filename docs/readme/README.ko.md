@@ -30,7 +30,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/overview-dark.png">
-<img src="../screenshots/overview-light.png" width="720" alt="SnapQR 패널과 iPhone 16 Pro 기기 창에서 연 페이지">
+<img src="../screenshots/overview-light.png" width="720" alt="SnapQR 이미지 뷰어에서 연 포스터. 두 코드에 번호가 붙고 첫 번째 코드 옆에 결과 카드가 있으며, 옆에 SnapQR 윈도우가 있음">
 </picture>
 </p>
 
@@ -55,7 +55,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../screenshots/panel-dark.png">
-<img src="../screenshots/panel-light.png" width="720" alt="이미지 하나에서 찾은 코드 세 개와 암호화되지 않은 HTTP 링크의 안전 경고, 옆에는 설정 창">
+<img src="../screenshots/panel-light.png" width="720" alt="SnapQR 윈도우의 Wi-Fi 코드 페이지와 설정 윈도우">
 </picture>
 </p>
 
