@@ -63,6 +63,8 @@ export interface InvokeMap {
   'device:passthrough': [[on: boolean], void];
   'update:download': [[], void];
   'update:install': [[], void];
+  /** An error in a page, for the log; 'render' ones took the page's content away, and the page loads again. */
+  'page:error': [[kind: 'render' | 'error' | 'rejection', message: string], void];
 }
 
 /** Main → renderer events. */
@@ -92,6 +94,6 @@ export const INVOKE_CHANNELS: InvokeChannel[] = [
   'panel:resize', 'panel:hide', 'settings:open', 'update:check', 'shortcut:set', 'shortcut:pause', 'open:menu', 'open:primary', 'open:external', 'open:search',
   'open:screen-settings', 'copy', 'history:query', 'history:remove', 'history:restore', 'history:clear', 'link:app', 'contact:add', 'overlay:init', 'overlay:choose', 'overlay:select', 'viewer:init', 'code:show',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
-  'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart',
+  'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart', 'page:error',
 ];
 export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'status', 'overlay:detections', 'overlay:results', 'overlay:note', 'panel:open-code', 'device:state', 'permission:state', 'panel:reset', 'history:changed', 'settings:tab'];

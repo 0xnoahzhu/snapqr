@@ -1,5 +1,5 @@
-import { createRoot } from 'react-dom/client';
 import '../ui/theme.css';
 import { App } from './App';
+import { mount } from '../ui/mount';
 
-createRoot(document.getElementById('root')!).render(<App />);
+mount(<App />);

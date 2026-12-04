@@ -5,6 +5,7 @@ import { registerIpc } from './ipc';
 import { installLockDown } from './lockdown';
 import { CAPTURE_SCHEME, registerCaptureProtocol } from './overlay';
 import { createPanel, sendToPanel, showPanel } from './panel';
+import { watchProcesses } from './recover';
 import { registerShortcuts } from './shortcuts';
 import { watchSettingsWindow } from './settingsWindow';
 import { watchState } from './state';
@@ -19,6 +20,8 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on('second-instance', () => showPanel());
   installLockDown();
+
+  watchProcesses();
 
   void app.whenReady().then(() => {
     // A Dock icon only while one of SnapQR's windows is open (main/dock.ts).

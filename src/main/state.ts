@@ -2,6 +2,7 @@ import { app, nativeTheme, type WebContents } from 'electron';
 import { matchSystemLanguage, translator, type Lang, type Translate } from '../shared/i18n';
 import type { AppState } from '../shared/types';
 import { primaryLabel } from './open';
+import { watchPage } from './recover';
 import { shortcutLabel } from '../shared/shortcuts';
 import { isShortcutTaken, onShortcutsTaken } from './shortcuts';
 import { getSettings, onSettingsChange } from './store';
@@ -43,6 +44,7 @@ const uiPages = new Set<WebContents>();
 
 export function registerUi(wc: WebContents): void {
   uiPages.add(wc);
+  watchPage(wc);
   wc.once('destroyed', () => uiPages.delete(wc));
 }
 

@@ -115,6 +115,8 @@ export function showPanel(): void {
   const w = panelWindow();
   if (!w) return;
   place();
+  // Its page stopped and wasn't loaded again (main/recover.ts): try once more rather than show an empty window.
+  if (w.webContents.isCrashed()) w.webContents.reload();
   if (process.platform === 'darwin') app.focus({ steal: true });
   if (w.isMinimized()) w.restore();
   w.show();

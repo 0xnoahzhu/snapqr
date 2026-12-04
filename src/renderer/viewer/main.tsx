@@ -1,6 +1,6 @@
-import { createRoot } from 'react-dom/client';
 import '../ui/theme.css';
 import './viewer.css';
 import { Viewer } from './Viewer';
+import { mount } from '../ui/mount';
 
-createRoot(document.getElementById('root')!).render(<Viewer />);
+mount(<Viewer />);

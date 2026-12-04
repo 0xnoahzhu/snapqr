@@ -1,6 +1,6 @@
-import { createRoot } from 'react-dom/client';
 import '../ui/theme.css';
 import './settings.css';
 import { SettingsWindow } from './Settings';
+import { mount } from '../ui/mount';
 
-createRoot(document.getElementById('root')!).render(<SettingsWindow />);
+mount(<SettingsWindow />);
