@@ -9,7 +9,7 @@ import { pagePath, preloadPath } from './paths';
 import { registerUi } from './state';
 
 /** Height of the viewer's title bar (drawn by the page, under the traffic lights). */
-const BAR = 44;
+const BAR = 52;
 /** Room beside the image for the result card, so it doesn't cover a code that fills the image. */
 const CARD = 360;
 
@@ -51,7 +51,7 @@ export function openViewer(image: NativeImage, title: string, results: ResultsVi
     minHeight: 380,
     fullscreenable: false,
     titleBarStyle: 'hidden',
-    trafficLightPosition: { x: 16, y: 15 },
+    trafficLightPosition: { x: 20, y: 19 },
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#141416' : '#e6e6eb',
     webPreferences: { preload: preloadPath, sandbox: true, contextIsolation: true, devTools: devToolsAllowed() },
   });

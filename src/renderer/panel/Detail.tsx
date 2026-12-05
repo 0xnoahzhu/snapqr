@@ -34,11 +34,9 @@ function Fields({ r }: { r: ScanResult }) {
         const label = t(`field.${f.key}`);
         return (
           <div key={i} className="fl">
-            <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: 11, color: 'var(--fg3)' }}>{label}</span>
-              <span className={f.secret && shown ? 'mono selectable' : 'selectable'} style={{ fontSize: 13, overflowWrap: 'anywhere' }}>
-                {shown ? fieldValue(f, t) : MASK}
-              </span>
+            <span style={{ flex: 'none', maxWidth: '45%' }}>{label}</span>
+            <span className={f.secret && shown ? 'mono selectable' : 'selectable'} style={{ flex: 1, minWidth: 0, textAlign: 'right', color: 'var(--fg2)', overflowWrap: 'anywhere', ...(f.secret && !shown ? { letterSpacing: 1 } : {}) }}>
+              {shown ? fieldValue(f, t) : MASK}
             </span>
             {f.secret && (
               <button className="icon-btn keep" aria-label={shown ? t('hide') : t('show')} title={shown ? t('hide') : t('show')} aria-pressed={!!revealed[key]} onClick={() => toggle(key)}>
@@ -102,28 +100,31 @@ function Actions({ r, d }: { r: ScanResult; d: Described }) {
   };
 
   if (!p && !d.copy) return null;
+  // The default action first, at its natural width, as in a macOS sheet or inspector; Copy beside it.
   return (
-    <div style={{ display: 'flex', gap: 6 }}>
-      {d.copy && (
-        <button className="pill" style={{ width: 36, padding: 0, flex: 'none' }} aria-label={d.copy.label} title={d.copy.label} onClick={() => copy(d.copy!.value)}>
-          <Icon name="copy" size={15} />
-        </button>
-      )}
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
       {p?.kind === 'open-url' ? (
-        <span style={{ flex: 1, minWidth: 0, display: 'flex' }}>
-          <button className="pill primary" style={{ flex: 1, minWidth: 0, borderRadius: '999px 0 0 999px' }} onClick={() => void run()}>
+        <span style={{ display: 'flex', minWidth: 0, maxWidth: '100%' }}>
+          <button className="pill primary" style={{ minWidth: 0, borderRadius: '999px 0 0 999px', paddingRight: 12 }} onClick={() => void run()}>
             <span className="ell">{openLabel}</span>
           </button>
           <button className="pill primary" style={{ flex: 'none', borderRadius: '0 999px 999px 0', padding: '0 10px 0 8px', marginLeft: 1 }} aria-label={t('chooseTarget')} title={t('chooseTarget')} aria-haspopup="menu" onClick={openMenu}>
-            <Icon name="caret" size={13} />
+            <Icon name="caret" size={13} weight="semibold" />
           </button>
         </span>
       ) : (
         p && (
-          <button className="pill primary" style={{ flex: 1, minWidth: 0 }} onClick={() => void run()}>
+          <button className="pill primary" style={{ minWidth: 0, maxWidth: '100%' }} onClick={() => void run()}>
+            {p.kind === 'copy' && <Icon name="copy" size={14} />}
             <span className="ell">{p.label}</span>
           </button>
         )
+      )}
+      {d.copy && (
+        <button className="pill" style={{ minWidth: 0, maxWidth: '100%' }} onClick={() => copy(d.copy!.value)}>
+          <Icon name="copy" size={14} />
+          <span className="ell">{d.copy.label}</span>
+        </button>
       )}
     </div>
   );
@@ -145,46 +146,48 @@ export function DetailView() {
   return (
     <div className="view">
       <div className="dhead">
-        <button className="back-btn" onClick={back}>
-          <Icon name="back" size={15} />
-          {t('back')}
-        </button>
+        <span className="glass">
+          <button aria-label={t('back')} title={t('back')} onClick={back}>
+            <Icon name="back" size={17} />
+          </button>
+        </span>
         <span style={{ flex: 1 }} />
-        {index >= 0 && <span style={{ fontSize: 11.5, color: 'var(--fg3)', marginRight: 2 }}>{t('position', { i: (index + 1).toLocaleString(lang), n: total.toLocaleString(lang) })}</span>}
-        <button className="icon-btn" aria-label={t('newer')} title={t('newer')} disabled={index <= 0} style={{ opacity: index <= 0 ? 0.3 : 1 }} onClick={() => void step(-1)}>
-          <Icon name="up" size={15} />
-        </button>
-        <button className="icon-btn" aria-label={t('older')} title={t('older')} disabled={index < 0 || index >= total - 1} style={{ opacity: index < 0 || index >= total - 1 ? 0.3 : 1 }} onClick={() => void step(1)}>
-          <Icon name="caret" size={15} />
-        </button>
+        {index >= 0 && <span style={{ fontSize: 11, color: 'var(--fg2)', marginRight: 8, fontVariantNumeric: 'tabular-nums' }}>{t('position', { i: (index + 1).toLocaleString(lang), n: total.toLocaleString(lang) })}</span>}
+        <span className="glass">
+          <button aria-label={t('newer')} title={t('newer')} disabled={index <= 0} onClick={() => void step(-1)}>
+            <Icon name="up" size={16} />
+          </button>
+          <button aria-label={t('older')} title={t('older')} disabled={index < 0 || index >= total - 1} onClick={() => void step(1)}>
+            <Icon name="caret" size={16} />
+          </button>
+        </span>
       </div>
 
       <div className="dbody" key={r.id}>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
           {d.avatar ? (
-            <span className="kt" style={{ width: 46, height: 46, borderRadius: 999, background: 'linear-gradient(160deg, #b9bcc4, #8a8e98)', fontSize: 17, fontWeight: 600 }}>
+            <span className="kt" style={{ width: 52, height: 52, borderRadius: 999, backgroundColor: '#8e8e93', fontSize: 19, fontWeight: 600 }}>
               {d.avatar}
             </span>
           ) : (
-            <span className="kt" style={{ width: 46, height: 46, borderRadius: 12, background: d.color }}>
-              <Icon name={d.icon} size={24} />
+            <span className="kt" style={{ width: 52, height: 52, borderRadius: 13, backgroundColor: d.color }}>
+              <Icon name={d.icon} size={30} weight="semibold" />
             </span>
           )}
-          <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: d.color }}>{d.label}</span>
-            <span className="selectable" style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.25, overflowWrap: 'anywhere' }}>
+          <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <span className="selectable" style={{ fontSize: 20, fontWeight: 700, letterSpacing: -0.45, lineHeight: 1.2, overflowWrap: 'anywhere' }}>
               {d.title}
             </span>
-            {d.sub && (
-              <span className="selectable" style={{ fontSize: 12, color: 'var(--fg2)', overflowWrap: 'anywhere' }}>
-                {d.sub}
-              </span>
-            )}
+            <span style={{ color: 'var(--fg2)', overflowWrap: 'anywhere' }}>
+              {d.label}
+              {d.sub && <span className="selectable"> · {d.sub}</span>}
+            </span>
           </div>
         </div>
+        <Actions r={r} d={d} />
 
         {warnings.map((w) => (
-          <div key={w} role="note" style={{ display: 'flex', gap: 8, fontSize: 12, padding: '8px 10px', borderRadius: 10, background: 'var(--warn-bg)', color: 'var(--warn-fg)' }}>
+          <div key={w} role="note" style={{ display: 'flex', gap: 8, fontSize: 12, padding: '8px 12px', borderRadius: 10, background: 'var(--warn-bg)', color: 'var(--warn-fg)' }}>
             <span style={{ flex: 'none', display: 'flex', marginTop: 1 }}>
               <Icon name="warn" size={14} />
             </span>
@@ -193,7 +196,7 @@ export function DetailView() {
         ))}
         {d.map && <MapSketch />}
         {d.mono && (
-          <div className="box mono selectable" style={{ padding: '10px 12px', fontSize: 11.5, color: 'var(--fg2)', overflowWrap: 'anywhere' }}>
+          <div className="box selectable" style={{ padding: '10px 12px', color: 'var(--fg2)', overflowWrap: 'anywhere' }}>
             {d.mono}
           </div>
         )}
@@ -203,19 +206,16 @@ export function DetailView() {
           </div>
         )}
         <Fields r={r} />
-        {d.note && <div style={{ fontSize: 11.5, color: 'var(--fg3)', padding: '0 2px' }}>{d.note}</div>}
+        {d.note && <div style={{ fontSize: 11, letterSpacing: 0.06, color: 'var(--fg2)', padding: '0 4px', marginTop: -4 }}>{d.note}</div>}
       </div>
 
       <div className="dfoot">
-        <Actions r={r} d={d} />
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: 11.5, color: 'var(--fg3)' }}>
-          <span className="ell">
-            {source} · {dayLabel(t, lang, r.time)} {timeLabel(lang, r.time)}
-          </span>
-          <button className="link-btn" onClick={() => void remove(r)}>
-            {t('remove')}
-          </button>
-        </div>
+        <span className="ell">
+          {source} · {dayLabel(t, lang, r.time)} {timeLabel(lang, r.time)}
+        </span>
+        <button className="link-btn danger" onClick={() => void remove(r)}>
+          {t('remove')}
+        </button>
       </div>
     </div>
   );

@@ -7,60 +7,17 @@ import { KEEP_DAYS, SETTINGS_TABS, type KeepDays, type SettingsTab, type UpdateS
 import { DEFAULT_SHORTCUTS, shortcutFromKey, shortcutLabel, type ShortcutKind } from '../../shared/shortcuts';
 import { api } from '../ui/api';
 import { useApp, useAppSync, useT } from '../ui/appStore';
-import { AppIcon } from '../ui/Icon';
+import { AppIcon, Icon, type IconName } from '../ui/Icon';
 
 type T = ReturnType<typeof useT>;
 
-/** Each tab's colored tile and white glyph, as in System Settings. */
-const TILES: Record<SettingsTab, { bg: string; glyph: ReactNode }> = {
-  general: {
-    bg: 'linear-gradient(180deg, #a1a1a6, #6e6e73)',
-    glyph: (
-      <>
-        <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
-        <circle cx="15" cy="7" r="2" />
-        <circle cx="9" cy="17" r="2" />
-      </>
-    ),
-  },
-  appearance: {
-    bg: 'linear-gradient(180deg, #e26cf2, #9b4ff0)',
-    glyph: (
-      <>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="#fff" />
-      </>
-    ),
-  },
-  shortcuts: {
-    bg: 'linear-gradient(180deg, #ffb340, #ff8a00)',
-    glyph: (
-      <>
-        <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
-        <path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9" />
-      </>
-    ),
-  },
-  codes: {
-    bg: 'linear-gradient(135deg, #19c9a5, #0a62e0)',
-    glyph: (
-      <>
-        <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5" />
-        <rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5" />
-        <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5" />
-        <path d="M14 14h2.5v2.5H14zM20.5 14v.01M18 18.5h2.5v2M14 20.5h.01" />
-      </>
-    ),
-  },
-  about: {
-    bg: 'linear-gradient(180deg, #4ba1ff, #0a62e0)',
-    glyph: (
-      <>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 11v5.5M12 7.5h.01" />
-      </>
-    ),
-  },
+/** Each tab's symbol on a colored tile, as in System Settings. */
+const TILES: Record<SettingsTab, { color: string; icon: IconName }> = {
+  general: { color: '#8e8e93', icon: 'gear' },
+  appearance: { color: '#8e5cf0', icon: 'appearance' },
+  shortcuts: { color: '#f58a00', icon: 'keyboard' },
+  codes: { color: '#0a8270', icon: 'qr' },
+  about: { color: '#0a7aff', icon: 'info' },
 };
 
 function tabName(tab: SettingsTab, t: T): string {
@@ -69,10 +26,8 @@ function tabName(tab: SettingsTab, t: T): string {
 
 function Tile({ tab }: { tab: SettingsTab }) {
   return (
-    <span className="tile" style={{ background: TILES[tab].bg }}>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {TILES[tab].glyph}
-      </svg>
+    <span className="kt tile" style={{ backgroundColor: TILES[tab].color }}>
+      <Icon name={TILES[tab].icon} size={15} weight="semibold" />
     </span>
   );
 }

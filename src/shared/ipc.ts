@@ -1,5 +1,6 @@
 // Channels between SnapQR's pages and the main process. The preload script only lets these through.
 import type { ShortcutKind } from './shortcuts';
+import type { SymbolSet } from './symbols';
 import type { AppState, CodePage, CodeQuery, DeviceState, Message, OverlayInit, PermissionState, ResultsView, ScanResult, Settings, SettingsTab, StatusPayload, Detection, ViewerInit } from './types';
 
 export type RegionChoice =
@@ -63,6 +64,8 @@ export interface InvokeMap {
   'device:passthrough': [[on: boolean], void];
   'update:download': [[], void];
   'update:install': [[], void];
+  /** SF Symbols drawn by macOS, for the pages' icons. */
+  'symbols:get': [[], SymbolSet];
   /** An error in a page, for the log; 'render' ones took the page's content away, and the page loads again. */
   'page:error': [[kind: 'render' | 'error' | 'rejection', message: string], void];
 }
@@ -94,6 +97,6 @@ export const INVOKE_CHANNELS: InvokeChannel[] = [
   'panel:resize', 'panel:hide', 'settings:open', 'update:check', 'shortcut:set', 'shortcut:pause', 'open:menu', 'open:primary', 'open:external', 'open:search',
   'open:screen-settings', 'copy', 'history:query', 'history:remove', 'history:restore', 'history:clear', 'link:app', 'contact:add', 'overlay:init', 'overlay:choose', 'overlay:select', 'viewer:init', 'code:show',
   'device:state', 'device:action', 'device:passthrough', 'update:download', 'update:install',
-  'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart', 'page:error',
+  'permission:open', 'permission:state', 'permission:resize', 'permission:drag', 'permission:close', 'permission:restart', 'page:error', 'symbols:get',
 ];
 export const EVENT_CHANNELS: EventChannel[] = ['app-state', 'status', 'overlay:detections', 'overlay:results', 'overlay:note', 'panel:open-code', 'device:state', 'permission:state', 'panel:reset', 'history:changed', 'settings:tab'];

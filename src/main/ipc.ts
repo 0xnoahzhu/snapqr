@@ -9,6 +9,7 @@ import { openExternalUri, openPrimary } from './open';
 import { hidePanel, openCodeInPanel, panelWindow, resizePanel } from './panel';
 import { closePermissionHelper, dragAppIcon, isPermissionHelper, openPermissionHelper, openScreenSettings, permissionState, resizePermissionHelper, restartApp } from './permission';
 import { pageError } from './recover';
+import { symbolSet } from './symbols';
 import { activeRegionSession, scanClipboard, scanFile, scanRegion, scanScreen } from './scan';
 import { appState, isUi, t } from './state';
 import { cleanSettings, clearHistory, findHistory, historyCount, queryHistory, removeHistory, restoreHistory, updateSettings } from './store';
@@ -61,6 +62,7 @@ async function askToClear(e: IpcMainInvokeEvent): Promise<boolean> {
 
 export function registerIpc(): void {
   handle('app:state', () => appState());
+  handle('symbols:get', () => symbolSet());
   handle('page:error', (e, kind, message) => {
     if (!['render', 'error', 'rejection'].includes(kind) || !str(message)) return;
     pageError(e.sender, kind, message.slice(0, 4000));

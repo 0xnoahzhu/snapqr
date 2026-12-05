@@ -2,26 +2,27 @@
    The Settings window, laid out like macOS System Settings: a translucent sidebar of tabs (the window's own
    sidebar material shows through) and an opaque pane of grouped cards on the right. */
 html.light {
-  --main: #f3f3f5;
+  --main: #f5f5f7;
   --card-bg: #ffffff;
   --card-edge: rgba(0, 0, 0, 0.06);
-  --sel: rgba(0, 0, 0, 0.1);
+  --sel: rgba(0, 0, 0, 0.08);
   --ctl: rgba(0, 0, 0, 0.06);
-  --seg-on: #ffffff;
-  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
-  --danger: #d1242f;
-  --error-fg: #d1242f;
+  /* Pop-up buttons: a raised white capsule. */
+  --popup: #ffffff;
+  --popup-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --danger: #c4001a;
+  --error-fg: #c4001a;
 }
 html.dark {
-  --main: #222224;
-  --card-bg: #2c2c2f;
-  --card-edge: rgba(255, 255, 255, 0.04);
-  --sel: rgba(255, 255, 255, 0.16);
+  --main: #1e1e20;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-edge: rgba(255, 255, 255, 0.06);
+  --sel: rgba(255, 255, 255, 0.1);
   --ctl: rgba(255, 255, 255, 0.09);
-  --seg-on: #636366;
-  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --danger: #ff453a;
-  --error-fg: #ff6b6b;
+  --popup: rgba(255, 255, 255, 0.13);
+  --popup-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.4), inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --danger: #ff6961;
+  --error-fg: #ff6961;
 }
 
 html,
@@ -54,9 +55,9 @@ body,
 .tab {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
-  height: 32px;
+  height: 30px;
   padding: 0 8px;
   border-radius: 8px;
   text-align: start;
@@ -73,14 +74,9 @@ body,
   white-space: nowrap;
 }
 .win .tile {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* The chosen tab's page. */
@@ -100,7 +96,7 @@ body,
   padding: 0 22px;
   font-size: 15px;
   font-weight: 700;
-  border-bottom: 1px solid var(--sep);
+  letter-spacing: -0.2px;
   -webkit-app-region: drag;
 }
 .body {
@@ -110,10 +106,13 @@ body,
 }
 
 .sh {
-  margin: 16px 2px 7px;
-  font-size: 12px;
+  margin: 18px 4px 7px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--fg2);
+  color: var(--fg);
+}
+.body > section:first-child > .sh {
+  margin-top: 4px;
 }
 .win .card {
   display: block;
@@ -123,10 +122,11 @@ body,
   box-shadow: 0 0 0 0.5px var(--card-edge);
 }
 .foot {
-  margin: 7px 2px 0;
-  font-size: 11.5px;
+  margin: 7px 4px 0;
+  font-size: 11px;
+  letter-spacing: 0.06px;
   line-height: 1.45;
-  color: var(--fg3);
+  color: var(--fg2);
 }
 
 /* A row: title and gray description on the left, the control on the right. */
@@ -138,7 +138,7 @@ body,
   padding: 9px 0;
 }
 .sr + .sr {
-  border-top: 1px solid var(--sep);
+  border-top: 0.5px solid var(--sep);
 }
 .sr > .t {
   flex: 1;
@@ -148,7 +148,8 @@ body,
   gap: 2px;
 }
 .sr .d {
-  font-size: 11.5px;
+  font-size: 11px;
+  letter-spacing: 0.06px;
   color: var(--fg2);
 }
 .sr.stack {
@@ -170,43 +171,32 @@ body,
   justify-content: space-between;
   margin-top: -2px;
   font-size: 10.5px;
-  color: var(--fg3);
+  color: var(--fg2);
 }
 
 /* Segmented control, as in System Settings: a small gray track with the chosen segment raised. */
 .win .sr .seg {
   flex: none;
   display: inline-flex;
-  gap: 0;
-  padding: 2px;
-  border-radius: 8px;
-  background: var(--ctl);
 }
 .win .sr .seg button {
   flex: none;
-  height: 22px;
-  padding: 0 11px;
-  border-radius: 6px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.win .sr .seg button.on {
-  background: var(--seg-on);
-  box-shadow: var(--seg-shadow);
+  padding: 0 12px;
 }
 
+/* Push buttons, as in System Settings: a raised capsule. */
 .btn {
   flex: none;
-  height: 26px;
+  height: 24px;
   padding: 0 12px;
-  border-radius: 7px;
-  font-size: 12.5px;
+  border-radius: 999px;
   white-space: nowrap;
   color: var(--fg);
-  background: var(--ctl);
+  background: var(--popup);
+  box-shadow: var(--popup-shadow);
 }
-.btn:hover:not(:disabled) {
-  filter: brightness(1.08);
+.btn:active:not(:disabled) {
+  filter: brightness(0.92);
 }
 .btn:disabled {
   opacity: 0.5;
@@ -232,13 +222,12 @@ body,
   font-weight: 700;
 }
 .hero > .ver {
-  font-size: 12.5px;
   color: var(--fg2);
 }
 .hero > .copy {
   margin-top: 4px;
-  font-size: 11.5px;
-  color: var(--fg3);
+  font-size: 11px;
+  color: var(--fg2);
 }
 
 /* Pop-up lists (language, keep for): native menus, drawn like the other controls. */
@@ -246,15 +235,15 @@ body,
   appearance: none;
   flex: none;
   max-width: 220px;
-  height: 26px;
-  padding: 0 26px 0 10px;
+  height: 24px;
+  padding: 0 26px 0 11px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 999px;
   font: inherit;
-  font-size: 12.5px;
   color: var(--fg);
-  background: var(--ctl)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 4.5 4 1.5l3 3M1 7.5l3 3 3-3'/%3E%3C/svg%3E")
+  box-shadow: var(--popup-shadow);
+  background: var(--popup)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 4.5 4 1.5l3 3M1 7.5l3 3 3-3'/%3E%3C/svg%3E")
     no-repeat right 9px center;
 }
 .select:focus-visible {
@@ -270,15 +259,15 @@ body,
 .key-field {
   flex: none;
   min-width: 96px;
-  height: 26px;
+  height: 24px;
   padding: 0 12px;
-  border-radius: 7px;
-  font-size: 12.5px;
+  border-radius: 999px;
   color: var(--fg);
-  background: var(--ctl);
+  background: var(--popup);
+  box-shadow: var(--popup-shadow);
 }
 .key-field.recording {
-  color: var(--accent);
+  color: var(--accent-fg);
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
@@ -293,8 +282,8 @@ body,
   font-size: 12px;
   color: var(--fg2);
 }
-.link-btn:hover {
-  background: var(--hover);
+.link-btn:active {
+  background: var(--press);
 }
 .sr.shortcut > .error {
   flex-basis: 100%;

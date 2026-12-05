@@ -1,5 +1,8 @@
-// Line icons (24px grid, 2px stroke) drawn in currentColor.
+// Icons in currentColor: macOS's SF Symbols where the main process could draw them (shared/symbols.ts), else these
+// line drawings (24px grid, 2px stroke).
 import type { CSSProperties, JSX } from 'react';
+import { SYMBOLS, type SymbolSet, type SymbolWeight } from '../../shared/symbols';
+import { api } from './api';
 
 const PATHS = {
   region: <><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" /><path d="M9 12h6" /></>,
@@ -43,11 +46,39 @@ const PATHS = {
   up: <><path d="M6 15l6-6 6 6" /></>,
   forward: <><path d="M9 6l6 6-6 6" /></>,
   trash: <><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></>,
+  gear: <><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></>,
+  appearance: <><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></>,
+  keyboard: <><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8" /></>,
+  qr: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h2v2h-2zM18 18h2v2h-2z" /></>,
+  info: <><path d="M12 10.5v7M12 6.5h.01" /></>,
 } satisfies Record<string, JSX.Element>;
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, size = 16, style }: { name: IconName; size?: number; style?: CSSProperties }) {
+let symbols: SymbolSet = {};
+
+/** Fetches the SF Symbols once, before a page first draws (ui/mount.tsx). */
+export async function loadSymbols(): Promise<void> {
+  try {
+    symbols = await api.invoke('symbols:get');
+  } catch {
+    // The line drawings stand in.
+  }
+}
+
+/** How tall the magnifying glass is drawn in an icon box of `size` px; other symbols keep their size relative to it. */
+const SYMBOL_SCALE = 0.82;
+
+export function Icon({ name, size = 16, style, weight = 'regular' }: { name: IconName; size?: number; style?: CSSProperties; weight?: SymbolWeight }) {
+  const sym = name in SYMBOLS ? symbols[`${name as keyof typeof SYMBOLS}:${weight}`] : undefined;
+  if (sym) {
+    const k = size * SYMBOL_SCALE;
+    return (
+      <span aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: size, height: size, flex: 'none', ...style }}>
+        <span style={{ flex: 'none', width: sym.w * k, height: sym.h * k, backgroundColor: 'currentColor', WebkitMaskImage: `url(${sym.url})`, WebkitMaskSize: '100% 100%' }} />
+      </span>
+    );
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'block', flex: 'none', ...style }}>
       {PATHS[name]}

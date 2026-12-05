@@ -12,7 +12,7 @@ import { UpdateBanner } from './Update';
 
 const DAY = 86_400_000;
 const HEAD = 30;
-const ROW = 50;
+const ROW = 47;
 /** Rows drawn above and below the visible part, so fast scrolling doesn't show gaps. */
 const OVERSCAN = 400;
 
@@ -32,7 +32,7 @@ export function dayLabel(t: Translate, lang: string, time: number): string {
 
 export const timeLabel = (lang: string, time: number) => new Date(time).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
 
-/** The window's top bar: room for the traffic lights, then the three ways to scan. */
+/** The window's top bar: room for the traffic lights, then the three ways to scan in one toolbar group. */
 function ScanBar() {
   const t = useT();
   const app = useApp((s) => s.app)!;
@@ -40,15 +40,17 @@ function ScanBar() {
   return (
     <div className="wbar">
       <span style={{ flex: 1 }} />
-      <button className="icon-btn" aria-label={t('snapArea')} title={tip(t('snapArea'), app.shortcuts.region.label)} onClick={() => void api.invoke('scan:region')}>
-        <Icon name="region" size={17} />
-      </button>
-      <button className="icon-btn" aria-label={t('fullScreen')} title={tip(t('fullScreen'), app.shortcuts.screen.label)} onClick={() => void api.invoke('scan:screen')}>
-        <Icon name="screen" size={17} />
-      </button>
-      <button className="icon-btn" aria-label={t('openImage')} title={tip(t('openImage'), '⌘O')} onClick={() => void api.invoke('scan:pick-file')}>
-        <Icon name="image" size={17} />
-      </button>
+      <span className="glass">
+        <button aria-label={t('snapArea')} title={tip(t('snapArea'), app.shortcuts.region.label)} onClick={() => void api.invoke('scan:region')}>
+          <Icon name="region" size={18} />
+        </button>
+        <button aria-label={t('fullScreen')} title={tip(t('fullScreen'), app.shortcuts.screen.label)} onClick={() => void api.invoke('scan:screen')}>
+          <Icon name="screen" size={18} />
+        </button>
+        <button aria-label={t('openImage')} title={tip(t('openImage'), '⌘O')} onClick={() => void api.invoke('scan:pick-file')}>
+          <Icon name="image" size={18} />
+        </button>
+      </span>
     </div>
   );
 }
@@ -111,9 +113,9 @@ function Chips() {
   const shown = picked ? presets.slice(0, 1) : presets;
   const label = picked ? rangeLabel(lang, calA, calB) : '';
   return (
-    <div className="chips" role="radiogroup" aria-label={t('pickDates')}>
+    <div className="seg chips" role="radiogroup" aria-label={t('pickDates')}>
       {shown.map(([id, text]) => (
-        <button key={id} role="radio" aria-checked={range === id} className={range === id ? 'chip on' : 'chip'} onClick={() => setRange(id)}>
+        <button key={id} role="radio" aria-checked={range === id} className={range === id ? 'on' : ''} onClick={() => setRange(id)}>
           {text}
         </button>
       ))}
@@ -121,12 +123,12 @@ function Chips() {
         role="radio"
         aria-checked={range === 'custom'}
         aria-expanded={calOpen}
-        className={`chip${picked ? ' range' : ' icon'}${range === 'custom' ? ' on' : ''}`}
+        className={`cal-seg${picked ? ' range' : ''}${range === 'custom' ? ' on' : ''}`}
         aria-label={picked ? t('datesX', { x: label }) : t('pickDates')}
         title={picked ? t('datesX', { x: label }) : t('pickDates')}
         onClick={toggleCalendar}
       >
-        <Icon name="calendar" size={14} />
+        <Icon name="calendar" size={16} />
         {picked && <span>{label}</span>}
       </button>
     </div>
@@ -193,7 +195,7 @@ function Calendar() {
   );
 }
 
-function Row({ r, top }: { r: ScanResult; top: number }) {
+function Row({ r, top, last }: { r: ScanResult; top: number; last: boolean }) {
   const t = useT();
   const lang = useApp((s) => s.app?.lang ?? 'en');
   const fresh = usePanel((s) => s.fresh.has(r.id));
@@ -202,22 +204,22 @@ function Row({ r, top }: { r: ScanResult; top: number }) {
   const appName = useAppName(r);
   const d = describe(r, t, appName);
   return (
-    <div className={fresh ? 'krow fresh' : 'krow'} style={{ top }}>
+    <div className={`krow${fresh ? ' fresh' : ''}${last ? ' last' : ''}`} style={{ top }}>
       <button className="main" onClick={() => open(r)}>
-        <span className="kt" style={{ width: 30, height: 30, borderRadius: 8, background: d.color }}>
-          <Icon name={d.icon} size={16} />
+        <span className="kt" style={{ width: 28, height: 28, borderRadius: 7, backgroundColor: d.color }}>
+          <Icon name={d.icon} size={17} weight="semibold" />
         </span>
-        <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-          <span className="ell" style={{ fontSize: 13, fontWeight: 600 }}>
+        <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <span className="ell" style={{ fontWeight: 500 }}>
             {d.title}
           </span>
-          <span className="ell" style={{ fontSize: 11.5, color: d.warned ? 'var(--warn-fg)' : 'var(--fg2)' }}>
-            {d.warned && '⚠ '}
-            {d.line2}
+          <span className="ell" style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, letterSpacing: 0.06, color: d.warned ? 'var(--warn-fg)' : 'var(--fg2)' }}>
+            {d.warned && <Icon name="warn" size={12} />}
+            <span className="ell">{d.line2}</span>
           </span>
         </span>
         {fresh && <span className="mark-new">{t('newMark')}</span>}
-        <span style={{ flex: 'none', fontSize: 11.5, color: 'var(--fg3)', fontVariantNumeric: 'tabular-nums' }}>{timeLabel(lang, r.time)}</span>
+        <span style={{ flex: 'none', fontSize: 11, color: 'var(--fg2)', fontVariantNumeric: 'tabular-nums' }}>{timeLabel(lang, r.time)}</span>
       </button>
       {d.quick && (
         <button className="icon-btn qc" aria-label={d.quick.label} title={d.quick.label} onClick={() => void api.invoke('copy', d.quick!.value).then(() => flash({ key: 'copied' }))}>
@@ -298,7 +300,7 @@ function VirtualList() {
               {e.label}
             </div>
           ) : (
-            <Row key={e.r.id} r={e.r} top={offsets[i]} />
+            <Row key={e.r.id} r={e.r} top={offsets[i]} last={entries[i + 1]?.kind !== 'row'} />
           );
         })}
       </div>

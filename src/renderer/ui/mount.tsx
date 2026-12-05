@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { api } from './api';
+import { loadSymbols } from './Icon';
 
 function text(err: unknown): string {
   return err instanceof Error ? (err.stack ?? `${err.name}: ${err.message}`) : String(err);
@@ -15,7 +16,9 @@ function report(kind: 'render' | 'error' | 'rejection', message: string): void {
 export function mount(page: ReactNode): void {
   addEventListener('error', (e) => report('error', text(e.error ?? e.message)));
   addEventListener('unhandledrejection', (e) => report('rejection', text(e.reason)));
-  createRoot(document.getElementById('root')!, {
+  const root = createRoot(document.getElementById('root')!, {
     onUncaughtError: (err, info) => report('render', `${text(err)}${info.componentStack ?? ''}`),
-  }).render(page);
+  });
+  // The SF Symbols arrive first, so icons don't switch from the drawings to the symbols in view.
+  void loadSymbols().then(() => root.render(page));
 }

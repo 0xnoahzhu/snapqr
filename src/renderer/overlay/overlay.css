@@ -20,7 +20,7 @@ body {
   height: 100vh;
 }
 .ov.pointing {
-  cursor: pointer;
+  cursor: default;
 }
 .toolbar {
   position: fixed;
@@ -54,14 +54,14 @@ body {
   justify-content: center;
   cursor: default;
 }
-button.tool:hover {
-  background: rgba(255, 255, 255, 0.16);
+button.tool:active {
+  background: rgba(255, 255, 255, 0.2);
 }
 .tool.primary {
-  background: linear-gradient(135deg, #19c9a5, #0a62e0);
+  background: #0a8270;
 }
-.tool.primary:hover {
-  background: linear-gradient(135deg, #1fd9b3, #1670ee);
+.tool.primary:active {
+  background: #08695b;
 }
 .tool.info {
   color: rgba(255, 255, 255, 0.8);

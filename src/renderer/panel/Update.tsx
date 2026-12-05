@@ -59,7 +59,7 @@ export function UpdateBanner() {
 
   return (
     <div className="card" role="status" style={{ alignItems: u.status === 'ready' ? 'flex-start' : 'center', padding: '8px 6px 8px 12px', gap: 10 }}>
-      <span style={{ color: 'var(--accent)', display: 'flex', paddingTop: u.status === 'ready' ? 1 : 0 }}>
+      <span style={{ color: 'var(--accent-fg)', display: 'flex', paddingTop: u.status === 'ready' ? 1 : 0 }}>
         <Icon name="download" size={18} />
       </span>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>

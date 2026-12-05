@@ -19,14 +19,8 @@
 .wbar {
   display: flex;
   align-items: center;
-  gap: 2px;
-  height: 30px;
-  margin: -2px -2px 0 70px;
-}
-.wbar .icon-btn {
-  width: 32px;
-  height: 30px;
-  border-radius: 8px;
+  height: 32px;
+  margin: -3px 0 0 70px;
 }
 
 .searchbox {
@@ -34,59 +28,31 @@
   flex: 1;
   min-width: 0;
 }
-.searchbox > svg {
+.searchbox > span {
   position: absolute;
   left: 10px;
   top: 7px;
-  color: var(--fg3);
+  color: var(--fg2);
   pointer-events: none;
 }
 .searchbox .search {
-  height: 30px;
-  padding-left: 31px;
-}
-.searchbox .search::placeholder {
-  color: var(--fg3);
+  padding-left: 30px;
 }
 
-/* Date filter chips: one line; a picked range stands in for the presets. */
-.chips {
-  display: flex;
-  gap: 6px;
-  flex-wrap: nowrap;
-  min-width: 0;
-}
-.chip {
+/* Date filter: a segmented control; a picked range stands in for the presets in its last segment. */
+.chips button.cal-seg {
   flex: none;
-  height: 26px;
-  padding: 0 11px;
-  border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  white-space: nowrap;
-  background: var(--btn);
-  box-shadow: var(--btn-line);
-}
-.chip:hover {
-  background: var(--btn-hover);
-}
-.chip.icon {
-  width: 32px;
-  padding: 0;
   justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
 }
-.chip.on {
-  background: var(--grad);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.chip.range {
+.chips button.cal-seg.range {
   flex: 0 1 auto;
   min-width: 0;
 }
-.chip.range > span {
+.chips button.cal-seg.range > span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -116,14 +82,14 @@
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
-.day:hover:not(:disabled) {
-  background: var(--hover);
+.day:active:not(:disabled) {
+  background: var(--press);
 }
 .day:disabled {
   opacity: 0.3;
 }
 .day.end {
-  background: var(--grad);
+  background: var(--accent);
   color: #fff;
 }
 .day.mid {
@@ -136,7 +102,7 @@
   background: transparent;
 }
 .day i.dot {
-  background: #19c9a5;
+  background: var(--accent);
 }
 .day.end i.dot {
   background: #fff;
@@ -158,25 +124,39 @@
   height: 28px;
   display: flex;
   align-items: flex-end;
-  padding-bottom: 4px;
-  font-size: 11.5px;
+  padding-bottom: 5px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.06px;
   color: var(--fg2);
 }
+/* A code: no highlight under the pointer (as in macOS lists); a hairline between rows from the text on. */
 .krow {
   position: absolute;
-  left: 6px;
-  right: 6px;
-  height: 48px;
-  border-radius: 12px;
+  left: 4px;
+  right: 4px;
+  height: 46px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
 }
-.krow:hover {
-  background: var(--hover);
+.krow::after {
+  content: '';
+  position: absolute;
+  left: 50px;
+  right: 10px;
+  bottom: -1px;
+  height: 0.5px;
+  background: var(--sep);
+}
+.krow.last::after {
+  display: none;
+}
+.krow:active {
+  background: var(--press);
 }
 .krow.fresh {
-  background: color-mix(in srgb, #19c9a5 16%, transparent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
 }
 .krow > .main {
   flex: 1;
@@ -185,7 +165,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 8px;
+  padding: 0 10px 0 8px;
   text-align: left;
 }
 .krow .qc {
@@ -196,13 +176,6 @@
 .krow .qc:focus-visible {
   opacity: 1;
 }
-.kt {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-}
 .ell {
   white-space: nowrap;
   overflow: hidden;
@@ -212,10 +185,7 @@
   flex: none;
   font-size: 10px;
   font-weight: 700;
-  color: #12a88a;
-}
-.dark .mark-new {
-  color: #5ff0c8;
+  color: var(--accent-fg);
 }
 
 /* Details */
@@ -225,48 +195,40 @@
   align-items: center;
   gap: 2px;
   height: 48px;
-  padding: 0 8px 0 76px;
-}
-.back-btn {
-  height: 28px;
-  padding: 0 10px 0 4px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-size: 13px;
-}
-.back-btn:hover {
-  background: var(--hover);
+  padding: 0 10px 0 80px;
 }
 .dbody {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 4px 14px 14px;
+  padding: 8px 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
+/* A grouped form section, as in macOS: label on the left, value on the right, a hairline between rows. */
 .box {
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--card);
   box-shadow: var(--card-line);
 }
 .fl {
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 42px;
-  padding: 5px 6px 5px 12px;
+  gap: 10px;
+  min-height: 40px;
+  margin: 0 12px;
+  padding: 6px 0;
 }
 .fl + .fl {
   border-top: 0.5px solid var(--sep);
 }
 .fl .icon-btn {
   width: 26px;
-  height: 26px;
+  height: 24px;
+  border-radius: 6px;
+  margin: 0 -6px 0 -4px;
   opacity: 0;
 }
 .fl:hover .icon-btn,
@@ -277,20 +239,29 @@
 .dfoot {
   flex: none;
   border-top: 0.5px solid var(--sep);
-  padding: 10px 12px 8px;
+  padding: 8px 18px 10px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-}
-.dfoot .pill {
-  height: 32px;
+  font-size: 11px;
+  letter-spacing: 0.06px;
+  color: var(--fg2);
 }
 .link-btn {
-  font-size: 11.5px;
-  color: var(--fg3);
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 6px;
+  margin-right: -6px;
+  border-radius: 6px;
+  color: var(--fg2);
 }
-.link-btn:hover {
-  color: var(--fg);
+.link-btn.danger {
+  color: var(--err-fg);
+}
+.link-btn:active {
+  background: var(--press);
 }
 
 /* A schematic map behind the pin: no tiles are fetched, so nothing about the place leaves the Mac. */

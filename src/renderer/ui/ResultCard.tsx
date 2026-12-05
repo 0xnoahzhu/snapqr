@@ -74,13 +74,13 @@ export function ResultCard({ r, index, total, autoCopied }: CardProps) {
     const at = r.text.toLowerCase().indexOf(p.host.toLowerCase());
     const [a, host, rest] = at >= 0 ? [r.text.slice(0, at), r.text.slice(at, at + p.host.length), r.text.slice(at + p.host.length)] : ['', r.text, ''];
     body = (
-      <div className="rc-text mono selectable">
+      <div className="rc-text selectable">
         <span className="rc-dim">{breakable(a)}</span>
         <b>{host}</b>
         <span className="rc-dim">{breakable(rest)}</span>
       </div>
     );
-  } else if (p.kind === 'url' || p.kind === 'link') body = <div className="rc-text mono selectable">{breakable(r.text)}</div>;
+  } else if (p.kind === 'url' || p.kind === 'link') body = <div className="rc-text selectable">{breakable(r.text)}</div>;
   else if (p.kind === 'text' || !p.fields.length) body = <div className="rc-text rc-prose selectable">{r.text}</div>;
   else
     body = (
@@ -113,14 +113,14 @@ export function ResultCard({ r, index, total, autoCopied }: CardProps) {
         )}
         <div className="rc-col">
           <div className="rc-head">
-            <span className="rc-badge" style={{ '--kind': d.color } as CSSProperties}>
-              <Icon name={d.icon} size={11} />
+            <span className="rc-kind" style={{ '--kind': d.color } as CSSProperties}>
+              <Icon name={d.icon} size={13} weight="semibold" />
               {d.label}
             </span>
-            <span>{r.format === 'QRCode' ? 'QR' : r.format}</span>
+            <span>· {r.format === 'QRCode' ? 'QR' : r.format}</span>
             <span style={{ flex: 1 }} />
             {total > 1 && (
-              <span>
+              <span style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {index + 1} / {total}
               </span>
             )}
@@ -135,8 +135,8 @@ export function ResultCard({ r, index, total, autoCopied }: CardProps) {
           {(primary || d.copy) && (
             <div className="rc-actions">
               {d.copy && (
-                <button className="pill" style={{ width: 30, padding: 0, flex: 'none' }} aria-label={d.copy.label} title={d.copy.label} onClick={() => copy(d.copy!.value)}>
-                  <Icon name="copy" size={14} />
+                <button className="pill" style={{ width: 32, padding: 0, flex: 'none' }} aria-label={d.copy.label} title={d.copy.label} onClick={() => copy(d.copy!.value)}>
+                  <Icon name="copy" size={15} />
                 </button>
               )}
               {primary?.kind === 'open-url' ? (
@@ -144,8 +144,8 @@ export function ResultCard({ r, index, total, autoCopied }: CardProps) {
                   <button className="pill primary" style={{ flex: 1, minWidth: 0, borderRadius: '999px 0 0 999px' }} onClick={() => void run()}>
                     <span className="rc-ell">{openLabel}</span>
                   </button>
-                  <button className="pill primary" style={{ flex: 'none', borderRadius: '0 999px 999px 0', padding: '0 9px 0 7px', marginLeft: 1 }} aria-label={t('chooseTarget')} title={t('chooseTarget')} aria-haspopup="menu" onClick={openMenu}>
-                    <Icon name="caret" size={13} />
+                  <button className="pill primary" style={{ flex: 'none', borderRadius: '0 999px 999px 0', padding: '0 10px 0 8px', marginLeft: 1 }} aria-label={t('chooseTarget')} title={t('chooseTarget')} aria-haspopup="menu" onClick={openMenu}>
+                    <Icon name="caret" size={13} weight="semibold" />
                   </button>
                 </span>
               ) : (

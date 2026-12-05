@@ -7,7 +7,7 @@ body,
 .floating {
   background: var(--popover);
   color: var(--fg);
-  box-shadow: var(--pop-shadow), var(--edge);
+  box-shadow: var(--pop-shadow);
 }
 .toolbar {
   position: absolute;
@@ -27,8 +27,8 @@ body,
   align-items: center;
   justify-content: center;
 }
-.tb:hover:not(:disabled) {
-  background: var(--hover);
+.tb:active:not(:disabled) {
+  background: var(--press);
 }
 .tb:disabled {
   opacity: 0.35;
@@ -54,6 +54,6 @@ body,
   background: var(--hover);
 }
 .dv.on {
-  background: var(--grad);
+  background: var(--accent);
   color: #fff;
 }

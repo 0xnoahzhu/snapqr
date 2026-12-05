@@ -1,80 +1,78 @@
-/* SnapQR "Liquid Glass" style: translucent panels with light edges, pill buttons,
-   and the logo's teal-to-blue gradient for primary actions. */
+/* SnapQR's look: macOS's own (system type scale, label grays, separators and controls) with a solid teal accent.
+   The logo's teal-to-blue gradient is kept for the app icon only. Controls don't light up under the pointer, as in
+   AppKit; they darken while pressed. */
 :root {
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --grad: linear-gradient(135deg, #19c9a5, #0a62e0);
-  --grad-hover: linear-gradient(135deg, #16b694, #0956c7);
-  --r-card: 18px;
-  --r-tile: 18px;
+  /* Filled controls (white text on it passes 4.5:1). */
+  --accent: #0a8270;
+  --accent-pressed: #08695b;
+  --r-card: 10px;
   color-scheme: light;
 }
 
 .light {
   --glass-rgb: 255, 255, 255;
-  --solid: #f5f5f9;
-  --edge: inset 0 0 0 1px rgba(255, 255, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --fg: #16161a;
-  --fg2: rgba(22, 22, 26, 0.62);
-  --fg3: rgba(22, 22, 26, 0.45);
-  --card: rgba(255, 255, 255, 0.5);
+  --solid: #ffffff;
+  --fg: rgba(0, 0, 0, 0.86);
+  --fg2: rgba(0, 0, 0, 0.56);
+  --fg3: rgba(0, 0, 0, 0.42);
+  /* Text and small marks in the accent color. */
+  --accent-fg: #08735f;
+  --sep: rgba(0, 0, 0, 0.09);
+  /* Fills: a control's resting fill, a segmented control's track, a pressed control. */
+  --hover: rgba(0, 0, 0, 0.05);
+  --fill2: rgba(0, 0, 0, 0.07);
+  --press: rgba(0, 0, 0, 0.1);
+  /* Grouped form boxes. */
+  --card: rgba(0, 0, 0, 0.03);
   --card-solid: #ffffff;
-  --card-line: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
-  --tile: rgba(255, 255, 255, 0.55);
-  --tile-hover: rgba(255, 255, 255, 0.75);
-  --btn: rgba(255, 255, 255, 0.55);
-  --btn-hover: rgba(255, 255, 255, 0.8);
-  --btn-line: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-  --hover: rgba(22, 22, 26, 0.07);
-  --accent: #0a62e0;
-  --sep: rgba(22, 22, 26, 0.1);
-  --dash: rgba(22, 22, 26, 0.22);
-  --warn-bg: rgba(255, 170, 60, 0.22);
-  --warn-fg: #8a4300;
-  --err-fg: #b3261e;
-  --b-url: rgba(10, 98, 224, 0.14);
-  --b-url-fg: #0a55c8;
-  --b-wifi: rgba(25, 201, 165, 0.18);
-  --b-wifi-fg: #0b7d66;
-  --b-other: rgba(255, 255, 255, 0.6);
-  --b-other-fg: #16161a;
-  --popover: rgba(250, 250, 253, 0.97);
-  --pop-shadow: 0 14px 40px rgba(40, 20, 80, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
-  --ok: #0b7d66;
+  --card-line: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --btn: rgba(0, 0, 0, 0.055);
+  --btn-line: none;
+  --seg-on: #ffffff;
+  --seg-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  /* Toolbar buttons: the glass capsule macOS 26 groups them in. */
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-line: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.1);
+  --dash: rgba(0, 0, 0, 0.22);
+  --warn-bg: rgba(255, 149, 0, 0.14);
+  --warn-fg: #9a4a00;
+  --err-fg: #c4001a;
+  --popover: rgba(250, 250, 251, 0.95);
+  --pop-shadow: 0 14px 36px rgba(0, 0, 0, 0.26), 0 0 0 0.5px rgba(0, 0, 0, 0.16);
+  --ok: #08735f;
 }
 
 .dark {
   color-scheme: dark;
-  --glass-rgb: 28, 28, 36;
-  --solid: #1f1f27;
-  --edge: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --fg: #f4f4f8;
-  --fg2: rgba(244, 244, 248, 0.62);
-  --fg3: rgba(244, 244, 248, 0.42);
-  --card: rgba(255, 255, 255, 0.08);
-  --card-solid: #2a2a33;
-  --card-line: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  --tile: rgba(255, 255, 255, 0.1);
-  --tile-hover: rgba(255, 255, 255, 0.16);
-  --btn: rgba(255, 255, 255, 0.1);
-  --btn-hover: rgba(255, 255, 255, 0.18);
-  --btn-line: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  --hover: rgba(255, 255, 255, 0.1);
-  --accent: #6cb4ff;
-  --sep: rgba(255, 255, 255, 0.12);
+  --glass-rgb: 31, 31, 33;
+  --solid: #1f1f21;
+  --fg: rgba(255, 255, 255, 0.88);
+  --fg2: rgba(255, 255, 255, 0.56);
+  --fg3: rgba(255, 255, 255, 0.4);
+  --accent-fg: #4fddbe;
+  --sep: rgba(255, 255, 255, 0.09);
+  --hover: rgba(255, 255, 255, 0.08);
+  --fill2: rgba(255, 255, 255, 0.1);
+  --press: rgba(255, 255, 255, 0.14);
+  --card: rgba(255, 255, 255, 0.045);
+  --card-solid: #2c2c2e;
+  --card-line: inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  --btn: rgba(255, 255, 255, 0.09);
+  --btn-line: none;
+  --seg-on: rgba(255, 255, 255, 0.2);
+  --seg-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.4);
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-line: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(0, 0, 0, 0.3);
   --dash: rgba(255, 255, 255, 0.25);
-  --warn-bg: rgba(255, 159, 10, 0.18);
-  --warn-fg: #ffbf70;
-  --err-fg: #ff8a80;
-  --b-url: rgba(108, 180, 255, 0.18);
-  --b-url-fg: #8cc4ff;
-  --b-wifi: rgba(47, 224, 181, 0.18);
-  --b-wifi-fg: #5ff0c8;
-  --b-other: rgba(255, 255, 255, 0.12);
-  --b-other-fg: #f4f4f8;
-  --popover: rgba(40, 40, 48, 0.97);
-  --pop-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
-  --ok: #5ff0c8;
+  --warn-bg: rgba(255, 159, 10, 0.16);
+  --warn-fg: #ffb340;
+  --err-fg: #ff6961;
+  --popover: rgba(44, 44, 47, 0.96);
+  --pop-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(0, 0, 0, 0.8), inset 0 0 0 0.5px rgba(255, 255, 255, 0.13);
+  --ok: #4fddbe;
 }
 
 * {
@@ -85,7 +83,9 @@ html,
 body {
   margin: 0;
   background: transparent;
-  font: 13px/1.4 var(--font);
+  font: 13px/1.35 var(--font);
+  letter-spacing: -0.08px;
+  -webkit-font-smoothing: antialiased;
   color: var(--fg);
   user-select: none;
   -webkit-user-select: none;
@@ -104,8 +104,8 @@ button {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  outline-offset: 0;
 }
 
 .mono {
@@ -118,37 +118,36 @@ input:focus-visible {
   cursor: text;
 }
 
-/* Pill buttons */
+/* Push buttons: the capsule macOS 26 draws, at the regular control size. .primary is the default (accent) button. */
 .pill {
   height: 28px;
-  padding: 0 11px 0 9px;
+  padding: 0 14px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   background: var(--btn);
-  box-shadow: var(--btn-line);
 }
-.pill:hover {
-  background: var(--btn-hover);
+.pill:active:not(:disabled) {
+  background: var(--press);
 }
 .pill.primary {
-  background: var(--grad);
+  background: var(--accent);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.12);
 }
-.pill.primary:hover {
-  background: var(--grad-hover);
+.pill.primary:active:not(:disabled) {
+  background: var(--accent-pressed);
 }
 .pill:disabled {
   opacity: 0.45;
 }
 
-/* Small round icon buttons */
+/* Borderless icon buttons (in forms, on cards). */
 .icon-btn {
   width: 28px;
   height: 28px;
@@ -159,9 +158,37 @@ input:focus-visible {
   color: var(--fg2);
   flex: none;
 }
-.icon-btn:hover {
-  background: var(--hover);
+.icon-btn:active:not(:disabled) {
+  background: var(--press);
   color: var(--fg);
+}
+
+/* Toolbar buttons, grouped in a glass capsule as in macOS 26's toolbars. */
+.glass {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 3px;
+  border-radius: 16px;
+  background: var(--glass);
+  box-shadow: var(--glass-line);
+}
+.glass > button {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--fg);
+}
+.glass > button:active:not(:disabled) {
+  background: var(--press);
+}
+.glass > button:disabled {
+  color: var(--fg3);
 }
 
 .badge {
@@ -173,22 +200,27 @@ input:focus-visible {
   flex: none;
 }
 
+/* Segmented control: a gray track with the chosen segment raised. */
 .seg {
   display: flex;
   padding: 2px;
   border-radius: 999px;
-  background: var(--hover);
-  gap: 2px;
+  background: var(--fill2);
 }
 .seg button {
   flex: 1;
+  min-width: 0;
   font-size: 12px;
-  height: 24px;
+  font-weight: 500;
+  height: 22px;
+  padding: 0 10px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 .seg button.on {
-  background: var(--card-solid);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  background: var(--seg-on);
+  box-shadow: var(--seg-shadow);
+  font-weight: 600;
 }
 
 /* A button's name, shown above it after a second's hover (for icon-only buttons; data-tip holds the text). */
@@ -217,17 +249,17 @@ input:focus-visible {
   transition-delay: 1s;
 }
 
-/* On/off switch: a checkbox drawn as a pill with a knob. */
+/* On/off switch: a checkbox drawn as macOS's switch. */
 .switch {
   appearance: none;
   flex: none;
   position: relative;
-  width: 34px;
-  height: 20px;
+  width: 38px;
+  height: 22px;
   margin: 0;
   border-radius: 999px;
-  background: var(--hover);
-  box-shadow: inset 0 0 0 1px var(--sep);
+  background: var(--fill2);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
   cursor: default;
   transition: background 0.15s;
 }
@@ -236,55 +268,60 @@ input:focus-visible {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
   transition: transform 0.15s;
 }
 .switch:checked {
-  background: var(--grad);
-  box-shadow: none;
+  background: var(--accent);
 }
 .switch:checked::after {
-  transform: translateX(14px);
+  transform: translateX(16px);
 }
 
 /* Download progress */
 .progress {
   height: 4px;
   border-radius: 999px;
-  background: var(--hover);
+  background: var(--fill2);
   overflow: hidden;
 }
 .progress > span {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--grad);
+  background: var(--accent);
   transition: width 0.3s;
 }
 
 input[type='range'] {
   width: 100%;
-  accent-color: #0a62e0;
+  accent-color: var(--accent);
 }
 
+/* Search field: macOS 26's capsule. */
 .search {
   width: 100%;
-  height: 28px;
+  height: 30px;
   border: 0;
   border-radius: 999px;
   padding: 0 12px;
   background: var(--hover);
   color: var(--fg);
   font: inherit;
-  font-size: 12.5px;
   outline: none;
 }
+.search::placeholder {
+  color: var(--fg2);
+}
 .search:focus {
-  box-shadow: 0 0 0 2px rgba(10, 98, 224, 0.5);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
 }
 
 .toast {
@@ -302,25 +339,7 @@ input[type='range'] {
   pointer-events: none;
 }
 
-.tile {
-  background: var(--tile);
-  color: var(--fg);
-  box-shadow: var(--card-line);
-}
-.tile:hover {
-  background: var(--tile-hover);
-}
-.tile-primary {
-  background: var(--grad);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.tile-primary:hover {
-  background: var(--grad-hover);
-}
-.row:hover {
-  background: var(--hover);
-}
+/* Grouped box (a macOS form section). */
 .card {
   display: flex;
   gap: 10px;
@@ -328,6 +347,17 @@ input[type='range'] {
   border-radius: var(--r-card);
   background: var(--card);
   box-shadow: var(--card-line);
+}
+
+/* A symbol in a colored rounded square, as in System Settings: a light top edge over the kind's color. */
+.kt {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
 }
 
 @keyframes pulse {

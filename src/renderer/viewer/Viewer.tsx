@@ -115,10 +115,12 @@ export function Viewer() {
         </span>
         <span className="vright">
           {total > 1 && (
-            <button className="vbtn" onClick={copyAll}>
-              <Icon name="copy" size={13} />
-              {t('copyAll')}
-            </button>
+            <span className="glass">
+              <button onClick={copyAll}>
+                <Icon name="copy" size={15} />
+                {t('copyAll')}
+              </button>
+            </span>
           )}
         </span>
       </div>
