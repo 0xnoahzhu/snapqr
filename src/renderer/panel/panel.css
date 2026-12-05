@@ -188,14 +188,14 @@
   color: var(--accent-fg);
 }
 
-/* Details */
+/* Details. The traffic lights start 16px in (panel.ts) and end at 76px; the back button keeps the same 16px from them. */
 .dhead {
   flex: none;
   display: flex;
   align-items: center;
   gap: 2px;
   height: 48px;
-  padding: 0 10px 0 80px;
+  padding: 0 10px 0 92px;
 }
 .dbody {
   flex: 1;
