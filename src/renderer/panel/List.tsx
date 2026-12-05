@@ -354,8 +354,10 @@ export function ListView() {
         <UpdateBanner />
         <Chips />
       </div>
-      {calOpen && <Calendar />}
-      {all === 0 && !loading ? <FirstRun /> : total === 0 && !loading ? <NoMatch /> : items.length > 0 ? <VirtualList /> : <div style={{ flex: 1 }} />}
+      <div className="below">
+        {all === 0 && !loading ? <FirstRun /> : total === 0 && !loading ? <NoMatch /> : items.length > 0 ? <VirtualList /> : <div style={{ flex: 1 }} />}
+        {calOpen && <Calendar />}
+      </div>
     </div>
   );
 }
