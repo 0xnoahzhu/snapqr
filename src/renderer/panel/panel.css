@@ -316,9 +316,13 @@
   margin: -30px 0 0 -13px;
 }
 
+/* With Undo, the toast hugs the button: the same 4px around it on the top, right and bottom. */
+.toast.has-undo {
+  padding: 4px 4px 4px 14px;
+}
 .toast .undo {
   pointer-events: auto;
-  margin: -3px -8px -3px 4px;
+  margin-left: 4px;
   height: 24px;
   padding: 0 10px;
   border-radius: 999px;

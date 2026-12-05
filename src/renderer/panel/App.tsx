@@ -146,8 +146,8 @@ export function App() {
       {view === 'detail' && <DetailView />}
       {view === 'status' && <Status />}
       {toast && (
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: view === 'detail' ? 96 : 14, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
-          <span className="toast" role="status">
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: view === 'detail' ? 52 : 14, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
+          <span className={`toast${toast.undo ? ' has-undo' : ''}`} role="status">
             {!toast.undo && (
               <span style={{ color: '#5ff0c8', display: 'flex' }}>
                 <Icon name="check" size={14} />
